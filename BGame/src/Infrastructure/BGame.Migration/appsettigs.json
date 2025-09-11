@@ -1,3 +1,4 @@
 {
-  "ConnectionString": "Data source=.;Initial Catalog=BGameDb;IntegratedSecurity=true;TrustServerCertificate=true"
+  "ConnectionString": "Data source=.;Initial Catalog=BGameDb;IntegratedSecurity=true;TrustServerCertificate=true;"
+//  "ConnectionString": "Data source=.;Initial Catalog=BGameDb_Test;IntegratedSecurity=true;TrustServerCertificate=true;"
 }
