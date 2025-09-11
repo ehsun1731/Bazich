@@ -7,13 +7,26 @@ namespace BGame.Persistence.DataContext;
 public class EfDataContext : DbContext
 {
     private readonly IConfiguration _configuration;
+
+    public EfDataContext(string connectionString) : this(
+        new DbContextOptionsBuilder<EfDataContext>()
+            .UseSqlServer(connectionString).Options)
+    {
+        throw new NotImplementedException();
+    }
+    
+    public EfDataContext(DbContextOptions<EfDataContext> options) :
+        base(options)
+    {
+    }
     
     public EfDataContext(DbContextOptions<EfDataContext> options, IConfiguration configuration)
         : base(options)
     {
         _configuration = configuration;
     }
-    
+
+
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         if (!optionsBuilder.IsConfigured)
