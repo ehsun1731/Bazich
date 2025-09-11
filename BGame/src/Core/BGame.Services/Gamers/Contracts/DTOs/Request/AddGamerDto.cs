@@ -1,0 +1,16 @@
+using BGame.Entities.Games;
+using BGame.Entities.Utils;
+
+namespace BGame.Services.Gamers.Contracts.DTOs.Request;
+
+public class AddGamerDto
+{
+    public required string NickName { get; set; }
+    public required string UserId { get; set; }
+    public Gender Gender { get; set; }
+    public DateOnly BirthDate { get; set; }
+    public int LocationId { get; set; }
+    public GamePlatform GamePlatform { get; set; }
+    public string? Avatar { get; set; }
+    public List<int> GameIds { get; set; } = [];
+}

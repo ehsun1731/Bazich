@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <Folder Include="Gamenets\" />
+      <Folder Include="Gamers\Contracts\DTOs\Response\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\BGame.Contracts\BGame.Contracts.csproj" />
+      <ProjectReference Include="..\BGame.Entities\BGame.Entities.csproj" />
+    </ItemGroup>
+
+</Project>

@@ -1,0 +1,12 @@
+using BGame.Contracts;
+using BGame.Services.Users.Contracts.DTOs.Request;
+using BGame.Services.Users.Contracts.DTOs.Response;
+
+namespace BGame.Services.Users.Contracts;
+
+public interface IUserService : IService
+{
+    Task<string> Add(AddUserDto dto);
+    Task<BaseUserInformationDto> AddGamerRole(string responseId);
+    Task<FindUserResponseDto> FindByUsername(string dtoUsername);
+}
