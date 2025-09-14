@@ -2,6 +2,9 @@ using BGame.Application.Gamenet.AddGamenet.Contracts;
 using BGame.Application.Gamenet.AddGamenet.Contracts.Commands;
 using BGame.Application.Gamers.AddGamer.Contracts;
 using BGame.Application.Gamers.AddGamer.Contracts.DTOs;
+using BGame.RestApi.Config.BaseAPI;
+using BGame.RestApi.Config.BaseAPI.Attributes;
+using BGame.RestApi.Config.Versioning;
 using BGame.Services.Common.Interfaces.identity;
 using BGame.Services.Common.Interfaces.Security;
 using BGame.Services.Users.Contracts;
@@ -11,14 +14,13 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace BGame.RestApi.Controllers.Authentications;
 
-[Route("api/[controller]")]
-[ApiController]
+[AddRouteSuffix(false)]
 public class AuthenticationController(
     UserService service,
     IdentityService passwordHasher,
     TokenService tokenService,
     AddGamerHandler addGamerHandler,
-    AddGamenetHandler addGamenetHandler) : ControllerBase
+    AddGamenetHandler addGamenetHandler) : BaseApiController
 {
     [HttpPost("register-gamer")]
     public async Task<IActionResult> RegisterGamer([FromBody] AddGamerHandlerCommand cmd)
