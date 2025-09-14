@@ -7,12 +7,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BGame.Persistence.Users;
 
-public class EfUserRepository(EfDataContext context) : IUserRepository
+public class EfUserRepository(EfDataContext context) : UserRepository
 {
-    public async Task Add(User user)
-    {
-        await context.Set<User>().AddAsync(user);
-    }
+    public void Add(User user)
+        =>  context.Set<User>().Add(user);
+    
     public async Task<bool> IsExistByUsername(string username)
     {
         return await context.Set<User>()
@@ -20,11 +19,10 @@ public class EfUserRepository(EfDataContext context) : IUserRepository
     }
 
     public async Task<Role> FindGamerRole()
-    {
-        return await context.Set<Role>()
+        => await context.Set<Role>()
             .Where(r => r.Name == "Gamer")
             .FirstAsync();
-    }
+    
 
     public async Task<bool> IsExistByPhoneNumber(string phoneNumber)
     {
@@ -47,4 +45,10 @@ public class EfUserRepository(EfDataContext context) : IUserRepository
             .ThenInclude(ur => ur.Role)
             .FirstOrDefaultAsync(u => u.Username == username);
     }
+
+    public async Task<Role> FindGamenetRole()
+        => await context.Set<Role>()
+            .Where(r => r.Name == "Gamenet")
+            .FirstAsync();
+
 }

@@ -12,10 +12,9 @@ public class AddGamerHandlerCommand
     public string? Email { get; set; }
     public string? FirstName { get; set; }
     public string? LastName { get; set; }
+    public int CityId { get; set; }
+    public GamePlatform GamePlatform { get; set; }
     public Gender Gender{ get; set; }
     public DateOnly BirthDate{ get; set; }
-    public int LocationId { get; set; }
-    public string? Avatar { get; set; }
     public List<int> GameIds { get; set; } = [];
-    public GamePlatform GamePlatform { get; set; }
 }

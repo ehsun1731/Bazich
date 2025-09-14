@@ -5,12 +5,13 @@ using BGame.Entities.Users.UserRoles;
 
 namespace BGame.Services.Users.Contracts;
 
-public interface IUserRepository : IRepository
+public interface UserRepository : IRepository
 {
-    Task Add(User user);
+    void Add(User user);
     Task<bool> IsExistByUsername(string username);
     Task<Role> FindGamerRole();
     Task<bool> IsExistByPhoneNumber(string phoneNumber);
     Task<User?> FindById(string userId);
     Task<User?> FindByUsername(string username);
+    Task<Role> FindGamenetRole();
 }

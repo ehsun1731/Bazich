@@ -11,6 +11,8 @@ using BGame.Services.Common.Interfaces.Security;
 using BGame.Services.Common.Interfaces.Storages;
 using BGame.Services.Users.Contracts;
 using Microsoft.EntityFrameworkCore;
+using IdentityService = BGame.Services.Common.Interfaces.identity.IdentityService;
+using TokenService = BGame.Services.Common.Interfaces.Security.TokenService;
 
 namespace BGame.RestApi.Config;
 
@@ -19,9 +21,9 @@ public class DependencyInjectionModule : Autofac.Module
     
     protected override void Load(ContainerBuilder builder)
     {
-        var serviceAssembly = typeof(IUserService).Assembly;
+        var serviceAssembly = typeof(UserService).Assembly;
         var repositoryAssembly  = typeof(EfDataContext).Assembly;
-        var applicationAssembly = typeof(IAddGamerHandler).Assembly;
+        var applicationAssembly = typeof(AddGamerHandler).Assembly;
         
         builder.RegisterType<EfDataContext>()
             .AsSelf()
@@ -44,12 +46,12 @@ public class DependencyInjectionModule : Autofac.Module
             .InstancePerLifetimeScope();
 
         
-        builder.RegisterType<IdentityService>()
-            .As<IIdentityService>()
+        builder.RegisterType<Infrastructure.Identity.IdentityService>()
+            .As<IdentityService>()
             .SingleInstance();
         
-        builder.RegisterType<TokenService>()
-            .As<ITokenService>()
+        builder.RegisterType<Infrastructure.Security.TokenService>()
+            .As<TokenService>()
             .SingleInstance();
         
         builder.RegisterType<JwtSettings>()

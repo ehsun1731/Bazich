@@ -4,9 +4,10 @@ using BGame.Services.Users.Contracts.DTOs.Response;
 
 namespace BGame.Services.Users.Contracts;
 
-public interface IUserService : IService
+public interface UserService : IService
 {
     Task<string> Add(AddUserDto dto);
     Task<BaseUserInformationDto> AddGamerRole(string responseId);
-    Task<FindUserResponseDto> FindByUsername(string dtoUsername);
+    Task<FindUserResponseDto> FindByUsername(string username);
+    Task<BaseUserInformationDto> AddGamenetRole(string userId);
 }

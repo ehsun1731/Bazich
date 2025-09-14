@@ -4,43 +4,44 @@ using BGame.Services.Gamers.Contracts;
 using BGame.Services.Gamers.Contracts.DTOs.Request;
 using BGame.Services.Games.Contracts;
 using BGame.Services.Games.Exceptions;
+using BGame.Services.Tools.StringsAndIntegers.Randomgenerator;
 using BGame.Services.UnitOfWorks;
 
 namespace BGame.Services.Gamers;
 
 public class GamerAppService(
-    IUnitOfWork unitOfWork,
-    IGameRepository gameRepository) : IGamerService
+    UnitOfWork unitOfWork,
+    GameRepository repository) : IGamerService
 {
     public async Task Add(AddGamerDto dto)
     {
+        var distinctGameIds = dto.GameIds.Distinct().ToList();
+        await StopIfSomeGamesNotFound(distinctGameIds);
+        var inviteCode = "@" + RandomGenerator.Alphanumeric(10)
+                             + "/" + dto.BirthDate.Month;
         var gamer = new Gamer
         {
             UserId = dto.UserId,
             NickName = dto.NickName,
             GamePlatform = dto.GamePlatform,
-            LocationId = dto.LocationId,
+            CityId = dto.CityId,
             Gender = dto.Gender,
             Avatar = dto.Avatar,
-            BirthDateTime = dto.BirthDate
+            BirthDate = dto.BirthDate,
+            InviteCode = inviteCode,
+            Games = distinctGameIds.Select(gameId => new GamerGame
+                {
+                    GameId = gameId,
+                }
+            ).ToList()
         };
-
-        await AddGames(gamer, dto.GameIds);
     }
 
-    private async Task AddGames(Gamer gamer, List<int> dtoGameIds)
-    {
-        foreach (var gameId in dtoGameIds)
-        {
-            if (! await gameRepository.DoesExistById(gameId))
-            {
-                throw new AnyOfGamesNotFoundException();
-            }
-            gamer.Games.Add(new GamerGame
-            {
-                GameId = gameId
-            });
-        }
-    }
+    private async Task StopIfSomeGamesNotFound(List<int> gameIds)
+        => _ = await repository.DoAllIdsExists(gameIds)
+            ? throw new SomeGamesNotFoundException()
+            : true;
     
+    
+
 }

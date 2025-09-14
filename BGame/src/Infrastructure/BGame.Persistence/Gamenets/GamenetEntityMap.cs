@@ -20,7 +20,7 @@ public class GamenetEntityMap : IEntityTypeConfiguration<Gamenet>
         builder.Property(x => x.XP).HasDefaultValue(0);
         builder.Property(x => x.Rank).HasDefaultValue(0);
         builder.Property(x => x.Address).IsRequired().HasMaxLength(2000);
-        builder.Property(x => x.LocationId).IsRequired();
+        builder.Property(x => x.CityId).IsRequired();
         builder.Property(x => x.LandLinePhone).IsRequired(false).HasMaxLength(50);
         builder.Property(x => x.Avatar).IsRequired(false).HasMaxLength(255);
         builder.Property(x => x.BigPoster).IsRequired(false).HasMaxLength(255);

@@ -11,9 +11,9 @@ using BGame.Services.Users.Exceptions;
 namespace BGame.Services.Users;
 
 public class UserAppService(
-    IUnitOfWork unitOfWork,
-    IUserRepository repository,
-    IIdentityService identityService) : IUserService
+    UnitOfWork unitOfWork,
+    UserRepository repository,
+    IdentityService identityService) : UserService
 {
     
     public async Task<string> Add(AddUserDto dto)
@@ -32,7 +32,7 @@ public class UserAppService(
         };
         
         
-        await repository.Add(user);
+        repository.Add(user);
         await unitOfWork.Save();
 
         return user.Id;
@@ -92,6 +92,31 @@ public class UserAppService(
                 user.Roles.Select(r => r.Role.Name).ToList() : new List<string>(),
             IsExist = user != null,
             Password = user?.Password
+        };
+    }
+
+    public async Task<BaseUserInformationDto> AddGamenetRole(string userId)
+    {
+        var user = await repository.FindById(userId);
+        var gamenetRole = await repository.FindGamenetRole();
+
+        user!.Roles.Add(new UserRole
+        {
+            UserId = user.Id,
+            RoleId = gamenetRole.Id
+        });
+
+        await unitOfWork.Save();
+        
+        return new BaseUserInformationDto
+        {
+            Id = user.Id,
+            Username = user.Username,
+            Email = user.Email,
+            PhoneNumber = user.PhoneNumber,
+            FirstName = user.FirstName,
+            LastName = user.LastName,
+            Roles = user.Roles.Select(r => r.Role.Name).ToList()
         };
     }
 }

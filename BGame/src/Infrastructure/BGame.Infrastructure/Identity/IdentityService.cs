@@ -2,7 +2,7 @@ using BGame.Services.Common.Interfaces.identity;
 
 namespace BGame.Infrastructure.Identity;
 
-public class IdentityService : IIdentityService
+public class IdentityService : Services.Common.Interfaces.identity.IdentityService
 {
     public string HashPassword(string password)
     {

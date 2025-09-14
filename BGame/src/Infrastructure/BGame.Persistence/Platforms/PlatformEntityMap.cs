@@ -4,9 +4,9 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace BGame.Persistence.Platforms;
 
-public class PlatformEntityMap : IEntityTypeConfiguration<Platform>
+public class PlatformEntityMap : IEntityTypeConfiguration<PlatformCount>
 {
-    public void Configure(EntityTypeBuilder<Platform> builder)
+    public void Configure(EntityTypeBuilder<PlatformCount> builder)
     {
         builder.ToTable("Platforms");
         
@@ -19,7 +19,7 @@ public class PlatformEntityMap : IEntityTypeConfiguration<Platform>
         builder.Property(x => x.XboxCount).HasDefaultValue(0);
 
         builder.HasOne(x => x.Gamenet)
-            .WithOne(g => g.Platform)
-            .HasForeignKey<Platform>(x => x.GamenetId);
+            .WithOne(g => g.PlatformCount)
+            .HasForeignKey<PlatformCount>(x => x.GamenetId);
     }
 }

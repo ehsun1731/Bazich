@@ -5,17 +5,18 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BGame.Persistence.Games;
 
-public class EfGameRepository(EfDataContext context) : IGameRepository
+public class EfGameRepository(EfDataContext context) : GameRepository
 {
+    private readonly DbSet<Game> _games = context.Set<Game>();
     public async Task<Game?> FindById(int gameId)
-    {
-        return await context.Set<Game>()
-            .FirstOrDefaultAsync(g => g.Id == gameId);
-    }
+        => await _games.FirstOrDefaultAsync(g => g.Id == gameId);
+    
 
-    public async Task<bool> DoesExistById(int gameId)
-    {
-        return await context.Set<Game>()
-            .AnyAsync(g => g.Id == gameId);
-    }
+    public async Task<bool> DoesIdExists(int gameId)
+    => await _games.AnyAsync(g => g.Id == gameId);
+
+
+    public async Task<bool> DoAllIdsExists(List<int> gameIds)
+        => _ = await _games.Where(g => 
+                   gameIds.Contains(g.Id)).CountAsync() == gameIds.Count();
 }

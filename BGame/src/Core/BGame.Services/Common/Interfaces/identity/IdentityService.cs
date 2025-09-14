@@ -1,6 +1,6 @@
 namespace BGame.Services.Common.Interfaces.identity;
 
-public interface IIdentityService 
+public interface IdentityService 
 {
     string HashPassword(string password);
     bool  VerifyPassword(string hashedPassword, string providedPassword);
