@@ -5,7 +5,7 @@ namespace BGame.RestApi.Config.BaseAPI;
 
 [ApiController]
 [ApiVersion(ApiVersionConstants.Current)] 
-[Route("api/v{version:apiVersion}/[controller]s")]
+[Route("api/v{version:apiVersion}/[controller]")]
 public abstract class BaseApiController : ControllerBase
 {
 }

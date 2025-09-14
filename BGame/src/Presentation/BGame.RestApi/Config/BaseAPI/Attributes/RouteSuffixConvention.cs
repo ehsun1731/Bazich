@@ -1,27 +1,26 @@
+using BGame.RestApi.Config.BaseAPI.Attributes;
 using Microsoft.AspNetCore.Mvc.ApplicationModels;
 
-namespace BGame.RestApi.Config.BaseAPI.Attributes;
+namespace BGame.RestApi.Config.BaseAPI;
 
 internal class RouteSuffixConvention : IApplicationModelConvention
 {
-public void Apply(ApplicationModel application)
-{
-    foreach (var controller in application.Controllers)
+    public void Apply(ApplicationModel application)
     {
-        var attr = controller.Attributes
-            .OfType<AddRouteSuffixAttribute>()
-            .FirstOrDefault();
-
-        if (attr != null && attr.AddSuffix)
+        foreach (var controller in application.Controllers)
         {
-            foreach (var selector in controller.Selectors)
+            var hasNoSuffixAttr = controller.Attributes
+                .OfType<NoRouteSuffixAttribute>()
+                .Any();
+
+            if (!hasNoSuffixAttr) 
             {
-                if (selector.AttributeRouteModel != null)
-                    selector.AttributeRouteModel.Template += "s";
+                foreach (var selector in controller.Selectors)
+                {
+                    if (selector.AttributeRouteModel != null)
+                        selector.AttributeRouteModel.Template += "s";
+                }
             }
         }
     }
-}
-
-  
 }

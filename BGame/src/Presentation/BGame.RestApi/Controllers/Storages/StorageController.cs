@@ -1,13 +1,12 @@
 using BGame.RestApi.Config.BaseAPI;
 using BGame.RestApi.Config.BaseAPI.Attributes;
-using BGame.RestApi.Config.Versioning;
 using BGame.Services.Common.Interfaces.Storages;
 using BGame.Services.Common.Interfaces.Storages.DTOs;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BGame.RestApi.Controllers.Storages;
 
-[AddRouteSuffix(false)]
+[NoRouteSuffix]
 public class StorageController(
     IStorageService storageService) : BaseApiController
 {

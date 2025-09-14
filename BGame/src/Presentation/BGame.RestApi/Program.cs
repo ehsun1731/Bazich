@@ -6,6 +6,7 @@ using BGame.Infrastructure.Storage;
 using BGame.Persistence.DataContext;
 using BGame.RestApi.Config;
 using BGame.RestApi.Config.BaseAPI;
+using BGame.RestApi.Config.Conventions;
 using BGame.RestApi.Config.Versioning;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
@@ -20,7 +21,10 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+// VersionApi
 builder.Services.AddVersionedSwagger(ApiVersionConstants.Current);
+// Conventions
+builder.Services.AddControllers().AddCustomConventions(); 
 
 // DbContext
 builder.Services
