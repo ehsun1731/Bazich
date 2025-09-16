@@ -28,7 +28,7 @@ public class UserAppService(
             LastName = dto.LastName,
             Email = dto.Email, 
             PhoneNumber = dto.PhoneNumber,
-            CreationDate = DateTime.UtcNow,
+            CreationAt = DateTime.UtcNow,
         };
         
         
@@ -66,7 +66,7 @@ public class UserAppService(
             PhoneNumber = user.PhoneNumber,
             FirstName = user.FirstName,
             LastName = user.LastName,
-            Roles = user.Roles.Select(r => r.Role.Name).ToList()
+            Roles = user.Roles.Select(r => r.Role.Title).ToList()
         };
     }
 
@@ -89,7 +89,7 @@ public class UserAppService(
             LastName = user?.LastName,
             PhoneNumber = user?.PhoneNumber,
             Roles = user != null ?
-                user.Roles.Select(r => r.Role.Name).ToList() : new List<string>(),
+                user.Roles.Select(r => r.Role.Title).ToList() : new List<string>(),
             IsExist = user != null,
             Password = user?.Password
         };
@@ -116,7 +116,7 @@ public class UserAppService(
             PhoneNumber = user.PhoneNumber,
             FirstName = user.FirstName,
             LastName = user.LastName,
-            Roles = user.Roles.Select(r => r.Role.Name).ToList()
+            Roles = user.Roles.Select(r => r.Role.Title).ToList()
         };
     }
 }

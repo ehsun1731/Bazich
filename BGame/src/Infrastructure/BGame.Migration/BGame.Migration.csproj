@@ -17,14 +17,13 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Migrations\" />
-      <Folder Include="Seeds\" />
-    </ItemGroup>
-
-    <ItemGroup>
-      <None Update="appsettigs.json">
+      <None Update="appsettings.json">
         <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       </None>
     </ItemGroup>
 
+    <ItemGroup>
+        <None Include="Seeds\**\*.*" CopyToOutputDirectory="PreserveNewest"/>
+    </ItemGroup>
+    
 </Project>

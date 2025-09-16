@@ -20,7 +20,7 @@ public class EfUserRepository(EfDataContext context) : UserRepository
 
     public async Task<Role> FindGamerRole()
         => await context.Set<Role>()
-            .Where(r => r.Name == "Gamer")
+            .Where(r => r.Title == "Gamer")
             .FirstAsync();
     
 
@@ -48,7 +48,7 @@ public class EfUserRepository(EfDataContext context) : UserRepository
 
     public async Task<Role> FindGamenetRole()
         => await context.Set<Role>()
-            .Where(r => r.Name == "Gamenet")
+            .Where(r => r.Title == "Gamenet")
             .FirstAsync();
 
 }
