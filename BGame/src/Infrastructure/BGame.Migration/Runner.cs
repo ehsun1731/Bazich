@@ -17,7 +17,7 @@ namespace Clinic.Migrations
 
             var runner = CreateRunner(connectionString, options);
 
-            runner.MigrateDown(0);
+            runner.MigrateUp();
         }
 
         private static void CreateDatabase(string connectionString)

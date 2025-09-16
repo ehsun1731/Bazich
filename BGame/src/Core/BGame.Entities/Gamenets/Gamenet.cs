@@ -3,7 +3,7 @@ using BGame.Entities.Gamenets.Platforms;
 using BGame.Entities.Gamenets.Staffs;
 using BGame.Entities.Games;
 using BGame.Entities.Locations;
-using BGame.Entities.Locations.Locations;
+using BGame.Entities.Locations.Coordinates;
 using BGame.Entities.Tournaments;
 
 namespace BGame.Entities.Gamenets;
@@ -26,7 +26,7 @@ public class Gamenet
     public bool IsValid { get; set; }
     public bool IsDeleted { get; set; }
     public PlatformCount PlatformCount { get; set; } = default!;
-    public Location Location { get; set; } = default!;
+    public Coordinate Coordinate { get; set; } = default!;
     public List<GamenetGame> Games { get; set; } = [];
     public List<Staff> Staffs { get; set; } = [];
     public List<Tournament> Tournaments { get; set; } = [];

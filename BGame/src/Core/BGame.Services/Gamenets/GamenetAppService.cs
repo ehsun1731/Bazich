@@ -1,6 +1,6 @@
 using BGame.Entities.Gamenets;
 using BGame.Entities.Gamenets.Platforms;
-using BGame.Entities.Locations.Locations;
+using BGame.Entities.Locations.Coordinates;
 using BGame.Services.Gamenets.Contracts;
 using BGame.Services.Gamenets.Contracts.DTOs;
 using BGame.Services.UnitOfWorks;
@@ -29,7 +29,7 @@ public class GamenetAppService(
                 Ps5Count = dto.PlatformCount.Ps5Count,
                 XboxCount = dto.PlatformCount.XBoxCount
             },
-            Location = new Location
+            Coordinate = new Coordinate
             {
                 Latitude = dto.Location.Lat,
                 Longitude = dto.Location.Long

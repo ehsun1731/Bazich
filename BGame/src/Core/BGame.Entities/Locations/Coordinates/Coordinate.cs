@@ -1,6 +1,6 @@
-namespace BGame.Entities.Locations.Locations;
+namespace BGame.Entities.Locations.Coordinates;
 
-public class Location
+public class Coordinate
 {
     public double Latitude { get; set; }
     public double Longitude { get; set; }
