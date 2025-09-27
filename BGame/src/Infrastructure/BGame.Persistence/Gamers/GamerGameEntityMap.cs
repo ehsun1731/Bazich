@@ -14,9 +14,9 @@ public class GamerGameEntityMap : IEntityTypeConfiguration<GamerGame>
         
         builder.Property(x => x.Id).ValueGeneratedOnAdd();
         
-        builder.HasOne(x => x.Game)
-            .WithMany(x => x.GamerGames)
-            .HasForeignKey(x => x.GameId);
+        // builder.HasOne(x => x.Game)
+        //     .WithMany(x => x.GamerGames)
+        //     .HasForeignKey(x => x.GameId); //batman
         
         builder.HasOne(x => x.Gamer)
             .WithMany(x => x.Games)

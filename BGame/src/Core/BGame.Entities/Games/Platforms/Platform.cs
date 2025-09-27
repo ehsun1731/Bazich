@@ -1,0 +1,11 @@
+namespace BGame.Entities.Games.Platforms;
+
+public class Platform
+{
+    public int Id { get; set; }
+    public string Title { get; set; } = default!;
+    public string? Description { get; set; } = default!;    
+    public string ImageId { get; set; } = default!;
+    public PlatformType PlatformType { get; set; }
+    public List<GamePlatform> Games { get; set; } = [];
+}

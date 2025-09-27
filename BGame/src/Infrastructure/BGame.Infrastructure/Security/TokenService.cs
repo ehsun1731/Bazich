@@ -8,7 +8,7 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace BGame.Infrastructure.Security;
 
-public class TokenService(IConfiguration config):Services.Common.Interfaces.Security.TokenService
+public class TokenService(IConfiguration config):ITokenService
 {
     
     private readonly TimeSpan _tokenLifetime = TimeSpan.FromHours(8);

@@ -13,7 +13,7 @@ namespace BGame.Services.Users;
 public class UserAppService(
     UnitOfWork unitOfWork,
     UserRepository repository,
-    IdentityService identityService) : UserService
+    IIdentityService identityService) : UserService
 {
     
     public async Task<string> Add(AddUserDto dto)

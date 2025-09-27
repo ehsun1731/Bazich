@@ -17,8 +17,8 @@ namespace BGame.RestApi.Controllers.Authentications;
 [NoRouteSuffix]
 public class AuthenticationController(
     UserService service,
-    IdentityService passwordHasher,
-    TokenService tokenService,
+    IIdentityService passwordHasher,
+    ITokenService tokenService,
     AddGamerHandler addGamerHandler,
     AddGamenetHandler addGamenetHandler) : BaseApiController
 {
