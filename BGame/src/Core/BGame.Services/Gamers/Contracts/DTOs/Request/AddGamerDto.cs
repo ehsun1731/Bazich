@@ -11,7 +11,7 @@ public class AddGamerDto
     public int CityId { get; set; }
     public string? Avatar { get; set; }
     public Gender Gender { get; set; }
-    public GamePlatform GamePlatform { get; set; }
+    // public GamePlatform GamePlatform { get; set; } //batman
     public DateOnly BirthDate { get; set; }
     public List<int> GameIds { get; set; } = [];
 }

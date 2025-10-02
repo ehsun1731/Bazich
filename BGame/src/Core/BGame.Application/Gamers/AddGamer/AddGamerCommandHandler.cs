@@ -33,7 +33,7 @@ public class AddGamerCommandHandler(
                 UserName = cmd.Username,
                 CityId = cmd.CityId,
                 BirthDate = cmd.BirthDate,
-                GamePlatform = cmd.GamePlatform,
+                // GamePlatform = cmd.GamePlatform, //batman
                 Gender = cmd.Gender,
                 GameIds = cmd.GameIds
             });

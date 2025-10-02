@@ -22,7 +22,7 @@ public class GamerEntityMap : IEntityTypeConfiguration<Gamer>
         builder.Property(x => x.IsLocked).HasDefaultValue(false);
         builder.Property(x => x.Xp).HasDefaultValue(0);
         builder.Property(x => x.BirthDate).IsRequired();
-        builder.Property(x => x.GamePlatform).IsRequired();
+        // builder.Property(x => x.GamePlatform).IsRequired(); //batman
         builder.Property(x => x.IsDeleted).HasDefaultValue(false);
     }
 }

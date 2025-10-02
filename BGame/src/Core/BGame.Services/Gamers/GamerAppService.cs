@@ -23,7 +23,7 @@ public class GamerAppService(
         {
             UserId = dto.UserId,
             NickName = dto.NickName,
-            GamePlatform = dto.GamePlatform,
+            // GamePlatform = dto.GamePlatform, //batman
             CityId = dto.CityId,
             Gender = dto.Gender,
             Avatar = dto.Avatar,

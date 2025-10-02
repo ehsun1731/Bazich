@@ -11,7 +11,7 @@ public class RoleEntityMap : IEntityTypeConfiguration<Role>
         builder.ToTable("Roles");
         
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedOnAdd();
+        builder.Property(x => x.Id).ValueGeneratedOnAdd().IsRequired();
         builder.Property(x => x.Title).IsRequired().HasMaxLength(50);
         
         // builder.HasData(

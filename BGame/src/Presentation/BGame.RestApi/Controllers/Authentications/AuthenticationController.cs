@@ -17,8 +17,8 @@ namespace BGame.RestApi.Controllers.Authentications;
 [NoRouteSuffix]
 public class AuthenticationController(
     UserService service,
-    IdentityService passwordHasher,
-    TokenService tokenService,
+    IIdentityService passwordHasher,
+    ITokenService tokenService,
     AddGamerHandler addGamerHandler,
     AddGamenetHandler addGamenetHandler) : BaseApiController
 {
@@ -31,7 +31,7 @@ public class AuthenticationController(
         return Ok(jwt);
     }
     
-    [HttpPost("register-gameenet")]
+    [HttpPost("register-gamenet")]
     public async Task<IActionResult> RegisterGamenet([FromBody] AddGamenetHandlerCommand cmd)
     {
         var response = await addGamenetHandler.Handle(cmd);
