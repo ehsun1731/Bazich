@@ -1,13 +1,14 @@
+using BGame.RestApi.Config.BaseAPI;
+using BGame.RestApi.Config.BaseAPI.Attributes;
 using BGame.Services.Common.Interfaces.Storages;
 using BGame.Services.Common.Interfaces.Storages.DTOs;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BGame.RestApi.Controllers.Storages;
 
-[Route("api/[controller]")]
-[ApiController]
+[NoRouteSuffix]
 public class StorageController(
-    IStorageService storageService) : ControllerBase
+    IStorageService storageService) : BaseApiController
 {
     [HttpPost]
     public async Task<string> UploadFile(IFormFile file)

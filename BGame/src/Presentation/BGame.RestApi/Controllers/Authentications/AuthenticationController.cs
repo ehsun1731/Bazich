@@ -1,5 +1,9 @@
+using BGame.Application.Gamenet.AddGamenet.Contracts;
+using BGame.Application.Gamenet.AddGamenet.Contracts.Commands;
 using BGame.Application.Gamers.AddGamer.Contracts;
 using BGame.Application.Gamers.AddGamer.Contracts.DTOs;
+using BGame.RestApi.Config.BaseAPI;
+using BGame.RestApi.Config.BaseAPI.Attributes;
 using BGame.Services.Common.Interfaces.identity;
 using BGame.Services.Common.Interfaces.Security;
 using BGame.Services.Users.Contracts;
@@ -9,18 +13,28 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace BGame.RestApi.Controllers.Authentications;
 
-[Route("api/[controller]")]
-[ApiController]
+
+[NoRouteSuffix]
 public class AuthenticationController(
-    IUserService service,
+    UserService service,
     IIdentityService passwordHasher,
     ITokenService tokenService,
-    IAddGamerHandler addGamerHandler) : ControllerBase
+    AddGamerHandler addGamerHandler,
+    AddGamenetHandler addGamenetHandler) : BaseApiController
 {
     [HttpPost("register-gamer")]
-    public async Task<IActionResult> Register([FromBody] AddGamerHandlerCommand cmd)
+    public async Task<IActionResult> RegisterGamer([FromBody] AddGamerHandlerCommand cmd)
     {
         var response = await addGamerHandler.Handle(cmd);
+        
+        var jwt = tokenService.GenerateToken(response);
+        return Ok(jwt);
+    }
+    
+    [HttpPost("register-gamenet")]
+    public async Task<IActionResult> RegisterGamenet([FromBody] AddGamenetHandlerCommand cmd)
+    {
+        var response = await addGamenetHandler.Handle(cmd);
         
         var jwt = tokenService.GenerateToken(response);
         return Ok(jwt);

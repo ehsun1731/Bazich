@@ -14,14 +14,14 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BGame.RestApi.Config;
 
-public class DependencyInjectionModule : Autofac.Module
+public class DependencyInjectionModule : Module
 {
     
     protected override void Load(ContainerBuilder builder)
     {
-        var serviceAssembly = typeof(IUserService).Assembly;
+        var serviceAssembly = typeof(UserService).Assembly;
         var repositoryAssembly  = typeof(EfDataContext).Assembly;
-        var applicationAssembly = typeof(IAddGamerHandler).Assembly;
+        var applicationAssembly = typeof(AddGamerHandler).Assembly;
         
         builder.RegisterType<EfDataContext>()
             .AsSelf()

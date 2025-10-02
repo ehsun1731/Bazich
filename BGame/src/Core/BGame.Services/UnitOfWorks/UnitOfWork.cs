@@ -2,7 +2,7 @@ using BGame.Contracts;
 
 namespace BGame.Services.UnitOfWorks;
 
-public interface IUnitOfWork : IRepository
+public interface UnitOfWork : IRepository
 {
     Task Save();
     Task Begin();

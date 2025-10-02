@@ -1,9 +1,11 @@
+using BGame.Entities.Games.Platforms;
+
 namespace BGame.Entities.Games;
 
-public enum GamePlatform
+public class GamePlatform
 {
-    PlayStation = 1,
-    Xbox = 2,
-    PC = 3,
-    Mobile = 4
+    public required int GameId { get; set; }
+    public Game Game { get; set; } = default!;
+    public required int PlatformId { get; set; }
+    public Platform Platform { get; set; } = default!;
 }

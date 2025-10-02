@@ -3,7 +3,7 @@ using BGame.Services.UnitOfWorks;
 
 namespace BGame.Persistence.UnitOfWorks;
 
-public class EfUnitOfWork(EfDataContext context) : IUnitOfWork
+public class EfUnitOfWork(EfDataContext context) : UnitOfWork
 {
     public async Task Save()
     {

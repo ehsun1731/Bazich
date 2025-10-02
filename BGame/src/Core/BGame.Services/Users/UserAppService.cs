@@ -11,9 +11,9 @@ using BGame.Services.Users.Exceptions;
 namespace BGame.Services.Users;
 
 public class UserAppService(
-    IUnitOfWork unitOfWork,
-    IUserRepository repository,
-    IIdentityService identityService) : IUserService
+    UnitOfWork unitOfWork,
+    UserRepository repository,
+    IIdentityService identityService) : UserService
 {
     
     public async Task<string> Add(AddUserDto dto)
@@ -28,11 +28,11 @@ public class UserAppService(
             LastName = dto.LastName,
             Email = dto.Email, 
             PhoneNumber = dto.PhoneNumber,
-            CreationDate = DateTime.UtcNow,
+            CreationAt = DateTime.UtcNow,
         };
         
         
-        await repository.Add(user);
+        repository.Add(user);
         await unitOfWork.Save();
 
         return user.Id;
@@ -66,7 +66,7 @@ public class UserAppService(
             PhoneNumber = user.PhoneNumber,
             FirstName = user.FirstName,
             LastName = user.LastName,
-            Roles = user.Roles.Select(r => r.Role.Name).ToList()
+            Roles = user.Roles.Select(r => r.Role.Title).ToList()
         };
     }
 
@@ -89,9 +89,34 @@ public class UserAppService(
             LastName = user?.LastName,
             PhoneNumber = user?.PhoneNumber,
             Roles = user != null ?
-                user.Roles.Select(r => r.Role.Name).ToList() : new List<string>(),
+                user.Roles.Select(r => r.Role.Title).ToList() : new List<string>(),
             IsExist = user != null,
             Password = user?.Password
+        };
+    }
+
+    public async Task<BaseUserInformationDto> AddGamenetRole(string userId)
+    {
+        var user = await repository.FindById(userId);
+        var gamenetRole = await repository.FindGamenetRole();
+
+        user!.Roles.Add(new UserRole
+        {
+            UserId = user.Id,
+            RoleId = gamenetRole.Id
+        });
+
+        await unitOfWork.Save();
+        
+        return new BaseUserInformationDto
+        {
+            Id = user.Id,
+            Username = user.Username,
+            Email = user.Email,
+            PhoneNumber = user.PhoneNumber,
+            FirstName = user.FirstName,
+            LastName = user.LastName,
+            Roles = user.Roles.Select(r => r.Role.Title).ToList()
         };
     }
 }

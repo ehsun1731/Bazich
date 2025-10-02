@@ -9,11 +9,10 @@ public class GameEntityMap : IEntityTypeConfiguration<Game>
     public void Configure(EntityTypeBuilder<Game> builder)
     {
         builder.ToTable("Games");
-        
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedOnAdd();
-        builder.Property(x => x.Tile).IsRequired().HasMaxLength(100);
-        builder.Property(b => b.Category).IsRequired().HasColumnType("NVARCHAR(MAX)");
-        builder.Property(b => b.Platforms).IsRequired().HasColumnType("NVARCHAR(MAX)");
+        builder.Property(x => x.Id).ValueGeneratedOnAdd().IsRequired();
+        builder.Property(x => x.Tile).HasMaxLength(100).IsRequired();
+        builder.Property(x => x.Description).HasMaxLength(250).IsRequired(false);
+        builder.Property(x => x.Media).HasMaxLength(36).IsRequired();
     }
 }

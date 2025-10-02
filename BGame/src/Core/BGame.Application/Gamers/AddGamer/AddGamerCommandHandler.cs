@@ -2,17 +2,13 @@ using BGame.Application.Gamers.AddGamer.Contracts;
 using BGame.Application.Gamers.AddGamer.Contracts.DTOs;
 using BGame.Services.Gamers.Contracts;
 using BGame.Services.Gamers.Contracts.DTOs.Request;
-using BGame.Services.UnitOfWorks;
-using BGame.Services.Users.Contracts;
-using BGame.Services.Users.Contracts.DTOs.Request;
-using BGame.Services.Users.Contracts.DTOs.Response;
 
 namespace BGame.Application.Gamers.AddGamer;
 
 public class AddGamerCommandHandler(
-    IUserService userService,
-    IUnitOfWork unitOfWork,
-    IGamerService gamerService) : IAddGamerHandler
+    UserService userService,
+    UnitOfWork unitOfWork,
+    IGamerService gamerService) : AddGamerHandler
 {
     public async Task<BaseUserInformationDto> Handle(AddGamerHandlerCommand cmd)
     {
@@ -34,11 +30,11 @@ public class AddGamerCommandHandler(
             {
                 NickName = cmd.NickName,
                 UserId = userId,
-                LocationId = cmd.LocationId,
+                UserName = cmd.Username,
+                CityId = cmd.CityId,
                 BirthDate = cmd.BirthDate,
-                GamePlatform = cmd.GamePlatform,
+                // GamePlatform = cmd.GamePlatform, //batman
                 Gender = cmd.Gender,
-                Avatar = cmd.Avatar,
                 GameIds = cmd.GameIds
             });
             var response = await userService.AddGamerRole(userId);

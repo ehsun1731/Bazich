@@ -12,7 +12,6 @@ public class UserEntityMap : IEntityTypeConfiguration<User>
         builder.ToTable("Users");
         
         builder.HasKey(u => u.Id);
-        
         builder.Property(u => u.Id).IsRequired().HasMaxLength(255);
         builder.Property(u => u.Username).IsRequired().HasMaxLength(255);
         builder.HasIndex(u => u.Username).IsUnique();
@@ -21,7 +20,7 @@ public class UserEntityMap : IEntityTypeConfiguration<User>
         builder.Property(u => u.Email).IsRequired(false).HasMaxLength(255);
         builder.Property(u => u.FirstName).IsRequired(false).HasMaxLength(100);
         builder.Property(u => u.LastName).IsRequired(false).HasMaxLength(100);
-        builder.Property(u => u.CreationDate).IsRequired();
+        builder.Property(u => u.CreationAt).IsRequired();
         builder.Property(u => u.UpdatedAt).IsRequired(false);
         builder.Property(u => u.IsDeleted).HasDefaultValue(false);
         
