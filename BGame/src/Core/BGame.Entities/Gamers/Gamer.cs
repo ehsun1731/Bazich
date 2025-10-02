@@ -16,11 +16,12 @@ public class Gamer
     public int CityId { get; set; }
     public string InviteCode { get; set; } = default!;
     public string? Avatar { get; set; }
-    public Gender Gender { get; set; }
-    public PlatformType PlatformType { get; set; }
-    public DateOnly BirthDate { get; set; }
     public bool IsLocked { get; set; }
     public bool IsDeleted { get; set; }
+    public int PlatformId { get; set; }
+    public Platform Platform { get; set; } = default!;
+    public Gender Gender { get; set; }
+    public DateOnly BirthDate { get; set; }
     public List<GamerGame> Games { get; set; } = [];
     public List<Participation> Participations { get; set; } = [];
 }

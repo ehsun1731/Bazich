@@ -13,6 +13,6 @@ public class GameEntityMap : IEntityTypeConfiguration<Game>
         builder.Property(x => x.Id).ValueGeneratedOnAdd().IsRequired();
         builder.Property(x => x.Tile).HasMaxLength(100).IsRequired();
         builder.Property(x => x.Description).HasMaxLength(250).IsRequired(false);
-        builder.Property(x => x.ImageId).HasMaxLength(36).IsRequired();
+        builder.Property(x => x.Media).HasMaxLength(36).IsRequired();
     }
 }

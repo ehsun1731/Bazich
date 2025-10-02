@@ -13,7 +13,8 @@ public class PlatformEntityMap : IEntityTypeConfiguration<Platform>
         builder.Property(x => x.Id).ValueGeneratedOnAdd().IsRequired();
         builder.Property(_ => _.Title).HasMaxLength(100).IsRequired();
         builder.Property(_ => _.Description).HasMaxLength(250).IsRequired(false);
-        builder.Property(_ => _.ImageId).HasMaxLength(36).IsRequired();
-        builder.Property(_ => _.PlatformType).IsRequired();
+        builder.Property(_ => _.Media).HasMaxLength(36).IsRequired();
+        builder.Property(_ => _.ForGamer).IsRequired();
+        builder.Property(_ => _.ForGamenet).IsRequired();
     }
 }

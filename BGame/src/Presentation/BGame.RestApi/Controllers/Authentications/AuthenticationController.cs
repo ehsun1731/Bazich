@@ -31,7 +31,7 @@ public class AuthenticationController(
         return Ok(jwt);
     }
     
-    [HttpPost("register-gameenet")]
+    [HttpPost("register-gamenet")]
     public async Task<IActionResult> RegisterGamenet([FromBody] AddGamenetHandlerCommand cmd)
     {
         var response = await addGamenetHandler.Handle(cmd);
