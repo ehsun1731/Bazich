@@ -1,5 +1,3 @@
-using BGame.Entities.Users.UserRoles;
-
 namespace BGame.Entities.Users.Roles;
 
 public class Role

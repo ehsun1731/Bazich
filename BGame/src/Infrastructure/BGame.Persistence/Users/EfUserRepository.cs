@@ -1,6 +1,5 @@
 using BGame.Entities.Users;
 using BGame.Entities.Users.Roles;
-using BGame.Entities.Users.UserRoles;
 using BGame.Persistence.DataContext;
 using BGame.Services.Users.Contracts;
 using Microsoft.EntityFrameworkCore;

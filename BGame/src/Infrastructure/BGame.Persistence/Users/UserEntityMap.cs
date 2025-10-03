@@ -1,5 +1,4 @@
 using BGame.Entities.Users;
-using BGame.Entities.Users.UserRoles;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

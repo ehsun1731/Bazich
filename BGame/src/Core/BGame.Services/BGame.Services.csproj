@@ -9,6 +9,18 @@
     <ItemGroup>
       <Folder Include="Gamenets\Exceptions\" />
       <Folder Include="Gamers\Contracts\DTOs\Response\" />
+      <Folder Include="Users\Contracts\DTOs\Query\" />
+      <Folder Include="Users\Contracts\Queries\" />
+      <Folder Include="Users\RecoveryOpportunities\Contracts\DTOs\Request\" />
+      <Folder Include="Users\RecoveryOpportunities\Contracts\DTOs\Query\" />
+      <Folder Include="Users\RecoveryOpportunities\Contracts\DTOs\Response\" />
+      <Folder Include="Users\RecoveryOpportunities\Contracts\Queries\" />
+      <Folder Include="Users\RecoveryOpportunities\Exceptions\" />
+      <Folder Include="Users\Roles\Contracts\DTOs\Query\" />
+      <Folder Include="Users\Roles\Contracts\DTOs\Request\" />
+      <Folder Include="Users\Roles\Contracts\DTOs\Response\" />
+      <Folder Include="Users\Roles\Contracts\Queries\" />
+      <Folder Include="Users\Roles\Eceptopns\" />
     </ItemGroup>
 
     <ItemGroup>

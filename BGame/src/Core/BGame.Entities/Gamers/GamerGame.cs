@@ -1,6 +1,6 @@
 using BGame.Entities.Games;
 
-namespace BGame.Entities.Gamers.Games;
+namespace BGame.Entities.Gamers;
 
 public class GamerGame
 {

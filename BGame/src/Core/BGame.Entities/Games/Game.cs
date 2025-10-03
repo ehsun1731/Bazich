@@ -1,4 +1,4 @@
-using BGame.Entities.Gamers.Games;
+using BGame.Entities.Gamers;
 using BGame.Entities.Games.Categories;
 using BGame.Entities.Games.Platforms;
 

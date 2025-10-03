@@ -1,8 +1,8 @@
-using BGame.Entities.Gamers.Games;
+using BGame.Entities.Gamers;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace BGame.Persistence.Gamers.Games;
+namespace BGame.Persistence.Gamers;
 
 public class GamerGameEntityMap : IEntityTypeConfiguration<GamerGame>
 {

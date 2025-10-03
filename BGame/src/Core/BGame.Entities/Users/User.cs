@@ -1,5 +1,4 @@
 using BGame.Entities.Users.RecoveryOpportunities;
-using BGame.Entities.Users.UserRoles;
 
 namespace BGame.Entities.Users;
 

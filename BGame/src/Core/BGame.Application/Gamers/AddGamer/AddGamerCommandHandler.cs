@@ -1,5 +1,6 @@
 using BGame.Application.Gamers.AddGamer.Contracts;
 using BGame.Application.Gamers.AddGamer.Contracts.DTOs;
+using BGame.Services.Common.Interfaces.identity;
 using BGame.Services.Gamers.Contracts;
 using BGame.Services.Gamers.Contracts.DTOs.Request;
 
@@ -8,7 +9,8 @@ namespace BGame.Application.Gamers.AddGamer;
 public class AddGamerCommandHandler(
     UserService userService,
     UnitOfWork unitOfWork,
-    IGamerService gamerService) : AddGamerHandler
+    GamerService gamerService,
+    IIdentityService identityService) : AddGamerHandler
 {
     public async Task<BaseUserInformationDto> Handle(AddGamerHandlerCommand cmd)
     {
@@ -17,10 +19,11 @@ public class AddGamerCommandHandler(
 
         try
         {
+            var password = identityService.HashPassword(cmd.Password);
             var userId = await userService.Add(new AddUserDto
             {
                 Username = cmd.Username,
-                Password = cmd.Password,
+                Password = password,
                 PhoneNumber = cmd.PhoneNumber,
                 FirstName = cmd.FirstName,
                 LastName = cmd.LastName,

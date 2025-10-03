@@ -1,5 +1,4 @@
 using BGame.Entities.Gamers;
-using BGame.Entities.Gamers.Games;
 using BGame.Entities.Games;
 using BGame.Services.Gamers.Contracts;
 using BGame.Services.Gamers.Contracts.DTOs.Request;
@@ -12,7 +11,8 @@ namespace BGame.Services.Gamers;
 
 public class GamerAppService(
     UnitOfWork unitOfWork,
-    GameRepository repository) : IGamerService
+    GamerRepository repository,
+    GameRepository gameRepository) : GamerService
 {
     public async Task Add(AddGamerDto dto)
     {
@@ -36,10 +36,12 @@ public class GamerAppService(
                 }
             ).ToList()
         };
+        
+        //batman Add gamer
     }
 
     private async Task StopIfSomeGamesNotFound(List<int> gameIds)
-        => _ = await repository.DoAllIdsExists(gameIds)
+        => _ = await gameRepository.DoAllIdsExists(gameIds)
             ? throw new SomeGamesNotFoundException()
             : true;
     
