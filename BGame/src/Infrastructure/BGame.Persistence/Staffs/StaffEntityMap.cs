@@ -8,17 +8,17 @@ public class StaffEntityMap : IEntityTypeConfiguration<Staff>
 {
     public void Configure(EntityTypeBuilder<Staff> builder)
     {
-        builder.ToTable("Staffs");
+        builder.ToTable(name: "Staffs");
         
-        builder.HasKey(x => x.Id);
+        builder.HasKey(keyExpression: x => x.Id);
         
-        builder.Property(x => x.Id).ValueGeneratedOnAdd();
-        builder.Property(x => x.StaffRole).IsRequired();
-        builder.Property(x => x.UserId).IsRequired().HasMaxLength(255);
+        builder.Property(propertyExpression: x => x.Id).ValueGeneratedOnAdd();
+        builder.Property(propertyExpression: x => x.StaffRole).IsRequired();
+        builder.Property(propertyExpression: x => x.UserId).IsRequired().HasMaxLength(maxLength: 255);
 
-        builder.HasOne(x => x.Gamenet)
-            .WithMany(g => g.Staffs)
-            .HasForeignKey(x => x.GamenetId)
-            .OnDelete(DeleteBehavior.Cascade);
+        builder.HasOne(navigationExpression: x => x.Gamenet)
+            .WithMany(navigationExpression: g => g.Staffs)
+            .HasForeignKey(foreignKeyExpression: x => x.GamenetId)
+            .OnDelete(deleteBehavior: DeleteBehavior.Cascade);
     }
 }

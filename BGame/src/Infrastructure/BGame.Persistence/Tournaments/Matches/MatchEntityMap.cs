@@ -9,24 +9,24 @@ public class MatchEntityMap : IEntityTypeConfiguration<Match>
 {
     public void Configure(EntityTypeBuilder<Match> builder)
     {
-        builder.ToTable("Matches");
+        builder.ToTable(name: "Matches");
 
-        builder.HasKey(x => x.Id);
+        builder.HasKey(keyExpression: x => x.Id);
         
-        builder.Property(x => x.Id).ValueGeneratedOnAdd();
-        builder.Property(x => x.TeamOneId).IsRequired(false);
-        builder.Property(x => x.TeamTwoId).IsRequired(false);
-        builder.Property(x => x.Result).IsRequired(false);
-        builder.Property(x => x.MatchStatus).HasDefaultValue(MatchStatus.Pending);
-        builder.Property(x => x.ScoreTeamOne).IsRequired(false);
-        builder.Property(x => x.ScoreTeamTwo).IsRequired(false);
-        builder.Property(x => x.TeamOneSelectedResult).IsRequired(false);
-        builder.Property(x => x.TeamTwoSelectedResult).IsRequired(false);
-        builder.Property(x => x.IsTeamOneReady).HasDefaultValue(false);
-        builder.Property(x => x.IsTeamTwoReady).HasDefaultValue(false);
+        builder.Property(propertyExpression: x => x.Id).ValueGeneratedOnAdd();
+        builder.Property(propertyExpression: x => x.TeamOneId).IsRequired(required: false);
+        builder.Property(propertyExpression: x => x.TeamTwoId).IsRequired(required: false);
+        builder.Property(propertyExpression: x => x.Result).IsRequired(required: false);
+        builder.Property(propertyExpression: x => x.MatchStatus).HasDefaultValue(value: MatchStatus.Pending);
+        builder.Property(propertyExpression: x => x.ScoreTeamOne).IsRequired(required: false);
+        builder.Property(propertyExpression: x => x.ScoreTeamTwo).IsRequired(required: false);
+        builder.Property(propertyExpression: x => x.TeamOneSelectedResult).IsRequired(required: false);
+        builder.Property(propertyExpression: x => x.TeamTwoSelectedResult).IsRequired(required: false);
+        builder.Property(propertyExpression: x => x.IsTeamOneReady).HasDefaultValue(value: false);
+        builder.Property(propertyExpression: x => x.IsTeamTwoReady).HasDefaultValue(value: false);
         
-        builder.HasOne(x => x.Tournament)
-            .WithMany(x => x.Matches)
-            .HasForeignKey(x => x.TournamentId);
+        builder.HasOne(navigationExpression: x => x.Tournament)
+            .WithMany(navigationExpression: x => x.Matches)
+            .HasForeignKey(foreignKeyExpression: x => x.TournamentId);
     }
 }

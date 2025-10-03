@@ -14,15 +14,15 @@ public class BusinessIntegrationTest : EFDataContextDatabaseFixture
             TenantId = tenantId;
         }
 
-        SetupContext = CreateDataContext(TenantId);
-        Context = CreateDataContext(TenantId);
-        ReadContext = CreateDataContext(TenantId);
+        SetupContext = CreateDataContext(tenantId: TenantId);
+        Context = CreateDataContext(tenantId: TenantId);
+        ReadContext = CreateDataContext(tenantId: TenantId);
     }
 
     protected void Save<T>(T entity)
         where T : class
     {
-        Context.Manipulate(_ => _.Add(entity));
+        Context.Manipulate(manipulate: _ => _.Add(entity: entity));
     }
 
     protected void Save<T>(params T[] entities)
@@ -30,7 +30,7 @@ public class BusinessIntegrationTest : EFDataContextDatabaseFixture
     {
         foreach (var entity in entities)
         {
-            Context.Save(entity);
+            Context.Save(entity: entity);
         }
     }
 }

@@ -1,4 +1,4 @@
-using BGame.Entities.Locations.Coordinates;
+using BGame.Entities.Infrastructure.Entities.Coordinates;
 using BGame.Entities.Locations.Provinces;
 
 namespace BGame.Entities.Locations.Cities;

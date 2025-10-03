@@ -1,5 +1,5 @@
 using BGame.Entities.Games;
-using BGame.Entities.Utils;
+using BGame.Entities.Infrastructure.Enums;
 
 namespace BGame.Services.Gamers.Contracts.DTOs.Request;
 

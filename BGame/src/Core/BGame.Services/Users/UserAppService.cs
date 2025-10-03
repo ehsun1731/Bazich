@@ -18,12 +18,12 @@ public class UserAppService(
     
     public async Task<string> Add(AddUserDto dto)
     {
-        await StopIfUsernameIsDuplicate(dto.Username);
-        await StopIfPhoneNumberIsDuplicate(dto.PhoneNumber);
+        await StopIfUsernameIsDuplicate(username: dto.Username);
+        await StopIfPhoneNumberIsDuplicate(dtoPhoneNumber: dto.PhoneNumber);
         var user = new User
         {
             Username = dto.Username,
-            Password = identityService.HashPassword(dto.Password),
+            Password = identityService.HashPassword(password: dto.Password),
             FirstName = dto.FirstName,
             LastName = dto.LastName,
             Email = dto.Email, 
@@ -32,7 +32,7 @@ public class UserAppService(
         };
         
         
-        repository.Add(user);
+        repository.Add(user: user);
         await unitOfWork.Save();
 
         return user.Id;
@@ -40,17 +40,17 @@ public class UserAppService(
 
     private async Task StopIfPhoneNumberIsDuplicate(string dtoPhoneNumber)
     {
-        if (await repository.IsExistByPhoneNumber(dtoPhoneNumber))
+        if (await repository.IsExistByPhoneNumber(phoneNumber: dtoPhoneNumber))
             throw new DuplicatePhoneNumberException();
     }
 
     public async Task<BaseUserInformationDto> AddGamerRole(string userId)
     {
-        var user = await repository.FindById(userId);
+        var user = await repository.FindById(userId: userId);
         var gamerRole = await repository
             .FindGamerRole();
 
-        user!.Roles.Add(new UserRole
+        user!.Roles.Add(item: new UserRole
             {
                 UserId = user.Id,
                 RoleId = gamerRole.Id
@@ -66,20 +66,20 @@ public class UserAppService(
             PhoneNumber = user.PhoneNumber,
             FirstName = user.FirstName,
             LastName = user.LastName,
-            Roles = user.Roles.Select(r => r.Role.Title).ToList()
+            Roles = user.Roles.Select(selector: r => r.Role.Title).ToList()
         };
     }
 
     private async Task StopIfUsernameIsDuplicate(string username)
     {
-        if (await repository.IsExistByUsername(username))
+        if (await repository.IsExistByUsername(username: username))
             throw new DuplicateUsernameException();
     }
     
     public async Task<FindUserResponseDto> FindByUsername(string username)
     {
         var user = await repository
-            .FindByUsername(username);
+            .FindByUsername(username: username);
         
 
         return new FindUserResponseDto
@@ -89,7 +89,7 @@ public class UserAppService(
             LastName = user?.LastName,
             PhoneNumber = user?.PhoneNumber,
             Roles = user != null ?
-                user.Roles.Select(r => r.Role.Title).ToList() : new List<string>(),
+                user.Roles.Select(selector: r => r.Role.Title).ToList() : new List<string>(),
             IsExist = user != null,
             Password = user?.Password
         };
@@ -97,10 +97,10 @@ public class UserAppService(
 
     public async Task<BaseUserInformationDto> AddGamenetRole(string userId)
     {
-        var user = await repository.FindById(userId);
+        var user = await repository.FindById(userId: userId);
         var gamenetRole = await repository.FindGamenetRole();
 
-        user!.Roles.Add(new UserRole
+        user!.Roles.Add(item: new UserRole
         {
             UserId = user.Id,
             RoleId = gamenetRole.Id
@@ -116,7 +116,7 @@ public class UserAppService(
             PhoneNumber = user.PhoneNumber,
             FirstName = user.FirstName,
             LastName = user.LastName,
-            Roles = user.Roles.Select(r => r.Role.Title).ToList()
+            Roles = user.Roles.Select(selector: r => r.Role.Title).ToList()
         };
     }
 }

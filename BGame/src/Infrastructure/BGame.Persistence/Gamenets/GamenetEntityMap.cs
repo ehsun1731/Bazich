@@ -8,24 +8,24 @@ public class GamenetEntityMap : IEntityTypeConfiguration<Gamenet>
 {
     public void Configure(EntityTypeBuilder<Gamenet> builder)
     {
-        builder.ToTable("Gamenets");
+        builder.ToTable(name: "Gamenets");
 
-        builder.HasKey(x => x.Id);
+        builder.HasKey(keyExpression: x => x.Id);
         
-        builder.Property(x => x.Id).ValueGeneratedOnAdd();
-        builder.Property(x => x.Name).IsRequired().HasMaxLength(150);
-        builder.Property(x => x.NationalCode).IsRequired().HasMaxLength(15);
-        builder.Property(x => x.UserId).IsRequired().HasMaxLength(255);
-        builder.Property(x => x.Licence).IsRequired().HasMaxLength(100);
-        builder.Property(x => x.XP).HasDefaultValue(0);
-        builder.Property(x => x.Rank).HasDefaultValue(0);
-        builder.Property(x => x.Address).IsRequired().HasMaxLength(2000);
-        builder.Property(x => x.CityId).IsRequired();
-        builder.Property(x => x.LandLinePhone).IsRequired(false).HasMaxLength(50);
-        builder.Property(x => x.Avatar).IsRequired(false).HasMaxLength(255);
-        builder.Property(x => x.BigPoster).IsRequired(false).HasMaxLength(255);
-        builder.Property(x => x.Description).IsRequired(false).HasMaxLength(2000);
-        builder.Property(x => x.IsValid).HasDefaultValue(false);
-        builder.Property(x => x.IsDeleted).HasDefaultValue(false);
+        builder.Property(propertyExpression: x => x.Id).ValueGeneratedOnAdd();
+        builder.Property(propertyExpression: x => x.Name).IsRequired().HasMaxLength(maxLength: 150);
+        builder.Property(propertyExpression: x => x.NationalCode).IsRequired().HasMaxLength(maxLength: 15);
+        builder.Property(propertyExpression: x => x.UserId).IsRequired().HasMaxLength(maxLength: 255);
+        builder.Property(propertyExpression: x => x.Licence).IsRequired().HasMaxLength(maxLength: 100);
+        builder.Property(propertyExpression: x => x.XP).HasDefaultValue(value: 0);
+        builder.Property(propertyExpression: x => x.Rank).HasDefaultValue(value: 0);
+        builder.Property(propertyExpression: x => x.Address).IsRequired().HasMaxLength(maxLength: 2000);
+        builder.Property(propertyExpression: x => x.CityId).IsRequired();
+        builder.Property(propertyExpression: x => x.LandLinePhone).IsRequired(required: false).HasMaxLength(maxLength: 50);
+        builder.Property(propertyExpression: x => x.Avatar).IsRequired(required: false).HasMaxLength(maxLength: 255);
+        builder.Property(propertyExpression: x => x.BigPoster).IsRequired(required: false).HasMaxLength(maxLength: 255);
+        builder.Property(propertyExpression: x => x.Description).IsRequired(required: false).HasMaxLength(maxLength: 2000);
+        builder.Property(propertyExpression: x => x.IsValid).HasDefaultValue(value: false);
+        builder.Property(propertyExpression: x => x.IsDeleted).HasDefaultValue(value: false);
     }
 }

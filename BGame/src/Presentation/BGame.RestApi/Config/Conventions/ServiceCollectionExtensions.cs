@@ -6,9 +6,9 @@ internal static class ServiceCollectionExtensions
 {
     public static IMvcBuilder AddCustomConventions(this IMvcBuilder builder)
     {
-        builder.AddMvcOptions(options =>
+        builder.AddMvcOptions(setupAction: options =>
         {
-            options.Conventions.Add(new RouteSuffixConvention());
+            options.Conventions.Add(item: new RouteSuffixConvention());
         });
 
         return builder;

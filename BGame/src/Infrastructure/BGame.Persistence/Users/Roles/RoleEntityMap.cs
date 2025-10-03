@@ -8,11 +8,11 @@ public class RoleEntityMap : IEntityTypeConfiguration<Role>
 {
     public void Configure(EntityTypeBuilder<Role> builder)
     {
-        builder.ToTable("Roles");
+        builder.ToTable(name: "Roles");
         
-        builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedOnAdd().IsRequired();
-        builder.Property(x => x.Title).IsRequired().HasMaxLength(50);
+        builder.HasKey(keyExpression: x => x.Id);
+        builder.Property(propertyExpression: x => x.Id).ValueGeneratedOnAdd().IsRequired();
+        builder.Property(propertyExpression: x => x.Title).IsRequired().HasMaxLength(maxLength: 50);
         
         // builder.HasData(
         //     new Role { Id = 1, Name = "Admin" },

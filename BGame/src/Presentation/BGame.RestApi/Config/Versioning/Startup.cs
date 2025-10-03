@@ -10,33 +10,33 @@ internal static class Startup
         this IServiceCollection services, string apiVersion)
     {
         // Versioning setup
-        services.AddApiVersioning(options =>
+        services.AddApiVersioning(setupAction: options =>
         {
             options.AssumeDefaultVersionWhenUnspecified = true;
-            var parts = apiVersion.Split('.');
+            var parts = apiVersion.Split(separator: '.');
             options.DefaultApiVersion = new ApiVersion(
-                int.Parse(parts[0]),
-                int.Parse(parts[1])
+                majorVersion: int.Parse(s: parts[0]),
+                minorVersion: int.Parse(s: parts[1])
             );
             options.ReportApiVersions = true;
         });
 
         // ApiExplorer for Swagger + Versioning
-        services.AddVersionedApiExplorer(options =>
+        services.AddVersionedApiExplorer(setupAction: options =>
         {
             options.GroupNameFormat = "'v'VVV";
             options.SubstituteApiVersionInUrl = true;
         });
 
         // Configure Swagger for multiple API versions
-        services.AddSwaggerGen(options =>
+        services.AddSwaggerGen(setupAction: options =>
         {
             var provider = services.BuildServiceProvider()
                 .GetRequiredService<IApiVersionDescriptionProvider>();
 
             foreach (var description in provider.ApiVersionDescriptions)
             {
-                options.SwaggerDoc(description.GroupName, new OpenApiInfo
+                options.SwaggerDoc(name: description.GroupName, info: new OpenApiInfo
                 {
                     Title = $"BGame API {description.ApiVersion}",
                     Version = description.ApiVersion.ToString()

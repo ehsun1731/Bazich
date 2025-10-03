@@ -1,4 +1,5 @@
 using BGame.Entities.Gamers;
+using BGame.Entities.Gamers.Games;
 using BGame.Entities.Games;
 using BGame.Services.Gamers.Contracts;
 using BGame.Services.Gamers.Contracts.DTOs.Request;

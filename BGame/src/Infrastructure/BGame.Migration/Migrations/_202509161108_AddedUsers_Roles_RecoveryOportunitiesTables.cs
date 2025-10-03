@@ -4,7 +4,7 @@ using FluentMigrator;
 namespace Clinic.Migrations.Migrations;
 
 [Migration(202509161108)]
-public class _202509161108_AddedUsersTables: Migration
+public class _202509161108_AddedUsers_Roles_RecoveryOportunitiesTables: Migration
 {
     public override void Up()
     {
@@ -12,10 +12,12 @@ public class _202509161108_AddedUsersTables: Migration
         CreateRolesTable();
         Execute.Script("Seeds/InsertRoles.sql");
         CreateUserRolesTable();
+        CreateRecoveryOpportunitiesTable();
     }
 
     public override void Down()
     {
+        Delete.Table("RecoveryOpportunities");
         Delete.Table("UserRoles");
         Delete.Table("Roles");
         Delete.Table("Users");
@@ -59,6 +61,20 @@ public class _202509161108_AddedUsersTables: Migration
         Create.ForeignKey("FK_UserRoles_RoleId_Roles_Id")
             .FromTable("UserRoles").ForeignColumn("RoleId")
             .ToTable("Roles").PrimaryColumn("Id")
+            .OnDelete(Rule.Cascade);
+    }
+
+    private void CreateRecoveryOpportunitiesTable()
+    {
+        Create.Table("RecoveryOpportunities")
+            .WithColumn("Id").AsInt64().PrimaryKey().Identity().NotNullable()
+            .WithColumn("UserId").AsString(255).NotNullable()
+            .WithColumn("Validity_Start").AsDouble().NotNullable()
+            .WithColumn("Validity_End").AsDouble().NotNullable();
+
+        Create.ForeignKey("FK_RecoveryOpportunities_UserId_Users_Id")
+            .FromTable("RecoveryOpportunities").ForeignColumn("UserId")
+            .ToTable("Users").PrimaryColumn("Id")
             .OnDelete(Rule.Cascade);
     }
 }

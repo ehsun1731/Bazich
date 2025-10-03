@@ -8,18 +8,18 @@ public class PlatformEntityMap : IEntityTypeConfiguration<PlatformCount>
 {
     public void Configure(EntityTypeBuilder<PlatformCount> builder)
     {
-        builder.ToTable("Platforms");
+        builder.ToTable(name: "Platforms");
         
-        builder.HasKey(x => x.Id);
+        builder.HasKey(keyExpression: x => x.Id);
         
-        builder.Property(x => x.Id).ValueGeneratedOnAdd();
-        builder.Property(x => x.ComputerCount).HasDefaultValue(0);
-        builder.Property(x => x.Ps5Count).HasDefaultValue(0);
-        builder.Property(x => x.Ps4Count).HasDefaultValue(0);
-        builder.Property(x => x.XboxCount).HasDefaultValue(0);
+        builder.Property(propertyExpression: x => x.Id).ValueGeneratedOnAdd();
+        builder.Property(propertyExpression: x => x.ComputerCount).HasDefaultValue(value: 0);
+        builder.Property(propertyExpression: x => x.Ps5Count).HasDefaultValue(value: 0);
+        builder.Property(propertyExpression: x => x.Ps4Count).HasDefaultValue(value: 0);
+        builder.Property(propertyExpression: x => x.XboxCount).HasDefaultValue(value: 0);
 
-        builder.HasOne(x => x.Gamenet)
-            .WithOne(g => g.PlatformCount)
-            .HasForeignKey<PlatformCount>(x => x.GamenetId);
+        builder.HasOne(navigationExpression: x => x.Gamenet)
+            .WithOne(navigationExpression: g => g.PlatformCount)
+            .HasForeignKey<PlatformCount>(foreignKeyExpression: x => x.GamenetId);
     }
 }
