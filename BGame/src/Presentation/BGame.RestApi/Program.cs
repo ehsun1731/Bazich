@@ -14,7 +14,7 @@ using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
 using Microsoft.AspNetCore.Mvc.ApiExplorer;
 
-var builder = WebApplication.CreateBuilder(args);
+var builder = WebApplication.CreateBuilder(args: args);
 
 // Add services to the container.
 builder.Services.AddControllers();
@@ -22,36 +22,36 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 // VersionApi
-builder.Services.AddVersionedSwagger(ApiVersionConstants.Current);
+builder.Services.AddVersionedSwagger(apiVersion: ApiVersionConstants.Current);
 // Conventions
 builder.Services.AddControllers().AddCustomConventions(); 
 
 // DbContext
 builder.Services
     .AddDbContext<EfDataContext>(
-        option => option.UseSqlServer(
-            builder.Configuration.GetConnectionString("DefaultConnection")));
+        optionsAction: option => option.UseSqlServer(
+            connectionString: builder.Configuration.GetConnectionString(name: "DefaultConnection")));
 
 // Jwt & Minio config
 builder.Services.Configure<JwtSettings>(
-    builder.Configuration.GetSection("Jwt"));
-var jwtSettings = builder.Configuration.GetSection("Jwt").Get<JwtSettings>();
-var key = Encoding.UTF8.GetBytes(jwtSettings.Secret);
+    config: builder.Configuration.GetSection(key: "Jwt"));
+var jwtSettings = builder.Configuration.GetSection(key: "Jwt").Get<JwtSettings>();
+var key = Encoding.UTF8.GetBytes(s: jwtSettings.Secret);
 
 builder.Services.Configure<MinioSettings>(
-    builder.Configuration.GetSection("Minio"));
+    config: builder.Configuration.GetSection(key: "Minio"));
 
 // Authentication & Authorization
-builder.Services.AddAuthentication(x =>
+builder.Services.AddAuthentication(configureOptions: x =>
 {
     x.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
     x.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
     x.DefaultScheme = JwtBearerDefaults.AuthenticationScheme;
-}).AddJwtBearer(x =>
+}).AddJwtBearer(configureOptions: x =>
 {
     x.TokenValidationParameters = new TokenValidationParameters
     {
-        IssuerSigningKey = new SymmetricSecurityKey(key),
+        IssuerSigningKey = new SymmetricSecurityKey(key: key),
         ValidateIssuerSigningKey = true,
         ValidateLifetime = true,
         ValidIssuer = jwtSettings.Issuer,
@@ -61,39 +61,39 @@ builder.Services.AddAuthentication(x =>
     };
 });
 
-builder.Services.AddAuthorization(x =>
+builder.Services.AddAuthorization(configure: x =>
 {
-    x.AddPolicy("Admin",
-        p => p.RequireClaim("admin", "true"));
+    x.AddPolicy(name: "Admin",
+        configurePolicy: p => p.RequireClaim(claimType: "admin", allowedValues: "true"));
 
-    x.AddPolicy("Gamenet",
-        p => p.RequireAssertion(c =>
-            c.User.HasClaim(m => m is { Type: "gamenet", Value: "true" })));
+    x.AddPolicy(name: "Gamenet",
+        configurePolicy: p => p.RequireAssertion(handler: c =>
+            c.User.HasClaim(match: m => m is { Type: "gamenet", Value: "true" })));
 
-    x.AddPolicy("Gamer",
-        p => p.RequireAssertion(c =>
-            c.User.HasClaim(m => m is { Type: "gamer", Value: "true" })));
+    x.AddPolicy(name: "Gamer",
+        configurePolicy: p => p.RequireAssertion(handler: c =>
+            c.User.HasClaim(match: m => m is { Type: "gamer", Value: "true" })));
 
-    x.AddPolicy("Staff",
-        p => p.RequireAssertion(c =>
-            c.User.HasClaim(m => m is { Type: "staff", Value: "true" })));
+    x.AddPolicy(name: "Staff",
+        configurePolicy: p => p.RequireAssertion(handler: c =>
+            c.User.HasClaim(match: m => m is { Type: "staff", Value: "true" })));
 });
 
 // CORS
-builder.Services.AddCors(options =>
+builder.Services.AddCors(setupAction: options =>
 {
-    options.AddPolicy("AllowAllOrigins",
-        builder => builder
+    options.AddPolicy(name: "AllowAllOrigins",
+        configurePolicy: builder => builder
             .AllowAnyOrigin()
             .AllowAnyMethod()
             .AllowAnyHeader());
 });
 
 // Autofac
-builder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory());
-builder.Host.ConfigureContainer<ContainerBuilder>(containerBuilder =>
+builder.Host.UseServiceProviderFactory(factory: new AutofacServiceProviderFactory());
+builder.Host.ConfigureContainer<ContainerBuilder>(configureDelegate: containerBuilder =>
 {
-    containerBuilder.RegisterModule(new DependencyInjectionModule());
+    containerBuilder.RegisterModule(module: new DependencyInjectionModule());
 });
 
 var app = builder.Build();
@@ -106,13 +106,13 @@ if (app.Environment.IsDevelopment())
     // Swagger UI for all versions
     var provider =
         app.Services.GetRequiredService<IApiVersionDescriptionProvider>();
-    app.UseSwaggerUI(options =>
+    app.UseSwaggerUI(setupAction: options =>
     {
         foreach (var description in provider.ApiVersionDescriptions)
         {
             options.SwaggerEndpoint(
-                $"/swagger/{description.GroupName}/swagger.json",
-                description.GroupName.ToUpperInvariant());
+                url: $"/swagger/{description.GroupName}/swagger.json",
+                name: description.GroupName.ToUpperInvariant());
         }
     });
 
@@ -121,7 +121,7 @@ if (app.Environment.IsDevelopment())
     app.UseDeveloperExceptionPage();
 }
 
-app.UseCors("AllowAllOrigins");
+app.UseCors(policyName: "AllowAllOrigins");
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();

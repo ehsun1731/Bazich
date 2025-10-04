@@ -1,8 +1,8 @@
-using BGame.Entities.Users.UserRoles;
+using BGame.Entities.Users;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace BGame.Persistence.Users.UserRoles;
+namespace BGame.Persistence.Users;
 
 public class UserRoleEntityMap : IEntityTypeConfiguration<UserRole>
 {

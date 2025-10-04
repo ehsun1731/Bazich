@@ -8,10 +8,10 @@ public class ProvinceEntityMap : IEntityTypeConfiguration<Province>
 {
     public void Configure(EntityTypeBuilder<Province> builder)
     {
-        builder.ToTable("Provinces");
+        builder.ToTable(name: "Provinces");
         
-        builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedOnAdd();
-        builder.Property(x => x.Name).IsRequired().HasMaxLength(168);
+        builder.HasKey(keyExpression: x => x.Id);
+        builder.Property(propertyExpression: x => x.Id).ValueGeneratedOnAdd();
+        builder.Property(propertyExpression: x => x.Name).IsRequired().HasMaxLength(maxLength: 168);
     }
 }

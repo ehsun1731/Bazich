@@ -9,7 +9,7 @@ public static class DbContextHelper
         Action<TDbContext> manipulate)
         where TDbContext : DbContext
     {
-        manipulate(dbContext);
+        manipulate(obj: dbContext);
         dbContext.SaveChanges();
     }
     
@@ -19,7 +19,7 @@ public static class DbContextHelper
         where TDbContext : DbContext
         where TEntity : class
     {
-        dbContext.Add(entity);
+        dbContext.Add(entity: entity);
         dbContext.SaveChanges();
     }
 
@@ -29,7 +29,7 @@ public static class DbContextHelper
         where TDbContext : DbContext
         where TEntity : class, new()
     {
-        entities.ForEach(entity => dbContext.Add(entity));
+        entities.ForEach(action: entity => dbContext.Add(entity: entity));
         dbContext.SaveChanges();
     }
 }

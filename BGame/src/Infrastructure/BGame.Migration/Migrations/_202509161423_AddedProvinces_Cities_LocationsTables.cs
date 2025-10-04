@@ -11,7 +11,7 @@ public class _202509161423_AddedProvinces_Cities_LocationsTables : Migration
     {
         CreateProvincesTable();
         CreateCitiesTable();
-        Execute.Script("Seeds/InsertProvincesAndCites.sql");
+        this.Safe().Script("Seeds/InsertProvincesAndCites.sql");
     }
 
     public override void Down()
@@ -32,8 +32,8 @@ public class _202509161423_AddedProvinces_Cities_LocationsTables : Migration
         Create.Table("Cities")
             .WithColumn("Id").AsInt32().PrimaryKey().Identity().NotNullable()
             .WithColumn("Name").AsString(168).NotNullable()
-            .WithColumn("Latitude").AsDouble().NotNullable()
-            .WithColumn("Longitude").AsDouble().NotNullable()
+            .WithColumn("CenterCoordinate_Latitude").AsDouble().NotNullable()
+            .WithColumn("CenterCoordinate_Longitude").AsDouble().NotNullable()
             .WithColumn("ProvinceId").AsInt32().NotNullable();
 
         Create.ForeignKey("FK_Cities_ProvinceId_Provinces_Id")

@@ -8,17 +8,17 @@ public class TournamentTeamsEntityMap : IEntityTypeConfiguration<TournamentTeam>
 {
     public void Configure(EntityTypeBuilder<TournamentTeam> builder)
     {
-        builder.ToTable("TournamentTeams");
+        builder.ToTable(name: "TournamentTeams");
         
-        builder.HasKey(x => x.Id);
+        builder.HasKey(keyExpression: x => x.Id);
         
-        builder.Property(x => x.Id).ValueGeneratedOnAdd();
-        builder.Property(x => x.Place).IsRequired(false);
-        builder.Property(x => x.Title).IsRequired().HasMaxLength(100);
-        builder.Property(x => x.GamerId).IsRequired();
+        builder.Property(propertyExpression: x => x.Id).ValueGeneratedOnAdd();
+        builder.Property(propertyExpression: x => x.Place).IsRequired(required: false);
+        builder.Property(propertyExpression: x => x.Title).IsRequired().HasMaxLength(maxLength: 100);
+        builder.Property(propertyExpression: x => x.GamerId).IsRequired();
 
-        builder.HasOne(x => x.Tournament)
-            .WithMany(x => x.Teams)
-            .HasForeignKey(x => x.TournamentId);
+        builder.HasOne(navigationExpression: x => x.Tournament)
+            .WithMany(navigationExpression: x => x.Teams)
+            .HasForeignKey(foreignKeyExpression: x => x.TournamentId);
     }
 }

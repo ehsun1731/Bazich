@@ -1,6 +1,6 @@
 using BGame.Entities.Gamenets;
 using BGame.Entities.Gamenets.Platforms;
-using BGame.Entities.Locations.Coordinates;
+using BGame.Entities.Infrastructure.Entities.Coordinates;
 using BGame.Services.Gamenets.Contracts;
 using BGame.Services.Gamenets.Contracts.DTOs;
 using BGame.Services.UnitOfWorks;

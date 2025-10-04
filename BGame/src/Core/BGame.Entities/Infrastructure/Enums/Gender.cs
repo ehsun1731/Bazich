@@ -1,4 +1,4 @@
-namespace BGame.Entities.Utils;
+namespace BGame.Entities.Infrastructure.Enums;
 
 public enum Gender : byte
 {

@@ -8,21 +8,20 @@ public class GamerEntityMap : IEntityTypeConfiguration<Gamer>
 {
     public void Configure(EntityTypeBuilder<Gamer> builder)
     {
-        builder.ToTable("Gamers");
-        
-        builder.HasKey(x => x.Id);
-        
-        builder.Property(x => x.Id).ValueGeneratedOnAdd();
-        builder.Property(x => x.CityId).IsRequired();
-        builder.Property(x => x.UserId).IsRequired().HasMaxLength(255);
-        builder.Property(x => x.Gender).IsRequired();
-        builder.Property(x => x.Avatar).IsRequired(false).HasMaxLength(255);
-        builder.Property(x => x.Rank).HasDefaultValue(0);
-        builder.Property(x => x.NickName).IsRequired().HasMaxLength(150);
-        builder.Property(x => x.IsLocked).HasDefaultValue(false);
-        builder.Property(x => x.Xp).HasDefaultValue(0);
-        builder.Property(x => x.BirthDate).IsRequired();
-        // builder.Property(x => x.GamePlatform).IsRequired(); //batman
-        builder.Property(x => x.IsDeleted).HasDefaultValue(false);
+        builder.ToTable(name: "Gamers");
+        builder.HasKey(keyExpression: x => x.Id);
+        builder.Property(propertyExpression: x => x.Id).ValueGeneratedOnAdd();
+        builder.Property(propertyExpression: x => x.UserId).HasMaxLength(maxLength: 255).IsRequired();
+        builder.Property(propertyExpression: x => x.NickName).HasMaxLength(maxLength: 150).IsRequired();
+        builder.Property(propertyExpression: x => x.Rank).HasDefaultValue(value: 0).IsRequired();
+        builder.Property(propertyExpression: x => x.Xp).HasDefaultValue(value: 0).IsRequired();
+        builder.Property(propertyExpression: x => x.PlatformId).IsRequired();
+        builder.Property(propertyExpression: x => x.CityId).IsRequired();
+        builder.Property(propertyExpression: x => x.InviteCode).HasMaxLength(maxLength: 20).IsRequired();
+        builder.Property(propertyExpression: x => x.Avatar).HasMaxLength(maxLength: 255).IsRequired(required: false);
+        builder.Property(propertyExpression: x => x.IsActive).HasDefaultValue(value: false).IsRequired();
+        builder.Property(propertyExpression: x => x.IsDeleted).HasDefaultValue(value: false).IsRequired();
+        builder.Property(propertyExpression: x => x.Gender).IsRequired();
+        builder.Property(propertyExpression: x => x.BirthDate).IsRequired();
     }
 }

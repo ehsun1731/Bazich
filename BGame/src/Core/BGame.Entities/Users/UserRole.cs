@@ -1,6 +1,6 @@
 using BGame.Entities.Users.Roles;
 
-namespace BGame.Entities.Users.UserRoles;
+namespace BGame.Entities.Users;
 
 public class UserRole
 {

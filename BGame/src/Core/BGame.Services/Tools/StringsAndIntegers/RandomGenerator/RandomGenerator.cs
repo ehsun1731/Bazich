@@ -7,17 +7,17 @@ public static class RandomGenerator
         "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
     public static string Alphanumeric(int length)
     {
-        var base64 = Convert.ToBase64String(Guid.NewGuid().ToByteArray());
-        var filtered = new string(base64.Where(c =>
-                AlphanumericChars.Contains(c)).ToArray());
+        var base64 = Convert.ToBase64String(inArray: Guid.NewGuid().ToByteArray());
+        var filtered = new string(value: base64.Where(predicate: c =>
+                AlphanumericChars.Contains(value: c)).ToArray());
         
         while (filtered.Length < length)
         {
-            base64 = Convert.ToBase64String(Guid.NewGuid().ToByteArray());
-            filtered += new string(base64.Where(c =>
-                AlphanumericChars.Contains(c)).ToArray());
+            base64 = Convert.ToBase64String(inArray: Guid.NewGuid().ToByteArray());
+            filtered += new string(value: base64.Where(predicate: c =>
+                AlphanumericChars.Contains(value: c)).ToArray());
         }
 
-        return filtered.Substring(0, length);
+        return filtered.Substring(startIndex: 0, length: length);
     }
 }

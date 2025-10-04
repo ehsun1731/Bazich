@@ -8,16 +8,16 @@ public class TourPaymentEntityMap : IEntityTypeConfiguration<TourPayment>
 {
     public void Configure(EntityTypeBuilder<TourPayment> builder)
     {
-        builder.ToTable("TourPayments");
+        builder.ToTable(name: "TourPayments");
         
-        builder.HasKey(x => x.Id);
+        builder.HasKey(keyExpression: x => x.Id);
         
-        builder.Property(x => x.Id).IsRequired().HasMaxLength(255);
-        builder.Property(x => x.GamerId).IsRequired();
-        builder.Property(x => x.GamenetId).IsRequired();
-        builder.Property(x => x.TournamentId).IsRequired();
-        builder.Property(x => x.Amount).IsRequired().HasColumnType("decimal(19,4)");
-        builder.Property(x => x.Date).IsRequired();
-        builder.Property(x => x.Status).IsRequired();
+        builder.Property(propertyExpression: x => x.Id).IsRequired().HasMaxLength(maxLength: 255);
+        builder.Property(propertyExpression: x => x.GamerId).IsRequired();
+        builder.Property(propertyExpression: x => x.GamenetId).IsRequired();
+        builder.Property(propertyExpression: x => x.TournamentId).IsRequired();
+        builder.Property(propertyExpression: x => x.Amount).IsRequired().HasColumnType(typeName: "decimal(19,4)");
+        builder.Property(propertyExpression: x => x.Date).IsRequired();
+        builder.Property(propertyExpression: x => x.Status).IsRequired();
     }
 }

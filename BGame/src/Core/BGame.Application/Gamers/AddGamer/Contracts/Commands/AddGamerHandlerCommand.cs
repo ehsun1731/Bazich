@@ -1,5 +1,6 @@
 using BGame.Entities.Games;
-using BGame.Entities.Utils;
+using BGame.Entities.Games.Platforms;
+using BGame.Entities.Infrastructure.Enums;
 
 namespace BGame.Application.Gamers.AddGamer.Contracts.DTOs;
 

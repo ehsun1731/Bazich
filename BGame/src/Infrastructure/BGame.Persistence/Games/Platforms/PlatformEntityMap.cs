@@ -8,13 +8,13 @@ public class PlatformEntityMap : IEntityTypeConfiguration<Platform>
 {
     public void Configure(EntityTypeBuilder<Platform> builder)
     {
-        builder.ToTable("Platforms");
-        builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedOnAdd().IsRequired();
-        builder.Property(_ => _.Title).HasMaxLength(100).IsRequired();
-        builder.Property(_ => _.Description).HasMaxLength(250).IsRequired(false);
-        builder.Property(_ => _.Media).HasMaxLength(36).IsRequired();
-        builder.Property(_ => _.ForGamer).IsRequired();
-        builder.Property(_ => _.ForGamenet).IsRequired();
+        builder.ToTable(name: "Platforms");
+        builder.HasKey(keyExpression: x => x.Id);
+        builder.Property(propertyExpression: x => x.Id).ValueGeneratedOnAdd().IsRequired();
+        builder.Property(propertyExpression: _ => _.Title).HasMaxLength(maxLength: 100).IsRequired();
+        builder.Property(propertyExpression: _ => _.Description).HasMaxLength(maxLength: 250).IsRequired(required: false);
+        builder.Property(propertyExpression: _ => _.Media).HasMaxLength(maxLength: 36).IsRequired();
+        builder.Property(propertyExpression: _ => _.ForGamer).IsRequired();
+        builder.Property(propertyExpression: _ => _.ForGamenet).IsRequired();
     }
 }

@@ -9,25 +9,25 @@ namespace Clinic.Migrations
     {
         static void Main(string[] args)
         {
-            var options = GetSettings(args, Directory.GetCurrentDirectory());
+            var options = GetSettings(args: args, baseDir: Directory.GetCurrentDirectory());
 
             var connectionString = options.ConnectionString;
 
-            CreateDatabase(connectionString);
+            CreateDatabase(connectionString: connectionString);
 
-            var runner = CreateRunner(connectionString, options);
+            var runner = CreateRunner(connectionString: connectionString, options: options);
 
             runner.MigrateUp();
         }
 
         private static void CreateDatabase(string connectionString)
         {
-            var databaseName = GetDatabaseName(connectionString);
-            string masterConnectionString = ChangeDatabaseName(connectionString, "master");
+            var databaseName = GetDatabaseName(connectionString: connectionString);
+            string masterConnectionString = ChangeDatabaseName(connectionString: connectionString, databaseName: "master");
             var commandScript = $"if db_id(N'{databaseName}') is null create database [{databaseName}]";
 
-            using var connection = new SqlConnection(masterConnectionString);
-            using var command = new SqlCommand(commandScript, connection);
+            using var connection = new SqlConnection(connectionString: masterConnectionString);
+            using var command = new SqlCommand(cmdText: commandScript, connection: connection);
             connection.Open();
             command.ExecuteNonQuery();
             connection.Close();
@@ -35,7 +35,7 @@ namespace Clinic.Migrations
 
         private static string ChangeDatabaseName(string connectionString, string databaseName)
         {
-            var csb = new SqlConnectionStringBuilder(connectionString)
+            var csb = new SqlConnectionStringBuilder(connectionString: connectionString)
             {
                 InitialCatalog = databaseName
             };
@@ -44,19 +44,19 @@ namespace Clinic.Migrations
 
         private static string GetDatabaseName(string connectionString)
         {
-            return new SqlConnectionStringBuilder(connectionString).InitialCatalog;
+            return new SqlConnectionStringBuilder(connectionString: connectionString).InitialCatalog;
         }
 
         private static IMigrationRunner CreateRunner(string connectionString, MigrationSettings options)
         {
             var container = new ServiceCollection()
                 .AddFluentMigratorCore()
-                .ConfigureRunner(_ => _
+                .ConfigureRunner(configure: _ => _
                     .AddSqlServer()
-                    .WithGlobalConnectionString(connectionString)
-                    .ScanIn(typeof(Program).Assembly).For.All())
-                .AddSingleton(options)
-                .AddLogging(_ => _.AddFluentMigratorConsole())
+                    .WithGlobalConnectionString(connectionStringOrName: connectionString)
+                    .ScanIn(assemblies: typeof(Program).Assembly).For.All())
+                .AddSingleton(implementationInstance: options)
+                .AddLogging(configure: _ => _.AddFluentMigratorConsole())
                 .BuildServiceProvider();
             return container.GetRequiredService<IMigrationRunner>();
         }
@@ -64,14 +64,14 @@ namespace Clinic.Migrations
         private static MigrationSettings GetSettings(string[] args, string baseDir)
         {
             var configurations = new ConfigurationBuilder()
-                .SetBasePath(baseDir)
-                .AddJsonFile("appsettings.json", optional: true, reloadOnChange: true)
+                .SetBasePath(basePath: baseDir)
+                .AddJsonFile(path: "appsettings.json", optional: true, reloadOnChange: true)
                 .AddEnvironmentVariables()
-                .AddCommandLine(args)
+                .AddCommandLine(args: args)
                 .Build();
 
             var settings = new MigrationSettings();
-            settings.ConnectionString = configurations.GetValue<string>("ConnectionString");
+            settings.ConnectionString = configurations.GetValue<string>(key: "ConnectionString");
             return settings;
         }
     }

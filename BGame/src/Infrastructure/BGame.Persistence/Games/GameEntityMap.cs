@@ -8,11 +8,11 @@ public class GameEntityMap : IEntityTypeConfiguration<Game>
 {
     public void Configure(EntityTypeBuilder<Game> builder)
     {
-        builder.ToTable("Games");
-        builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedOnAdd().IsRequired();
-        builder.Property(x => x.Tile).HasMaxLength(100).IsRequired();
-        builder.Property(x => x.Description).HasMaxLength(250).IsRequired(false);
-        builder.Property(x => x.Media).HasMaxLength(36).IsRequired();
+        builder.ToTable(name: "Games");
+        builder.HasKey(keyExpression: x => x.Id);
+        builder.Property(propertyExpression: x => x.Id).ValueGeneratedOnAdd().IsRequired();
+        builder.Property(propertyExpression: x => x.Tile).HasMaxLength(maxLength: 100).IsRequired();
+        builder.Property(propertyExpression: x => x.Description).HasMaxLength(maxLength: 250).IsRequired(required: false);
+        builder.Property(propertyExpression: x => x.Media).HasMaxLength(maxLength: 36).IsRequired();
     }
 }

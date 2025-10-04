@@ -1,7 +1,6 @@
 using BGame.Contracts;
 using BGame.Entities.Users;
 using BGame.Entities.Users.Roles;
-using BGame.Entities.Users.UserRoles;
 
 namespace BGame.Services.Users.Contracts;
 

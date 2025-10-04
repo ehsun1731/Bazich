@@ -1,6 +1,4 @@
-using BGame.Entities.Games.Categories;
-
-namespace BGame.Entities.Games;
+namespace BGame.Entities.Games.Categories;
 
 public class GameCategory
 {

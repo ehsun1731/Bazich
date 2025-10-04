@@ -8,25 +8,25 @@ public class CityEntityMap : IEntityTypeConfiguration<City>
 {
     public void Configure(EntityTypeBuilder<City> builder)
     {
-        builder.ToTable("Cities");
+        builder.ToTable(name: "Cities");
 
-        builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedOnAdd();
-        builder.Property(x => x.Name).IsRequired().HasMaxLength(168);
+        builder.HasKey(keyExpression: x => x.Id);
+        builder.Property(propertyExpression: x => x.Id).ValueGeneratedOnAdd();
+        builder.Property(propertyExpression: x => x.Name).IsRequired().HasMaxLength(maxLength: 168);
 
-        builder.OwnsOne(_ => _.CenterCoordinate, coordinate =>
+        builder.OwnsOne(navigationExpression: _ => _.CenterCoordinate, buildAction: coordinate =>
         {
-            coordinate.Property(_ => _.Latitude)
-                .HasColumnName("Latitude")
+            coordinate.Property(propertyExpression: _ => _.Latitude)
+                .HasColumnName(name: "CenterCoordinate_Latitude")
                 .IsRequired();
-            coordinate.Property(_ => _.Longitude)
-                .HasColumnName("Longitude")
+            coordinate.Property(propertyExpression: _ => _.Longitude)
+                .HasColumnName(name: "CenterCoordinate_Longitude")
                 .IsRequired();
         });
 
-        builder.HasOne(x => x.Province)
-            .WithMany(p => p.Cities)
-            .HasForeignKey(x => x.ProvinceId)
-            .OnDelete(DeleteBehavior.Cascade);
+        builder.HasOne(navigationExpression: x => x.Province)
+            .WithMany(navigationExpression: p => p.Cities)
+            .HasForeignKey(foreignKeyExpression: x => x.ProvinceId)
+            .OnDelete(deleteBehavior: DeleteBehavior.Cascade);
     }
 }

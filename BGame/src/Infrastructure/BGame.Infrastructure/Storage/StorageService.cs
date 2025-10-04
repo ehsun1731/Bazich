@@ -16,8 +16,8 @@ public class StorageService : IStorageService
         _settings = options.Value;
 
         _client = new MinioClient()
-            .WithEndpoint(_settings.Endpoint)
-            .WithCredentials(_settings.AccessKey, _settings.SecretKey)
+            .WithEndpoint(endpoint: _settings.Endpoint)
+            .WithCredentials(accessKey: _settings.AccessKey, secretKey: _settings.SecretKey)
             .Build();
     }
 
@@ -26,12 +26,12 @@ public class StorageService : IStorageService
         var objectName = Guid.NewGuid().ToString();
 
         bool found = await _client.BucketExistsAsync(
-            new BucketExistsArgs().WithBucket(_settings.Bucket));
+            args: new BucketExistsArgs().WithBucket(bucket: _settings.Bucket));
 
         if (!found)
         {
             await _client.MakeBucketAsync(
-                new MakeBucketArgs().WithBucket(_settings.Bucket));
+                args: new MakeBucketArgs().WithBucket(bucket: _settings.Bucket));
         }
         
         var metaData = new Dictionary<string, string>
@@ -39,13 +39,13 @@ public class StorageService : IStorageService
             { "X-Amz-Meta-Filename", file.FileName }
         };
 
-        await _client.PutObjectAsync(new PutObjectArgs()
-            .WithBucket(_settings.Bucket)
-            .WithObject(objectName)
-            .WithStreamData(file.Content)
-            .WithObjectSize(file.Content.Length)
-            .WithContentType(file.ContentType)
-            .WithHeaders(metaData));
+        await _client.PutObjectAsync(args: new PutObjectArgs()
+            .WithBucket(bucket: _settings.Bucket)
+            .WithObject(obj: objectName)
+            .WithStreamData(data: file.Content)
+            .WithObjectSize(size: file.Content.Length)
+            .WithContentType(type: file.ContentType)
+            .WithHeaders(headers: metaData));
 
         return objectName;
     }
@@ -54,18 +54,18 @@ public class StorageService : IStorageService
     {
         try
         {
-            var stat = await _client.StatObjectAsync(new StatObjectArgs()
-                .WithBucket(_settings.Bucket)
-                .WithObject(objectName));
+            var stat = await _client.StatObjectAsync(args: new StatObjectArgs()
+                .WithBucket(bucket: _settings.Bucket)
+                .WithObject(obj: objectName));
 
             using var ms = new MemoryStream();
 
-            await _client.GetObjectAsync(new GetObjectArgs()
-                .WithBucket(_settings.Bucket)
-                .WithObject(objectName)
-                .WithCallbackStream(stream => stream.CopyTo(ms)));
+            await _client.GetObjectAsync(args: new GetObjectArgs()
+                .WithBucket(bucket: _settings.Bucket)
+                .WithObject(obj: objectName)
+                .WithCallbackStream(cb: stream => stream.CopyTo(destination: ms)));
 
-            stat.MetaData.TryGetValue("filename", out var fileName);
+            stat.MetaData.TryGetValue(key: "filename", value: out var fileName);
 
             return (ms.ToArray(), stat.ContentType, fileName);
         }

@@ -38,7 +38,7 @@ SET
 IDENTITY_INSERT Provinces OFF;
 
 
-INSERT INTO Cities (Name, Latitude, Longitude, ProvinceId)
+INSERT INTO Cities (Name, CenterCoordinate_Latitude, CenterCoordinate_Longitude, ProvinceId)
 VALUES
 
     -- // THERAN 1
