@@ -1,5 +1,7 @@
 using System.Data;
 using FluentMigrator;
+using FluentMigrator.Runner.Processors.Postgres;
+using Microsoft.Extensions.Logging;
 
 namespace Clinic.Migrations.Migrations;
 
@@ -10,7 +12,7 @@ public class _202509161108_AddedUsers_Roles_RecoveryOportunitiesTables: Migratio
     {
         CreateUsersTable();
         CreateRolesTable();
-        Execute.Script("Seeds/InsertRoles.sql");
+        this.Safe().Script("Seeds/InsertRoles.sql");
         CreateUserRolesTable();
         CreateRecoveryOpportunitiesTable();
     }

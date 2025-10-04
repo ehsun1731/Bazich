@@ -11,7 +11,7 @@ public class _202509161423_AddedProvinces_Cities_LocationsTables : Migration
     {
         CreateProvincesTable();
         CreateCitiesTable();
-        Execute.Script("Seeds/InsertProvincesAndCites.sql");
+        this.Safe().Script("Seeds/InsertProvincesAndCites.sql");
     }
 
     public override void Down()
