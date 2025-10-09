@@ -1,13 +1,16 @@
 using BGame.Application.Gamenet.AddGamenet.Contracts.Commands;
+using BGame.Services.Common.Interfaces.identity;
 using BGame.Services.Gamenets.Contracts;
 using BGame.Services.Gamenets.Contracts.DTOs;
+using BGame.Services.Gamenets.Contracts.DTOs.Request;
 
 namespace BGame.Application.Gamenet.AddGamenet;
 
 public class AddGamenetCommandHandler (
     UserService userService,
     UnitOfWork unitOfWork,
-    GamenetService gamenetService) : AddGamenetHandler
+    GamenetService gamenetService,
+    IIdentityService identityService) : AddGamenetHandler
 {
     public async Task<BaseUserInformationDto> Handle(AddGamenetHandlerCommand cmd)
     {
@@ -16,10 +19,11 @@ public class AddGamenetCommandHandler (
 
         try
         {
+            var hashedPassword = identityService.HashPassword(cmd.Password);
             var userDto = new AddUserDto
             {
                 Username = cmd.Username,
-                Password = cmd.Password,
+                Password = hashedPassword,
                 PhoneNumber = cmd.PhoneNumber,
                 FirstName = cmd.FirstName,
                 LastName = cmd.LastName,

@@ -7,6 +7,9 @@
     </PropertyGroup>
 
     <ItemGroup>
+      <Folder Include="Gamenets\Contracts\DTOs\Query\" />
+      <Folder Include="Gamenets\Contracts\DTOs\Response\" />
+      <Folder Include="Gamenets\Contracts\Queries\" />
       <Folder Include="Gamenets\Exceptions\" />
       <Folder Include="Gamers\Contracts\DTOs\Response\" />
       <Folder Include="Users\Contracts\DTOs\Query\" />

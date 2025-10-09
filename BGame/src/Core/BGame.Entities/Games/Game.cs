@@ -1,3 +1,4 @@
+using BGame.Entities.Gamenets;
 using BGame.Entities.Gamers;
 using BGame.Entities.Games.Categories;
 using BGame.Entities.Games.Platforms;
@@ -13,4 +14,5 @@ public class Game
     public List<GamePlatform> Platforms { get; set; } = [];
     public List<GameCategory> Categories { get; set; } = [];
     public List<GamerGame> Gamers { get; set; } = [];
+    public List<GamenetGame> Gamenets { get; set; } = [];
 }

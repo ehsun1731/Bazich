@@ -1,8 +1,9 @@
 using BGame.Entities.Gamenets;
-using BGame.Entities.Gamenets.Platforms;
+using BGame.Entities.Gamenets.GamenetProperties;
 using BGame.Entities.Infrastructure.Entities.Coordinates;
 using BGame.Services.Gamenets.Contracts;
 using BGame.Services.Gamenets.Contracts.DTOs;
+using BGame.Services.Gamenets.Contracts.DTOs.Request;
 using BGame.Services.UnitOfWorks;
 
 namespace BGame.Services.Gamenets;
@@ -19,20 +20,21 @@ public class GamenetAppService(
             Name = dto.Name,
             NationalCode = dto.National,
             Licence = dto.Licence,
-            Address = dto.Address,
             LandLinePhone = dto.LandLinePhone,
-            CityId = dto.CityId,
-            PlatformCount = new PlatformCount
+            GamenetPlatformCount = new GamenetPlatformCount
             {
                 ComputerCount = dto.PlatformCount.PcCount,
                 Ps4Count = dto.PlatformCount.Ps4Count,
                 Ps5Count = dto.PlatformCount.Ps5Count,
                 XboxCount = dto.PlatformCount.XBoxCount
             },
-            Coordinate = new Coordinate
+            Direction = new GamenetDirection()
             {
-                Latitude = dto.Location.Lat,
-                Longitude = dto.Location.Long
+                Address = dto.Address,
+                CityId = dto.CityId,
+                Coordinate = new Coordinate(
+                    dto.Location.Lat,
+                    dto.Location.Long)
             }
         };
         repository.Add(gamenet);
