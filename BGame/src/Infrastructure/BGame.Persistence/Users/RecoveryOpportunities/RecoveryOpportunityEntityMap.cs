@@ -24,8 +24,8 @@ public class RecoveryOpportunityEntityMap : IEntityTypeConfiguration<RecoveryOpp
         });
 
         builder.HasOne(_ => _.User)
-            .WithOne(_ => _.RecoveryOpportunity)
-            .HasForeignKey<RecoveryOpportunity>(_ => _.UserId)
+            .WithMany(_ => _.RecoveryOpportunities)
+            .HasForeignKey(_ => _.UserId)
             .OnDelete(DeleteBehavior.Cascade);
     }
 }
