@@ -42,6 +42,10 @@ public class _202510031250_AddedGamers_GamerGamesTables : Migration
             .WithColumn("GamerId").AsInt64().NotNullable()
             .WithColumn("GameId").AsInt32().NotNullable();
 
+        Create.PrimaryKey("PK_GamerGames")
+            .OnTable("GamerGames")
+            .Columns("GamerId", "GameId");
+
         Create.ForeignKey("FK_GamerGames_GamerId_Gamers_Id")
             .FromTable("GamerGames").ForeignColumn("GamerId")
             .ToTable("Gamers").PrimaryColumn("Id")

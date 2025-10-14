@@ -1,4 +1,4 @@
-namespace BGame.Services.Gamenets.Contracts.DTOs;
+namespace BGame.Services.Gamenets.Contracts.DTOs.Request;
 
 public class LocationDto
 {

@@ -15,6 +15,6 @@ public class User
     public DateTime CreationAt { get; set; }
     public DateTime? UpdatedAt { get; set; }
 
-    public RecoveryOpportunity RecoveryOpportunity { get; set; } = default!;
+    public List<RecoveryOpportunity> RecoveryOpportunities { get; set; } = [];
     public List<UserRole> Roles { get; set; } = [];
 }

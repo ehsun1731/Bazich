@@ -19,11 +19,11 @@ public class AddGamerCommandHandler(
 
         try
         {
-            var password = identityService.HashPassword(cmd.Password);
+            var hashedPassword = identityService.HashPassword(cmd.Password);
             var userId = await userService.Add(new AddUserDto
             {
                 Username = cmd.Username,
-                Password = password,
+                Password = hashedPassword,
                 PhoneNumber = cmd.PhoneNumber,
                 FirstName = cmd.FirstName,
                 LastName = cmd.LastName,

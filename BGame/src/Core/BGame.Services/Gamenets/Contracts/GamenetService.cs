@@ -1,5 +1,6 @@
 using BGame.Contracts;
 using BGame.Services.Gamenets.Contracts.DTOs;
+using BGame.Services.Gamenets.Contracts.DTOs.Request;
 
 namespace BGame.Services.Gamenets.Contracts;
 
