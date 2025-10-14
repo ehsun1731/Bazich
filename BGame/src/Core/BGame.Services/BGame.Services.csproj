@@ -10,9 +10,6 @@
       <Folder Include="Gamenets\Contracts\DTOs\Query\" />
       <Folder Include="Gamenets\Contracts\DTOs\Response\" />
       <Folder Include="Gamenets\Contracts\Queries\" />
-      <Folder Include="Gamenets\Contracts\DTOs\Query\" />
-      <Folder Include="Gamenets\Contracts\DTOs\Response\" />
-      <Folder Include="Gamenets\Contracts\Queries\" />
       <Folder Include="Gamenets\Exceptions\" />
       <Folder Include="Gamers\Contracts\DTOs\Response\" />
 <<<<<<< HEAD
@@ -20,8 +17,6 @@
 =======
       <Folder Include="Users\Contracts\DTOs\Query\" />
 >>>>>>> ae3aaeac363d2cd49e23189c0f65491c8b3a8b24
-      <Folder Include="Users\Contracts\DTOs\Query\" />
-      <Folder Include="Users\Contracts\Queries\" />
       <Folder Include="Users\RecoveryOpportunities\Contracts\DTOs\Request\" />
       <Folder Include="Users\RecoveryOpportunities\Contracts\DTOs\Query\" />
       <Folder Include="Users\RecoveryOpportunities\Contracts\DTOs\Response\" />
