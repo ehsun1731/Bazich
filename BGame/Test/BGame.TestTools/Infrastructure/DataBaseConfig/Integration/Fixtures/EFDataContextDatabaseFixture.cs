@@ -1,4 +1,4 @@
-namespace LoanManagement.TestTools.Infrastructure.DataBaseConfig.Integration.
+namespace BGame.TestTools.Infrastructure.DataBaseConfig.Integration.
     Fixtures;
 
 [Collection(nameof(ConfigurationFixture))]

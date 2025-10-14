@@ -1,4 +1,6 @@
-namespace LoanManagement.TestTools.Infrastructure.DataBaseConfig.Integration;
+using BGame.TestTools.Infrastructure.DataBaseConfig.Integration.Fixtures;
+
+namespace BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
 
 public class BusinessIntegrationTest : EFDataContextDatabaseFixture
 {

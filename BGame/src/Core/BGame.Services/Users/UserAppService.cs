@@ -3,6 +3,7 @@ using BGame.Entities.Users.Roles;
 using BGame.Services.Common.Interfaces.identity;
 using BGame.Services.UnitOfWorks;
 using BGame.Services.Users.Contracts;
+using BGame.Services.Users.Contracts.DTOs.Query;
 using BGame.Services.Users.Contracts.DTOs.Request;
 using BGame.Services.Users.Contracts.DTOs.Response;
 using BGame.Services.Users.Exceptions;
@@ -114,6 +115,30 @@ public class UserAppService(
             FirstName = user.FirstName,
             LastName = user.LastName,
             Roles = user.Roles.Select(selector: r => r.Role.Title).ToList()
+        };
+    }
+
+    public async Task<IsGamerPhoneNumberExistsDto> IsGamerPhoneNumberExists(string phoneNumber)
+    {
+        return new IsGamerPhoneNumberExistsDto()
+        {
+            IsExists = await repository.IsExistByPhoneNumber(phoneNumber)
+        };
+    }
+
+    public async Task<DoesGamerEmailExistsDto> DoesGamerEmailExists(string email)
+    {
+        return new DoesGamerEmailExistsDto()
+        {
+            IsExists = await repository.IsExistByPhoneNumber(email)
+        };
+    }
+
+    public async Task<DoesGamerUserNameExistsDto> DoesGamerUserNameExists(string userName)
+    {
+        return new DoesGamerUserNameExistsDto()
+        {
+            IsExists = await repository.IsExistByUsername(userName)
         };
     }
 }

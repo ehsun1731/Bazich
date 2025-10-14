@@ -1,4 +1,5 @@
 using System.Data;
+using BGame.Migration;
 using FluentMigrator;
 using FluentMigrator.Oracle;
 

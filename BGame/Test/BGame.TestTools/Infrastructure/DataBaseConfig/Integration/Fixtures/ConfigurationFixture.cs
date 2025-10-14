@@ -1,4 +1,4 @@
-namespace LoanManagement.TestTools.Infrastructure.DataBaseConfig.Integration.Fixtures;
+namespace BGame.TestTools.Infrastructure.DataBaseConfig.Integration.Fixtures;
 
 public class ConfigurationFixture
 {

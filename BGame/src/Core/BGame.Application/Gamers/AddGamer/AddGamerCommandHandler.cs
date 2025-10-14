@@ -1,5 +1,5 @@
 using BGame.Application.Gamers.AddGamer.Contracts;
-using BGame.Application.Gamers.AddGamer.Contracts.DTOs;
+using BGame.Application.Gamers.AddGamer.Contracts.Commands;
 using BGame.Services.Common.Interfaces.identity;
 using BGame.Services.Gamers.Contracts;
 using BGame.Services.Gamers.Contracts.DTOs.Request;

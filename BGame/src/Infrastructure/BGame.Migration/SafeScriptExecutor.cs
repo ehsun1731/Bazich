@@ -1,15 +1,14 @@
 using System.Data.Common;
-using FluentMigrator;
 
-namespace Clinic.Migrations;
+namespace BGame.Migration;
 
 public class SafeScriptExecutor
 {
-    private readonly Migration _migration;
+    private readonly FluentMigrator.Migration _migration;
     private readonly string? _dbName;
     private readonly string _dbNameExtension = "_Test";
 
-    public SafeScriptExecutor(Migration migration)
+    public SafeScriptExecutor(FluentMigrator.Migration migration)
     {
         _migration = migration;
 
