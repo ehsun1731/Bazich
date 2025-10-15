@@ -16,10 +16,7 @@ public static class StringValidator
 
         // پترن‌های معتبر:
         // 1. 09XXXXXXXXX (11 رقم)
-        // 2. +989XXXXXXXXX (13 کاراکتر)
-        // 3. 00989XXXXXXXXX (14 کاراکتر)
-        // 4. 989XXXXXXXXX (بدون + یا 00 ولی با 98)
-        const string pattern = @"^(?:\+?98|0098|0)?9\d{9}$";
+        const string pattern = @"^09[0-9]{9}$";
 
         return Regex.IsMatch(cleaned, pattern);
     }
@@ -32,7 +29,7 @@ public static class StringValidator
         email = email.Trim();
 
         const string emailPattern =
-            @"^(?!\.)[A-Za-z0-9._%+-]+(?<!\.)@[A-Za-z0-9-]+(\.[A-Za-z]{2,})+$";
+            @"^[\w.%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$";
 
         return Regex.IsMatch(email, emailPattern, RegexOptions.IgnoreCase);
     }
