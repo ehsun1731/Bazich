@@ -1,7 +1,8 @@
 using BGame.Entities.Users;
 using BGame.Persistence.Users.Queries;
 using BGame.Services.Users.Contracts.Queries;
-using LoanManagement.TestTools.Infrastructure.DataBaseConfig.Integration;
+using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
+
 
 namespace BGame.Service.Integration.Test.Users.Queries;
 

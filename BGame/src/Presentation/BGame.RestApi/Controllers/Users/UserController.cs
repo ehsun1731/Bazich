@@ -9,20 +9,20 @@ namespace BGame.RestApi.Controllers.Users;
 public class UserController(
     UserService _userService) : BaseApiController
 {
-    [HttpGet]
+    [HttpGet("gamer-phonenumber-exists")]
     public async Task<IsGamerPhoneNumberExistsDto> IsGamerPhoneNumberExists(
         [FromQuery]string phoneNumber)
     {
         return await _userService.IsGamerPhoneNumberExists(phoneNumber);
     }
 
-    [HttpGet]
+    [HttpGet("gamer-email-exists")]
     public async Task<DoesGamerEmailExistsDto> DoesGamerEmailExists(
         [FromQuery]string email)
     {
         return await _userService.DoesGamerEmailExists(email);
     }
-    [HttpGet]
+    [HttpGet("gamer-username-exists")]
     public async Task<DoesGamerUserNameExistsDto> DoesGameruserNameExists(
         [FromQuery]string userName)
     {

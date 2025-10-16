@@ -9,18 +9,18 @@ namespace BGame.RestApi.Controllers.Games;
 
 public class GameController(GameQuery gameQuery)  : BaseApiController
 {
-    [HttpGet]
+    [HttpGet("gamer-platforms")]
     public async Task<List<GetGamerPlatformsDto>> GetGamerPlatforms()
     {
         return await gameQuery.GetGamerPlatforms();
     }
-    [HttpGet]
+    [HttpGet("gamenet-platforms")]
     public async Task<List<GetGameNetPlatformsDto>> GetGamenetPlatforms()
     {
         return await gameQuery.GetGameNetPlatforms();
     }
 
-    [HttpGet]
+    [HttpGet("gamer")]
     public async Task<List<GetAllGamesDto>> GetAllGames()
     {
         return await gameQuery.GetAllGames();

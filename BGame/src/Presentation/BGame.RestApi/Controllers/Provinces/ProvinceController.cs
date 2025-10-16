@@ -15,7 +15,7 @@ public class ProvinceController(
         return await provinceQuery.GetAll();
     }
 
-    [HttpGet]
+    [HttpGet("{Id}/cities")]
     public async Task<List<GetCitiesByProvinceIdDto>> getCitiesByProvinceId(
         [FromRoute] int provinceId)
     {
