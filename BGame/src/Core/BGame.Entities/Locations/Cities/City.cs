@@ -8,6 +8,6 @@ public class City
     public int Id { get; set; }
     public string Name { get; set; } = default!;
     public int ProvinceId { get; set; }
-    public Coordinate CenterCoordinate { get; set; } = default!;
+    public Coordinate CenterCoordinate { get; set; } = new();
     public Province Province { get; set; } = default!;
 }

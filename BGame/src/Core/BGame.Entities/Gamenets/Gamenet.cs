@@ -23,7 +23,7 @@ public class Gamenet
     public string? BigPoster { get; set; } 
     public bool IsValid { get; set; }
     public bool IsDeleted { get; set; }
-    public GamenetDirection Direction { get; set; } = default!;
+    public GamenetDirection Direction { get; set; } = new();
     public GamenetPlatformCount GamenetPlatformCount { get; set; } = default!;
     public List<GamenetGame> Games { get; set; } = [];
     public List<Staff> Staffs { get; set; } = [];
