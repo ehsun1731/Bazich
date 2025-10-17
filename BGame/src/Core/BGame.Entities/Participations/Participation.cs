@@ -5,7 +5,7 @@ namespace BGame.Entities.Participations;
 
 public class Participation
 {
-    public int GamerId { get; set; }
+    public long GamerId { get; set; }
     public Gamer Gamer { get; set; } = default!;
     public int TournamentId { get; set; }
     public Tournament Tournament { get; set; } = default!;
