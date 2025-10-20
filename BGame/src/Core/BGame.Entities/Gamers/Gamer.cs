@@ -1,5 +1,5 @@
 using System.Reflection.Metadata.Ecma335;
-using BGame.Entities.Gamers.Properties;
+using BGame.Entities.Gamers.GamerProperties;
 using BGame.Entities.Games;
 using BGame.Entities.Games.Platforms;
 using BGame.Entities.Infrastructure.Enums;
@@ -12,7 +12,7 @@ public class Gamer
     public long Id { get; set; }
     public string UserId { get; set; } = default!;
     public string NickName { get; set; } = default!;
-    public int Rank { get; set; } 
+    public int Rank { get; set; }
     public int PlatformId { get; set; }
     public int CityId { get; set; }
     public string InviteCode { get; set; } = default!;

@@ -35,7 +35,7 @@ public class _202510031250_AddedGamers_GamerGames_GamerLevelsTables : Migration
             .WithColumn("NickName").AsString(150).NotNullable()
             .WithColumn("Rank").AsInt32().WithDefaultValue(0).NotNullable()
             .WithColumn("Experience_Level").AsString().WithDefaultValue("0").NotNullable()
-            .WithColumn("Experience_Xp").AsInt32().WithDefaultValue(0).NotNullable()
+            .WithColumn("Experience_Xp").AsDouble().WithDefaultValue(0).NotNullable()
             .WithColumn("Experience_LevelId").AsInt32().NotNullable()
             .WithColumn("PlatformId").AsInt32().NotNullable()
             .WithColumn("CityId").AsInt32().NotNullable()
@@ -53,18 +53,9 @@ public class _202510031250_AddedGamers_GamerGames_GamerLevelsTables : Migration
             .WithColumn("GamerId").AsInt64().NotNullable()
             .WithColumn("GameId").AsInt32().NotNullable();
 
-        Create.PrimaryKey("PK_GamerGames")
-            .OnTable("GamerGames")
-            .Columns("GamerId", "GameId");
-
         Create.ForeignKey("FK_GamerGames_GamerId_Gamers_Id")
             .FromTable("GamerGames").ForeignColumn("GamerId")
             .ToTable("Gamers").PrimaryColumn("Id")
-            .OnDelete(Rule.Cascade);
-
-        Create.ForeignKey("FK-GamerGames_GameId_Games_Id")
-            .FromTable("GamerGames").ForeignColumn("GameId")
-            .ToTable("Games").PrimaryColumn("Id")
             .OnDelete(Rule.Cascade);
     }
 

@@ -25,7 +25,8 @@ public class UserAppService(
             LastName = dto.LastName,
             Email = dto.Email,
             PhoneNumber = dto.PhoneNumber,
-            CreationAt = DateTime.UtcNow,
+            CreatedAt = DateTime.UtcNow,
+            NationalCode = dto.NationalCode
         };
 
 

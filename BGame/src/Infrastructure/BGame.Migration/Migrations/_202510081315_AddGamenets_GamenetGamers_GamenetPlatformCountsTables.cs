@@ -10,10 +10,12 @@ public class _202510081315_AddedGamenets_GamenetGamersTables : Migration
     {
         CreateGamenetsTable();
         CreateGamenetGamesTable();
+        CreateGamenetPlatformCountsTable();
     }
 
     public override void Down()
     {
+        Delete.Table("GamenetPlatformCounts");
         Delete.Table("GamenetGames");
         Delete.Table("Gamenets");
     }
@@ -21,17 +23,16 @@ public class _202510081315_AddedGamenets_GamenetGamersTables : Migration
     private void CreateGamenetsTable()
     {
         Create.Table("Gamenets")
-            .WithColumn("Id").AsInt32().Identity().PrimaryKey().NotNullable()
+            .WithColumn("Id").AsInt64().Identity().PrimaryKey().NotNullable()
             .WithColumn("UserId").AsString(255).NotNullable()   
             .WithColumn("Name").AsString(150).NotNullable()   
             .WithColumn("Licence").AsString(100).NotNullable()
-            .WithColumn("NationalCode").AsString(15).NotNullable()
             .WithColumn("Xp").AsInt32().WithDefaultValue(0).NotNullable()
             .WithColumn("Rank").AsInt32().WithDefaultValue(0).NotNullable()
             .WithColumn("Description").AsString(2000).Nullable()
             .WithColumn("LandLinePhone").AsString(50).Nullable()
             .WithColumn("Avatar").AsString(255).Nullable()
-            .WithColumn("BiPoster").AsString(255).Nullable()
+            .WithColumn("BigPoster").AsString(255).Nullable()
             .WithColumn("IsValid").AsBoolean().WithDefaultValue(false).Nullable()
             .WithColumn("IsDeleted").AsBoolean().WithDefaultValue(false).Nullable()
             .WithColumn("Direction_Address").AsString(255).NotNullable()
@@ -47,21 +48,29 @@ public class _202510081315_AddedGamenets_GamenetGamersTables : Migration
     private void CreateGamenetGamesTable()
     {
         Create.Table("GamenetGames")
+            .WithColumn("Id").AsInt64().Identity().PrimaryKey().NotNullable()
             .WithColumn("GameId").AsInt32().NotNullable()
-            .WithColumn("GamenetId").AsInt32().NotNullable();
-
-        Create.PrimaryKey("PK_GamenetGames")
-            .OnTable("GamenetGames")
-            .Columns("GameId", "GamenetId");
+            .WithColumn("GamenetId").AsInt64().NotNullable();
 
         Create.ForeignKey("FK_GamenetGames_GamenetId_Gamenets_Id")
             .FromTable("GamenetGames").ForeignColumn("GamenetId")
             .ToTable("Gamenets").PrimaryColumn("Id")
             .OnDelete(Rule.Cascade);
+    }
 
-        Create.ForeignKey("FK_GamenetGames_GameId_Games_Id")
-            .FromTable("GamenetGames").ForeignColumn("GameId")
-            .ToTable("Games").PrimaryColumn("Id")
+
+    private void CreateGamenetPlatformCountsTable()
+    {
+        Create.Table("GamenetPlatformCounts")
+            .WithColumn("Id").AsInt64().Identity().PrimaryKey().NotNullable()
+            .WithColumn("SlotCount").AsInt32().NotNullable()
+            .WithColumn("PlatformId").AsInt32().NotNullable()
+            .WithColumn("GamenetId").AsInt64().NotNullable();
+
+        Create.ForeignKey("FK_GamenetPlatformCounts_GamenetId_Gamenets_Id")
+            .FromTable("GamenetPlatformCounts").ForeignColumn("GamenetId")
+            .ToTable("Gamenets").PrimaryColumn("Id")
             .OnDelete(Rule.Cascade);
+
     }
 }

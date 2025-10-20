@@ -32,13 +32,14 @@ public class _202509161108_AddedUsers_Roles_RecoveryOportunitiesTables: Migratio
             .WithColumn("Username").AsString(255).Unique("Ix_Users_Username").NotNullable()
             .WithColumn("Password").AsString(128).NotNullable()
             .WithColumn("PhoneNumber").AsString(20).NotNullable()
+            .WithColumn("NationalCode").AsString(20).NotNullable()
             .WithColumn("Email").AsString(255).NotNullable()
             .WithColumn("FirstName").AsString(100).Nullable()
             .WithColumn("LastName").AsString(100).Nullable()
-            .WithColumn("CreationAt").AsDateTime().NotNullable()
-            .WithColumn("UpdatedAt").AsDateTime().NotNullable()
-            .WithColumn("IsDeleted").AsBoolean().WithDefaultValue(false)
-            .NotNullable();
+            .WithColumn("CreatedAt").AsDateTime().NotNullable()
+            .WithColumn("UpdatedAt").AsDateTime().Nullable()
+            .WithColumn("IsDeleted").AsBoolean().WithDefaultValue(false).NotNullable()
+            .WithColumn("IsActive").AsBoolean().WithDefaultValue(true).NotNullable();
     }
 
     private void CreateRolesTable()

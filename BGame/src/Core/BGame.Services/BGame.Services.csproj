@@ -19,7 +19,6 @@
       <Folder Include="Gamers\Levels\Contracts\Dtos\Response\" />
       <Folder Include="Gamers\Levels\Contracts\Queries\" />
       <Folder Include="Gamers\Levels\Exceptions\" />
-      <Folder Include="Users\Contracts\DTOs\Query\" />
       <Folder Include="Users\RecoveryOpportunities\Contracts\DTOs\Request\" />
       <Folder Include="Users\RecoveryOpportunities\Contracts\DTOs\Query\" />
       <Folder Include="Users\RecoveryOpportunities\Contracts\DTOs\Response\" />

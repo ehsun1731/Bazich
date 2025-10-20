@@ -1,9 +1,9 @@
 ﻿using FluentMigrator.Runner;
+using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Data.SqlClient;
 
-namespace Clinic.Migrations
+namespace BGame.Migration
 {
     internal class Program
     {
