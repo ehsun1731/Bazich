@@ -12,7 +12,6 @@ public class EfDataContext : DbContext
         new DbContextOptionsBuilder<EfDataContext>()
             .UseSqlServer(connectionString).Options)
     {
-        throw new NotImplementedException();
     }
     
     public EfDataContext(DbContextOptions<EfDataContext> options) :
