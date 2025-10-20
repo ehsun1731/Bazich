@@ -7,7 +7,7 @@ public class Staff
 {
     public int Id { get; set; }
     public required string UserId { get; set; }
-    public int GamenetId { get; set; }
+    public long GamenetId { get; set; }
     public Gamenet Gamenet { get; set; } = default!;
     public StaffRole StaffRole { get; set; }
 }

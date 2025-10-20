@@ -10,21 +10,20 @@ namespace BGame.Entities.Gamenets;
 
 public class Gamenet
 {
-    public int Id { get; set; }
+    public long Id { get; set; }
     public string UserId { get; set; } = default!;
     public string Name { get; set; } = default!;
     public string Licence { get; set; } = default!;
-    public string NationalCode { get; set; } = default!;
-    public int Xp { get; set; }
+    public int Xp { get; set; } 
     public int Rank { get; set; }
     public string? Description { get; set; }
     public string? LandLinePhone { get; set; }
     public string? Avatar { get; set; }
-    public string? BigPoster { get; set; } 
-    public bool IsValid { get; set; }
+    public string? BigPoster { get; set; }
+    public bool IsValid { get; set; } 
     public bool IsDeleted { get; set; }
     public GamenetDirection Direction { get; set; } = new();
-    public GamenetPlatformCount GamenetPlatformCount { get; set; } = default!;
+    public List<GamenetPlatformCount> Platforms { get; set; } = [];
     public List<GamenetGame> Games { get; set; } = [];
     public List<Staff> Staffs { get; set; } = [];
     public List<Tournament> Tournaments { get; set; } = [];

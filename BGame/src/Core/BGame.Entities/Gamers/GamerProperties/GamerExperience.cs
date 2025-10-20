@@ -1,4 +1,4 @@
-namespace BGame.Entities.Gamers.Properties;
+namespace BGame.Entities.Gamers.GamerProperties;
 
 public class GamerExperience
 {

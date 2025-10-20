@@ -18,16 +18,8 @@ public class GamenetAppService(
         {
             UserId = dto.UserId,
             Name = dto.Name,
-            NationalCode = dto.National,
             Licence = dto.Licence,
             LandLinePhone = dto.LandLinePhone,
-            GamenetPlatformCount = new GamenetPlatformCount
-            {
-                ComputerCount = dto.PlatformCount.PcCount,
-                Ps4Count = dto.PlatformCount.Ps4Count,
-                Ps5Count = dto.PlatformCount.Ps5Count,
-                XboxCount = dto.PlatformCount.XBoxCount
-            },
             Direction = new GamenetDirection()
             {
                 Address = dto.Address,
