@@ -27,7 +27,7 @@ public class GamerEntityMap : IEntityTypeConfiguration<Gamer>
         {
             experience.Property(_ => _.Level)
                 .HasColumnName("Experience_Level")
-                .HasDefaultValue("0")
+                .HasDefaultValue(0)
                 .HasMaxLength(10)
                 .IsRequired();
             experience.Property(_ => _.Xp)
