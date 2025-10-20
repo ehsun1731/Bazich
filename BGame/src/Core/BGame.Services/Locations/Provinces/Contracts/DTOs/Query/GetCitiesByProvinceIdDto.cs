@@ -1,4 +1,4 @@
-namespace BGame.Services.Provinces.Contracts.DTOs;
+namespace BGame.Services.Locations.Provinces.Contracts.DTOs.Query;
 
 public class GetCitiesByProvinceIdDto
 {

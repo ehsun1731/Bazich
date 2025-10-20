@@ -1,6 +1,7 @@
 using BGame.RestApi.Config.BaseAPI;
-using BGame.Services.Provinces.Contracts;
-using BGame.Services.Provinces.Contracts.DTOs;
+using BGame.Services.Locations.Provinces.Contracts;
+using BGame.Services.Locations.Provinces.Contracts.DTOs;
+using BGame.Services.Locations.Provinces.Contracts.DTOs.Query;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BGame.RestApi.Controllers.Provinces;
@@ -17,8 +18,8 @@ public class ProvinceController(
 
     [HttpGet("{Id}/cities")]
     public async Task<List<GetCitiesByProvinceIdDto>> getCitiesByProvinceId(
-        [FromRoute] int provinceId)
+        [FromRoute] int Id)
     {
-        return await provinceQuery.GetCities(provinceId);
+        return await provinceQuery.GetCities(Id);
     }
 }

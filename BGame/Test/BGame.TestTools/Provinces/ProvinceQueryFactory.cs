@@ -1,5 +1,5 @@
 using BGame.Persistence.Locations.Provinces;
-using BGame.Services.Provinces.Contracts;
+using BGame.Services.Locations.Provinces.Contracts;
 
 namespace BGame.TestTools.Provinces;
 

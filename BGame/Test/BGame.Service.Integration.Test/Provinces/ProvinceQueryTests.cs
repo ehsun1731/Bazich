@@ -1,6 +1,6 @@
 using BGame.Entities.Locations.Cities;
 using BGame.Entities.Locations.Provinces;
-using BGame.Services.Provinces.Contracts;
+using BGame.Services.Locations.Provinces.Contracts;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
 using BGame.TestTools.Provinces;
 using FluentAssertions;
