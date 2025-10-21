@@ -34,7 +34,7 @@ public class _202510031250_AddedGamers_GamerGames_GamerLevelsTables : Migration
             .WithColumn("UserId").AsString(255).NotNullable()
             .WithColumn("NickName").AsString(150).NotNullable()
             .WithColumn("Rank").AsInt32().WithDefaultValue(0).NotNullable()
-            .WithColumn("Experience_Level").AsString().WithDefaultValue("0").NotNullable()
+            .WithColumn("Experience_Level").AsInt32().WithDefaultValue(0).NotNullable()
             .WithColumn("Experience_Xp").AsDouble().WithDefaultValue(0).NotNullable()
             .WithColumn("Experience_LevelId").AsInt32().NotNullable()
             .WithColumn("PlatformId").AsInt32().NotNullable()

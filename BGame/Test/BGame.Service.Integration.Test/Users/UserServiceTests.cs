@@ -14,7 +14,7 @@ public class UserServiceTests : BusinessIntegrationTest
 
     public UserServiceTests()
     {
-        _sut = UserServiceFactory.Generate(SetupContext);
+        _sut=UserServiceFactory.Generate(SetupContext);
     }
 
     [Fact]
