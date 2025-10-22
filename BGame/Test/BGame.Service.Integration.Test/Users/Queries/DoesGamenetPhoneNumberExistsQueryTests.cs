@@ -1,4 +1,5 @@
 using BGame.Persistence.Users.Queries;
+using BGame.Services.Users.Contracts.Queries;
 using BGame.TestTools.Gamenets;
 using BGame.TestTools.Gamers;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
@@ -9,7 +10,7 @@ namespace BGame.Service.Integration.Test.Users.Queries;
 
 public class DoesGamenetPhoneNumberExistsQueryTests : BusinessIntegrationTest
 {
-    private readonly EfDoesGamenetPhoneNumberExistsQuery _sut;
+    private readonly DoesGamenetPhoneNumberExistsQuery _sut;
 
     public DoesGamenetPhoneNumberExistsQueryTests()
     {
