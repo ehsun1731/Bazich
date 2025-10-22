@@ -1,6 +1,6 @@
 namespace BGame.Services.Users.Contracts.DTOs.Query;
 
-public class IsGamerPhoneNumberExistsDto
+public class DoesGamerPhoneNumberExistsDto
 {
     public bool IsExists { get; set; }
 }

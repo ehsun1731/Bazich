@@ -3,7 +3,7 @@ using BGame.Services.Locations.Provinces.Contracts.DTOs.Query;
 
 namespace BGame.Services.Locations.Provinces.Contracts.Queries;
 
-public interface GetCitiesByProvinceIdQuery : IQuery
+public interface GetAllCitiesByProvinceIdQuery : IQuery
 {
-    public Task<List<GetCitiesByProvinceIdDto>> Execute(int provinceId);
+    public Task<List<GetAllCitiesByProvinceIdDto>> Execute(int provinceId);
 }

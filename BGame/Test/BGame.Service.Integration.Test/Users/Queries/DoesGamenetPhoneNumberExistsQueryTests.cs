@@ -1,7 +1,10 @@
 using BGame.Entities.Users;
 using BGame.Persistence.Users.Queries;
 using BGame.Services.Users.Contracts.Queries;
+using BGame.TestTools.Gamenets;
+using BGame.TestTools.Gamers;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
+using BGame.TestTools.Users;
 
 
 namespace BGame.Service.Integration.Test.Users.Queries;
@@ -37,7 +40,7 @@ public class DoesGamenetPhoneNumberExistsQueryTests : BusinessIntegrationTest
             IsDeleted = isDeleted,
             Username = "ehsanPP",
             Password = "dummy-password",
-            CreationAt = DateTime.UtcNow
+            CreatedAt = DateTime.UtcNow
         };
     }
     //

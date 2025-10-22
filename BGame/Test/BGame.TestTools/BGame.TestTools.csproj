@@ -31,6 +31,7 @@
 
     <ItemGroup>
       <Folder Include="Games\" />
+      <Folder Include="Provinces\" />
     </ItemGroup>
 
 </Project>

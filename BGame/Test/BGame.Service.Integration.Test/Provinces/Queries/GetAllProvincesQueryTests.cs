@@ -1,19 +1,19 @@
 using BGame.Entities.Locations.Cities;
 using BGame.Entities.Locations.Provinces;
+using BGame.Persistence.Locations.Provinces.Queries;
 using BGame.Services.Locations.Provinces.Contracts;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
-using BGame.TestTools.Provinces;
 using FluentAssertions;
 
-namespace BGame.Service.Integration.Test.Provinces;
+namespace BGame.Service.Integration.Test.Provinces.Queries;
 
-public class ProvinceQueryTests : BusinessIntegrationTest
+public class GetAllProvincesQueryTests : BusinessIntegrationTest
 {
-    private readonly ProvinceQuery _sut;
+    private readonly GetAllProvincesQuery _sut;
 
-    public ProvinceQueryTests()
+    public GetAllProvincesQueryTests()
     {
-        _sut = ProvinceQueryFactory.Generate(SetupContext);
+        _sut = new EfGetAllProvincesQuery(SetupContext);
     }
 
     [Fact]
@@ -32,7 +32,7 @@ public class ProvinceQueryTests : BusinessIntegrationTest
         };
         Save(province2);
 
-        var actual = await _sut.GetAll();
+        var actual = await _sut.Execute();
 
         actual.Should().NotBeNull();
         actual.Should().HaveCount(2);
@@ -77,7 +77,7 @@ public class ProvinceQueryTests : BusinessIntegrationTest
         Save(city3);
 
         
-        var actual = await _sut.GetCities(province1.Id);
+        var actual = await _sut.Execute();
 
         actual.Should().NotBeNull();
         actual.Should().HaveCount(2);

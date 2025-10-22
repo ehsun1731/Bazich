@@ -4,7 +4,7 @@ using BGame.Services.Locations.Provinces.Contracts.DTOs.Query;
 
 namespace BGame.Services.Locations.Provinces.Contracts;
 
-public interface ProvinceQuery : IQuery
+public interface GetAllProvincesQuery : IQuery
 {
-    Task<List<GetProvincesDto>> GetAll();
+    Task<List<GetAllProvincesDto>> Execute();
 }

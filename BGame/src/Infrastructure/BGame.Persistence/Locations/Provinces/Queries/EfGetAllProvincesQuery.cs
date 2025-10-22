@@ -1,4 +1,3 @@
-using BGame.Entities.Locations.Cities;
 using BGame.Entities.Locations.Provinces;
 using BGame.Persistence.DataContext;
 using BGame.Services.Locations.Provinces.Contracts;
@@ -6,14 +5,14 @@ using BGame.Services.Locations.Provinces.Contracts.DTOs;
 using BGame.Services.Locations.Provinces.Contracts.DTOs.Query;
 using Microsoft.EntityFrameworkCore;
 
-namespace BGame.Persistence.Locations.Provinces;
+namespace BGame.Persistence.Locations.Provinces.Queries;
 
-public class EfProvinceQuery(EfDataContext _context) : ProvinceQuery
+public class EfGetAllProvincesQuery(EfDataContext _context) : GetAllProvincesQuery
 {
-    public async Task<List<GetProvincesDto>> GetAll()
+    public async Task<List<GetAllProvincesDto>> Execute()
     {
         return await _context.Set<Province>()
-            .Select(p => new GetProvincesDto()
+            .Select(p => new GetAllProvincesDto()
             {
                 Id = p.Id,
                 Name = p.Name,

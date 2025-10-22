@@ -16,56 +16,7 @@ public class UserServiceTests : BusinessIntegrationTest
     {
         _sut=UserServiceFactory.Generate(SetupContext);
     }
-
-    [Fact]
-    public async Task user_phoneNumber_is_exist_true_properly()
-    {
-        var user1 = new User()
-        {
-            Username = "ehsan",
-            PhoneNumber = "09177393126",
-            Password = "password",
-            IsDeleted = false,
-            CreationAt = DateTime.UtcNow,
-        };
-        Save(user1);
-        var user2 = new User()
-        {
-            Username = "ehsan2",
-            PhoneNumber = "09177393127",
-            Password = "password",
-            IsDeleted = false,
-            CreationAt = DateTime.UtcNow,
-        };
-        Save(user2);
-
-        var actual = await _sut.IsGamerPhoneNumberExists(user1.PhoneNumber);
-
-        actual.Should().NotBeNull();
-        actual.IsExists.Should().BeTrue();
-    }
-
-    [Theory]
-    [InlineData("09177393127")]
-    public async Task user_phoneNumber_is_exist_false_properly(string phoneNumber)
-    {
-        var user = new User()
-        {
-            Username = "ehsan",
-            PhoneNumber = "09177393126",
-            Password = "password",
-            IsDeleted = true,
-            CreationAt = DateTime.UtcNow,
-        };
-        Save(user);
-
-        var actual = await _sut.IsGamerPhoneNumberExists(phoneNumber);
-        
-        actual.Should().NotBeNull();
-        actual.IsExists.Should().BeFalse();
-    }
-
-    [Fact]
+ [Fact]
     public async Task user_gamer_email_is_exist_true_properly()
     {
         var user1 = new User()
@@ -74,7 +25,7 @@ public class UserServiceTests : BusinessIntegrationTest
             PhoneNumber = "09177393126",
             Password = "password",
             IsDeleted = false,
-            CreationAt = DateTime.UtcNow,
+            CreatedAt = DateTime.UtcNow,
             Email = "ehsan@gmail.com",
         };
         Save(user1);
@@ -95,7 +46,7 @@ public class UserServiceTests : BusinessIntegrationTest
             PhoneNumber = "09177393126",
             Password = "password",
             IsDeleted = true,
-            CreationAt = DateTime.UtcNow,
+            CreatedAt = DateTime.UtcNow,
             Email = "ehsan@gmail.com",
         };
         Save(user);
@@ -114,7 +65,7 @@ public class UserServiceTests : BusinessIntegrationTest
             PhoneNumber = "09177393126",
             Password = "password",
             IsDeleted = false,
-            CreationAt = DateTime.UtcNow,
+            CreatedAt = DateTime.UtcNow,
             Email = "ehsan@gmail.com",
         };
         Save(user1);
@@ -134,7 +85,7 @@ public class UserServiceTests : BusinessIntegrationTest
             PhoneNumber = "09177393126",
             Password = "password",
             IsDeleted = true,
-            CreationAt = DateTime.UtcNow,
+            CreatedAt = DateTime.UtcNow,
             Email = "ehsan@gmail.com",
         };
         Save(user);
