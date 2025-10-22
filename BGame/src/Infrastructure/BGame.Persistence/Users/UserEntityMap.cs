@@ -24,7 +24,5 @@ public class UserEntityMap : IEntityTypeConfiguration<User>
         builder.Property(u => u.UpdatedAt).IsRequired(false);
         builder.Property(u => u.IsDeleted).HasDefaultValue(false).IsRequired();
         builder.Property(u => u.IsActive).HasDefaultValue(true).IsRequired();
-        
-
     }
 }
