@@ -22,7 +22,6 @@ public class GamerBuilder
             BirthDate = new DateOnly(1990, 1, 1),
             Experience = new GamerExperience()
             {
-                Level = -1,
                 LevelId = -1
             }
         };

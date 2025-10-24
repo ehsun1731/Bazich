@@ -12,7 +12,7 @@ public class UserBuilder
         _user = new User()
         {
             Id = Guid.NewGuid().ToString(),
-            Username = "mrWho",
+            Username = "mrWho-"+Guid.NewGuid(),
             Password = "get_OPEN_please",
             FirstName = "Mr.",
             LastName = "Nobody",

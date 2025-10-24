@@ -8,12 +8,41 @@ using Microsoft.AspNetCore.Mvc;
 namespace BGame.RestApi.Controllers.Users;
 
 public class UserController(
+    UserService service,
+    DoesGamenetNationalCodeExistsQuery 
+        doesGamenetNationalCodeExistsQuery,
+    DoesGamenetPhoneNumberExistsQuery
+        doesGamenetPhoneNumberExistsQuery,
+    DoesGamenetEmailExistsQuery
+        doesGamenetEmailExistsQuery)
+    : BaseApiController
+public class UserController(
     UserService _userService,
     DoesGamerPhoneNumberExistsQuery doesGamerPhoneNumberExistsQuery,
     DoesGamerEmailExistsQuery doesGamerEmailExistsQuery,
     DoesGamerUserNameExistsQuery doesGamerUserNameExistsQuery
 ) : BaseApiController
 {
+    [HttpGet("gamenet-nationalcode-exists")]
+    public async Task<DoesGamenetNationalCodeExistsQueryDto>
+        DoesGamenetNationalCodeExists([FromQuery] string phoneNumber)
+    {
+        return await doesGamenetNationalCodeExistsQuery.Execute(phoneNumber);
+    }
+    
+    [HttpGet("gamenet-phonenumber-exists")]
+    public async Task<DoesGamenetPhoneNumberExistsQueryDto>
+        DoesGamenetPhoneNumberExists([FromQuery] string phoneNumber)
+    {
+        return await doesGamenetPhoneNumberExistsQuery.Execute(phoneNumber);
+    }
+    
+    [HttpGet("gamenet-email-exists")]
+    public async Task<DoesGamenetEmailExistsQueryDto>
+        DoesGamenetEmailExists([FromQuery] string email)
+    {
+        return await doesGamenetEmailExistsQuery.Execute(email);
+    }
     [HttpGet("gamer-phonenumber-exists")]
     public async Task<DoesGamerPhoneNumberExistsDto> DoesGamerPhoneNumberExists(
         [FromQuery] string phoneNumber)

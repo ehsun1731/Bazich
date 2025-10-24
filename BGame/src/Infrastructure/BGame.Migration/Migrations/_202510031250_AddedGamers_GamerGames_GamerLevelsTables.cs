@@ -24,7 +24,7 @@ public class _202510031250_AddedGamers_GamerGames_GamerLevelsTables : Migration
     {
         Create.Table("GamerLevels")
             .WithColumn("Id").AsInt32().Identity().PrimaryKey().NotNullable()
-            .WithColumn("Level").AsString(10).NotNullable()
+            .WithColumn("Level").AsInt32().NotNullable()
             .WithColumn("Media").AsString(255).NotNullable();
     }
     private void CreateGamersTable()
