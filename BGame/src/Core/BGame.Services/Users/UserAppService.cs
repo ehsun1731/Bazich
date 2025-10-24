@@ -119,27 +119,4 @@ public class UserAppService(
         };
     }
 
-    public async Task<IsGamerPhoneNumberExistsDto> IsGamerPhoneNumberExists(string phoneNumber)
-    {
-        return new IsGamerPhoneNumberExistsDto()
-        {
-            IsExists = await repository.IsExistByPhoneNumber(phoneNumber)
-        };
-    }
-
-    public async Task<DoesGamerEmailExistsDto> DoesGamerEmailExists(string email)
-    {
-        return new DoesGamerEmailExistsDto()
-        {
-            IsExists = await repository.IsExistByPhoneNumber(email)
-        };
-    }
-
-    public async Task<DoesGamerUserNameExistsDto> DoesGamerUserNameExists(string userName)
-    {
-        return new DoesGamerUserNameExistsDto()
-        {
-            IsExists = await repository.IsExistByUsername(userName)
-        };
-    }
 }

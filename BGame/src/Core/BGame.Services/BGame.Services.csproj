@@ -65,8 +65,6 @@
         <Folder Include="Gamenets\Exceptions\"/>
         <Folder Include="Gamers\Contracts\DTOs\Response\"/>
 
-        <Folder Include="Users\Contracts\Queries\"/>
-
         <Folder Include="Users\Contracts\DTOs\Query\"/>
 
         <Folder Include="Users\RecoveryOpportunities\Contracts\DTOs\Request\"/>

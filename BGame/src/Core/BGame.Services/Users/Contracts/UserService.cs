@@ -11,7 +11,5 @@ public interface UserService : IService
     Task<BaseUserInformationDto> AddGamerRole(string responseId);
     Task<FindUserResponseDto> FindByUsername(string username);
     Task<BaseUserInformationDto> AddGamenetRole(string userId);
-    Task<DoesGamerEmailExistsDto> IsGamerPhoneNumberExists(string phoneNumber);
-    Task<DoesGamerEmailExistsDto> DoesGamerEmailExists(string email);
-    Task<DoesGamerUserNameExistsDto> DoesGamerUserNameExists(string userName);
+    
 }

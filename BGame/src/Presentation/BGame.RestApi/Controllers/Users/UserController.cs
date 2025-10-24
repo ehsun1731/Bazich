@@ -2,30 +2,36 @@ using BGame.Entities.Users;
 using BGame.RestApi.Config.BaseAPI;
 using BGame.Services.Users.Contracts;
 using BGame.Services.Users.Contracts.DTOs.Query;
+using BGame.Services.Users.Contracts.Queries;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BGame.RestApi.Controllers.Users;
 
 public class UserController(
-    UserService _userService) : BaseApiController
+    UserService _userService,
+    DoesGamerPhoneNumberExistsQuery doesGamerPhoneNumberExistsQuery,
+    DoesGamerEmailExistsQuery doesGamerEmailExistsQuery,
+    DoesGamerUserNameExistsQuery doesGamerUserNameExistsQuery
+) : BaseApiController
 {
     [HttpGet("gamer-phonenumber-exists")]
-    public async Task<IsGamerPhoneNumberExistsDto> IsGamerPhoneNumberExists(
-        [FromQuery]string phoneNumber)
+    public async Task<DoesGamerPhoneNumberExistsDto> DoesGamerPhoneNumberExists(
+        [FromQuery] string phoneNumber)
     {
-        return await _userService.IsGamerPhoneNumberExists(phoneNumber);
+        return await doesGamerPhoneNumberExistsQuery.Execute(phoneNumber);
     }
 
     [HttpGet("gamer-email-exists")]
     public async Task<DoesGamerEmailExistsDto> DoesGamerEmailExists(
-        [FromQuery]string email)
+        [FromQuery] string email)
     {
-        return await _userService.DoesGamerEmailExists(email);
+        return await doesGamerEmailExistsQuery.Execute(email);
     }
+
     [HttpGet("gamer-username-exists")]
     public async Task<DoesGamerUserNameExistsDto> DoesGameruserNameExists(
-        [FromQuery]string userName)
+        [FromQuery] string userName)
     {
-        return await _userService.DoesGamerUserNameExists(userName);
+        return await doesGamerUserNameExistsQuery.Execute(userName);
     }
 }

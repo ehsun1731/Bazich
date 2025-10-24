@@ -1,3 +1,4 @@
+using BGame.Entities.Gamers;
 using BGame.Entities.Users;
 using BGame.Persistence.DataContext;
 using BGame.Services.Users.Contracts.DTOs.Query;
@@ -11,13 +12,18 @@ public class EfDoesGamerPhoneNumberExistsQuery
 {
     public async Task<DoesGamerPhoneNumberExistsDto> Execute(string phoneNumber)
     {
-        return new DoesGamerPhoneNumberExistsDto
+        return new DoesGamerPhoneNumberExistsDto()
         {
-            IsExists = await context.Set<User>()
-                .Where(predicate: u => u.IsDeleted == false)
-                .AnyAsync(predicate: u => u.PhoneNumber == phoneNumber)
-
-
+            IsExists = await (
+                from user in context.Set<User>()
+                join gamer in context.Set<Gamer>()
+                    on user.Id equals gamer.UserId into gamerGroup
+                from gamer in gamerGroup.DefaultIfEmpty()
+                where user.PhoneNumber == phoneNumber
+                select new
+                {
+                    user.PhoneNumber,
+                }).AnyAsync()
         };
 
     }

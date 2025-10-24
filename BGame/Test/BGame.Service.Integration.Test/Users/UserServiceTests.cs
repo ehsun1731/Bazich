@@ -10,13 +10,15 @@ namespace BGame.Service.Integration.Test.Users;
 
 public class UserServiceTests : BusinessIntegrationTest
 {
-    private readonly UserService _sut;
+    private readonly DoesGamerEmailExistsQuery _sut;
+    
 
     public UserServiceTests()
     {
-        _sut=UserServiceFactory.Generate(SetupContext);
+        _sut = new EfDoesGamerEmailExistsQuery(SetupContext);
     }
- [Fact]
+
+    [Fact]
     public async Task user_gamer_email_is_exist_true_properly()
     {
         var user1 = new User()
@@ -30,7 +32,7 @@ public class UserServiceTests : BusinessIntegrationTest
         };
         Save(user1);
 
-        var actual = await _sut.DoesGamerEmailExists(user1.Email);
+        var actual = await _sut.(user1.Email);
 
         actual.Should().NotBeNull();
         actual.IsExists.Should().BeTrue();
@@ -52,45 +54,6 @@ public class UserServiceTests : BusinessIntegrationTest
         Save(user);
 
         var actual = await _sut.IsGamerPhoneNumberExists(email);
-
-        actual.Should().NotBeNull();
-        actual.IsExists.Should().BeFalse();
-    }
-    [Fact]
-    public async Task user_gamer_user_name_is_exist_true_properly()
-    {
-        var user1 = new User()
-        {
-            Username = "ehsan",
-            PhoneNumber = "09177393126",
-            Password = "password",
-            IsDeleted = false,
-            CreatedAt = DateTime.UtcNow,
-            Email = "ehsan@gmail.com",
-        };
-        Save(user1);
-
-        var actual = await _sut.DoesGamerUserNameExists(user1.Username);
-
-        actual.Should().NotBeNull();
-        actual.IsExists.Should().BeTrue();
-    }
-    [Theory]
-    [InlineData("test")]
-    public async Task user_userName_is_exist_false_properly(string userName)
-    {
-        var user = new User()
-        {
-            Username = "ehsan",
-            PhoneNumber = "09177393126",
-            Password = "password",
-            IsDeleted = true,
-            CreatedAt = DateTime.UtcNow,
-            Email = "ehsan@gmail.com",
-        };
-        Save(user);
-
-        var actual = await _sut.DoesGamerUserNameExists(userName);
 
         actual.Should().NotBeNull();
         actual.IsExists.Should().BeFalse();

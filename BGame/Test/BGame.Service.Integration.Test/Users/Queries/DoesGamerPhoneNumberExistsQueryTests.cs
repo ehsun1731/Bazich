@@ -1,6 +1,9 @@
 using BGame.Contracts;
 using BGame.Entities.Users;
+using BGame.Persistence.Users.Queries;
+using BGame.Services.Users.Contracts.Queries;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
+using FluentAssertions;
 
 namespace BGame.Service.Integration.Test.Users.Queries;
 
@@ -12,11 +15,8 @@ public class DoesGamerPhoneNumberExistsQueryTests : BusinessIntegrationTest
     {
         _sut = new EfDoesGamerPhoneNumberExistsQuery(SetupContext);
     }
-        
-        
-        
-        
-        
+
+
     [Fact]
     public async Task user_phoneNumber_is_exist_true_properly()
     {
@@ -39,7 +39,7 @@ public class DoesGamerPhoneNumberExistsQueryTests : BusinessIntegrationTest
         };
         Save(user2);
 
-        var actual = await _sut.Execite(user1.PhoneNumber);
+        var actual = await _sut.Execute(user1.PhoneNumber);
 
         actual.Should().NotBeNull();
         actual.IsExists.Should().BeTrue();
@@ -59,17 +59,9 @@ public class DoesGamerPhoneNumberExistsQueryTests : BusinessIntegrationTest
         };
         Save(user);
 
-        var actual = await _sut.Execite(phoneNumber);
-        
+        var actual = await _sut.Execute(phoneNumber);
+
         actual.Should().NotBeNull();
         actual.IsExists.Should().BeFalse();
     }
-}
-
-internal interface DoesGamerPhoneNumberExistsQuery : IQuery
-{
-}
-
-public class EfDoesGamerPhoneNumberExistsQuery
-{
 }
