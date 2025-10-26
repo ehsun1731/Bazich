@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 
-namespace LoanManagement.TestTools.Infrastructure.DataBaseConfig;
+namespace BGame.TestTools.Infrastructure.DataBaseConfig;
 
 public static class DbContextHelper
 {

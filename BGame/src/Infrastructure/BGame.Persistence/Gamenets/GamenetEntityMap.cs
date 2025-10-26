@@ -15,7 +15,6 @@ public class GamenetEntityMap : IEntityTypeConfiguration<Gamenet>
         builder.Property(_ => _.UserId).HasMaxLength(255).IsRequired();
         builder.Property(_ => _.Name).HasMaxLength(150).IsRequired();
         builder.Property(_ => _.Licence).HasMaxLength(100).IsRequired();
-        builder.Property(_ => _.NationalCode).HasMaxLength(15).IsRequired();
         builder.Property(_ => _.Xp).HasDefaultValue(0).IsRequired();
         builder.Property(_ => _.Rank).HasDefaultValue(0).IsRequired();
         builder.Property(_ => _.Description).HasMaxLength(2000).IsRequired(false);
@@ -43,26 +42,6 @@ public class GamenetEntityMap : IEntityTypeConfiguration<Gamenet>
                     .HasColumnName("Coordinate_Longitude")
                     .IsRequired();
             });
-        });
-
-        builder.OwnsOne(_ => _.GamenetPlatformCount, platform =>
-        {
-            platform.Property(_ => _.Ps4Count)
-                .HasColumnName("Platform_PS4Count")
-                .HasDefaultValue(0)
-                .IsRequired();
-            platform.Property(_ => _.Ps5Count)
-                .HasColumnName("Platform_PS5Count")
-                .HasDefaultValue(0)
-                .IsRequired();
-            platform.Property(_ => _.XboxCount)
-                .HasColumnName("Platform_XboxCount")
-                .HasDefaultValue(0)
-                .IsRequired();
-            platform.Property(_ => _.ComputerCount)
-                .HasColumnName("Platform_ComputerCount")
-                .HasDefaultValue(0)
-                .IsRequired();
         });
     }
 }

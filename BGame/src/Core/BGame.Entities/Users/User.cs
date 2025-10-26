@@ -8,11 +8,13 @@ public class User
     public required string Username { get; set; }
     public required string Password { get; set; }
     public required string PhoneNumber { get; set; }
+    public string? NationalCode { get; set; }
     public string? Email { get; set; }
     public string? FirstName { get; set; }
     public string? LastName { get; set; }
     public bool IsDeleted { get; set; }
-    public DateTime CreationAt { get; set; }
+    public bool IsActive { get; set; }
+    public DateTime CreatedAt { get; set; }
     public DateTime? UpdatedAt { get; set; }
 
     public List<RecoveryOpportunity> RecoveryOpportunities { get; set; } = [];

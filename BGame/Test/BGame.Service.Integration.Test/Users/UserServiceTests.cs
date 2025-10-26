@@ -1,6 +1,6 @@
 using BGame.Services.Users.Contracts;
+using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
 using BGame.TestTools.Users;
-using LoanManagement.TestTools.Infrastructure.DataBaseConfig.Integration;
 
 namespace BGame.Service.Integration.Test.Users;
 

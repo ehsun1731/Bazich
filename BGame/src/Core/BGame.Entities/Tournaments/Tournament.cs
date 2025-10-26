@@ -16,7 +16,7 @@ public class Tournament
     public TournamentType Type { get; set; }
     public int Capacity { get; set; }
     public int GameId { get; set; }
-    public int GamnetId { get; set; }
+    public long GamnetId { get; set; }
     public Gamenet Gamenet { get; set; } = default!;
     public int RewardXP { get; set; }
     public int CreationXP { get; set; }

@@ -27,7 +27,8 @@ public class AddGamenetCommandHandler (
                 PhoneNumber = cmd.PhoneNumber,
                 FirstName = cmd.FirstName,
                 LastName = cmd.LastName,
-                Email = cmd.Email
+                Email = cmd.Email,
+                NationalCode = cmd.NationalCode
             };
             var userId = await userService.Add(userDto);
 
@@ -35,7 +36,6 @@ public class AddGamenetCommandHandler (
             {
                 UserId = userId,
                 Name = cmd.Name,
-                National = cmd.NationalCode,
                 Licence = cmd.Licence,
                 Address = cmd.Address,
                 LandLinePhone = cmd.LandLinePhone,
@@ -44,13 +44,6 @@ public class AddGamenetCommandHandler (
                 {
                     Lat = cmd.Location.Lat,
                     Long = cmd.Location.Long
-                },
-                PlatformCount = new PlatformCountDto()
-                {
-                    Ps4Count = cmd.PlatformCountCommand.Ps4Count,
-                    Ps5Count = cmd.PlatformCountCommand.Ps5Count,
-                    XBoxCount = cmd.PlatformCountCommand.XBoxCount,
-                    PcCount = cmd.PlatformCountCommand.PcCount
                 },
             };
             await gamenetService.Add(gamenetDto);

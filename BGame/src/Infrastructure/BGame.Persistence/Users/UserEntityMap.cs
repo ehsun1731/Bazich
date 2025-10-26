@@ -16,12 +16,14 @@ public class UserEntityMap : IEntityTypeConfiguration<User>
         builder.HasIndex(u => u.Username).IsUnique();
         builder.Property(u => u.Password).IsRequired().HasMaxLength(128);
         builder.Property(u => u.PhoneNumber).IsRequired().HasMaxLength(20);
+        builder.Property(u => u.NationalCode).IsRequired(false).HasMaxLength(20);
         builder.Property(u => u.Email).IsRequired(false).HasMaxLength(255);
         builder.Property(u => u.FirstName).IsRequired(false).HasMaxLength(100);
         builder.Property(u => u.LastName).IsRequired(false).HasMaxLength(100);
-        builder.Property(u => u.CreationAt).IsRequired();
+        builder.Property(u => u.CreatedAt).IsRequired();
         builder.Property(u => u.UpdatedAt).IsRequired(false);
-        builder.Property(u => u.IsDeleted).HasDefaultValue(false);
+        builder.Property(u => u.IsDeleted).HasDefaultValue(false).IsRequired();
+        builder.Property(u => u.IsActive).HasDefaultValue(true).IsRequired();
         
 
     }
