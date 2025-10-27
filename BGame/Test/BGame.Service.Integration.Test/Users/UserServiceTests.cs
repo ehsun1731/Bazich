@@ -1,6 +1,8 @@
 using System.Runtime.InteropServices.JavaScript;
 using BGame.Entities.Users;
+using BGame.Persistence.Users.Queries;
 using BGame.Services.Users.Contracts;
+using BGame.Services.Users.Contracts.Queries;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
 using BGame.TestTools.Users;
 using FluentAssertions;
@@ -32,7 +34,7 @@ public class UserServiceTests : BusinessIntegrationTest
         };
         Save(user1);
 
-        var actual = await _sut.(user1.Email);
+        var actual = await _sut.Execute(user1.Email);
 
         actual.Should().NotBeNull();
         actual.IsExists.Should().BeTrue();
@@ -53,7 +55,7 @@ public class UserServiceTests : BusinessIntegrationTest
         };
         Save(user);
 
-        var actual = await _sut.IsGamerPhoneNumberExists(email);
+        var actual = await _sut.Execute(email);
 
         actual.Should().NotBeNull();
         actual.IsExists.Should().BeFalse();

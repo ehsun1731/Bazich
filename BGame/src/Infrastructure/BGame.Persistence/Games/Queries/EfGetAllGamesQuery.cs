@@ -1,0 +1,23 @@
+using BGame.Entities.Games;
+using BGame.Persistence.DataContext;
+using BGame.Services.Games.Contracts.DTOs.Response;
+using BGame.Services.Games.Contracts.Queries;
+using Microsoft.EntityFrameworkCore;
+
+namespace BGame.Persistence.Games;
+
+public class EfGetAllGamesQuery(EfDataContext context) : GetAllGamesQuery
+{
+    public async Task<List<GetAllGamesDto>> Execute()
+    {
+        return await context.Set<Game>()
+            .Select(g => new GetAllGamesDto
+            {
+                Id = g.Id,
+                Title = g.Tile,
+                Description = g.Description,
+                Media = g.Media,
+            })
+            .ToListAsync();
+    }
+}

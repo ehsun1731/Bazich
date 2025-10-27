@@ -14,14 +14,15 @@ public class UserController(
     DoesGamenetPhoneNumberExistsQuery
         doesGamenetPhoneNumberExistsQuery,
     DoesGamenetEmailExistsQuery
-        doesGamenetEmailExistsQuery)
+        doesGamenetEmailExistsQuery,
+    DoesGamerPhoneNumberExistsQuery
+        doesGamerPhoneNumberExistsQuery,
+    DoesGamerEmailExistsQuery 
+        doesGamerEmailExistsQuery,
+    DoesGamerUserNameExistsQuery 
+        doesGamerUserNameExistsQuery)
     : BaseApiController
-public class UserController(
-    UserService _userService,
-    DoesGamerPhoneNumberExistsQuery doesGamerPhoneNumberExistsQuery,
-    DoesGamerEmailExistsQuery doesGamerEmailExistsQuery,
-    DoesGamerUserNameExistsQuery doesGamerUserNameExistsQuery
-) : BaseApiController
+
 {
     [HttpGet("gamenet-nationalcode-exists")]
     public async Task<DoesGamenetNationalCodeExistsQueryDto>

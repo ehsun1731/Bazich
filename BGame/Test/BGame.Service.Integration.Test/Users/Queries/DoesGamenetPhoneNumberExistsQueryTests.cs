@@ -92,12 +92,14 @@ public class DoesGamenetPhoneNumberExistsQueryTests : BusinessIntegrationTest
             .WithUserId(user.Id)
             .Build();
         Save(gamenet);
-        
+
         //Act
-        var result= await _sut.Execute(phoneNumber);
+        var result = await _sut.Execute(phoneNumber);
 
         //Assert
         result.Exists.Should().BeTrue();
+    }
+
     private User CreateUser(bool isDeleted, string phoneNumber)
     {
         return new User()
