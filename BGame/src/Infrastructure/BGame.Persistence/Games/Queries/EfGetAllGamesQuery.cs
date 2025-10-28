@@ -14,7 +14,7 @@ public class EfGetAllGamesQuery(EfDataContext context) : GetAllGamesQuery
             .Select(g => new GetAllGamesDto
             {
                 Id = g.Id,
-                Title = g.Tile,
+                Title = g.Title,
                 Description = g.Description,
                 Media = g.Media,
             })

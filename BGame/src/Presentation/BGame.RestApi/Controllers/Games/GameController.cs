@@ -29,7 +29,7 @@ public class GameController(
         return await getGameNetPlatformsQuery.Execute();
     }
 
-    [HttpGet("gamer")]
+    [HttpGet]
     public async Task<List<GetAllGamesDto>> GetAllGames()
     {
         return await getAllGamesQuery.Execute();
