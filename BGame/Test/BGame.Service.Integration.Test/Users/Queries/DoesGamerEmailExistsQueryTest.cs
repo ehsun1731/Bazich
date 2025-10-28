@@ -4,6 +4,7 @@ using BGame.TestTools.Gamenets;
 using BGame.TestTools.Gamers;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
 using BGame.TestTools.Users;
+using FluentAssertions;
 
 namespace BGame.Service.Integration.Test.Users.Queries;
 
@@ -20,35 +21,34 @@ public class DoesGamerEmailExistsQueryTest : BusinessIntegrationTest
     [InlineData(false, true)]
     [InlineData(true, true)]
     [InlineData(true, false)]
-    public async Task
-        Execute_return_false_if_Email_not_exists_as_a_gamenet_or_if_exists_it_is_deleted(
-            bool isUserDeleted, bool isGamenetDeleted)
+    public async Task Execute_return_false_if_Email_not_exists_as_a_gamer_or_if_exists_it_is_deleted(
+        bool isUserDeleted, bool isGamerDeleted)
     {
         var email = "batman@gmail.com";
-        var deletedGamenetUser = new UserBuilder()
+        var deletedGamerUser = new UserBuilder()
             .WithEmail(email)
             .WithIsDeleted(isUserDeleted)
             .Build();
-        Save(deletedGamenetUser);
-        var deletedGamenet = new GamenetBuilder()
-            .WithUserId(deletedGamenetUser.Id)
-            .WithIsDeleted(isGamenetDeleted)
+        Save(deletedGamerUser);
+        var deletedGamer = new GamerBuilder()
+            .WithUserId(deletedGamerUser.Id)
+            .WithIsDeleted(isGamerDeleted)
             .Build();
-        Save(deletedGamenet);
-        var gamerUser = new UserBuilder()
+        Save(deletedGamer);
+        var gamenetUser = new UserBuilder()
             .WithEmail(email)
             .WithIsDeleted(false)
             .Build();
-        Save(gamerUser);
-        var gamer = new GamerBuilder()
-            .WithUserId(gamerUser.Id)
+        Save(gamenetUser);
+        var gamenet = new GamenetBuilder()
+            .WithUserId(gamenetUser.Id)
             .WithIsDeleted(false)
             .Build();
-        Save(gamer);
+        Save(gamenet);
 
         var result = await _sut.Execute(email);
 
-        result.Exists.Should().BeFalse();
+        result.IsExists.Should().BeFalse();
     }
 
     [Fact]
@@ -60,31 +60,32 @@ public class DoesGamerEmailExistsQueryTest : BusinessIntegrationTest
             .WithEmail(existingEmail)
             .Build();
         Save(user);
-        var gamenet = new GamenetBuilder()
+        var gamer = new GamerBuilder()
             .WithUserId(user.Id)
             .Build();
-        Save(gamenet);
+        Save(gamer);
 
         var result = await _sut.Execute(newEmail);
 
-        result.Exists.Should().BeFalse();
+        result.IsExists.Should().BeFalse();
     }
 
     [Fact]
     public async Task Execute_return_true_if_Email_exists()
     {
+        //Arrange
         var email = "batman@gmail.com";
         var user = new UserBuilder()
             .WithEmail(email)
             .Build();
         Save(user);
-        var gamenet = new GamenetBuilder()
+        var gamer = new GamerBuilder()
             .WithUserId(user.Id)
             .Build();
-        Save(gamenet);
+        Save(gamer);
 
         var result = await _sut.Execute(email);
 
-        result.Exists.Should().BeTrue();
+        result.IsExists.Should().BeTrue();
     }
 }
