@@ -3,6 +3,7 @@ using BGame.Persistence.DataContext;
 using BGame.Services.Locations.Provinces.Contracts;
 using BGame.Services.Locations.Provinces.Contracts.DTOs;
 using BGame.Services.Locations.Provinces.Contracts.DTOs.Query;
+using BGame.Services.Locations.Provinces.Contracts.Queries;
 using Microsoft.EntityFrameworkCore;
 
 namespace BGame.Persistence.Locations.Provinces.Queries;

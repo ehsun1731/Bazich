@@ -14,8 +14,8 @@ public class GameController(
     GetAllGamesQuery
         getAllGamesQuery,
     GetGameNetPlatformsQuery
-        getGameNetPlatformsQuery
-) : BaseApiController
+        getGameNetPlatformsQuery) 
+    : BaseApiController
 {
     [HttpGet("gamer-platforms")]
     public async Task<List<GetGamerPlatformsDto>> GetGamerPlatforms()

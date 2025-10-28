@@ -18,7 +18,9 @@ public class EfDoesGamerUserNameExistsQuery(EfDataContext context) : DoesGamerUs
                 join gamer in context.Set<Gamer>()
                     on user.Id equals gamer.UserId into gamerGroup
                 from gamer in gamerGroup.DefaultIfEmpty()
-                where user.Username == username
+                where
+                    user.Username == username &&
+                    !user.IsDeleted
                 select new
                 {
                     user.Username,

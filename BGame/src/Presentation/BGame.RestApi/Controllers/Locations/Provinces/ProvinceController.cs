@@ -8,8 +8,10 @@ using Microsoft.AspNetCore.Mvc;
 namespace BGame.RestApi.Controllers.Locations.Provinces;
 
 public class ProvinceController(
-    GetAllProvincesQuery getAllProvincesQuery,
-    GetAllCitiesByProvinceIdQuery getAllCitiesByProvinceIdQuery
+    GetAllProvincesQuery
+        getAllProvincesQuery,
+    GetAllCitiesByProvinceIdQuery
+        getAllCitiesByProvinceIdQuery
     ) 
     : BaseApiController
 {

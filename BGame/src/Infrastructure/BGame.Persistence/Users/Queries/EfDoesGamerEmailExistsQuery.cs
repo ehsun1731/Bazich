@@ -18,7 +18,9 @@ public class EfDoesGamerEmailExistsQuery(EfDataContext context) : DoesGamerEmail
                 join gamer in context.Set<Gamer>()
                     on user.Id equals gamer.UserId into gamerGroup
                 from gamer in gamerGroup.DefaultIfEmpty()
-                where user.Email == email
+                where
+                    user.Email == email &&
+                    !user.IsDeleted
                 select new
                 {
                     user.Email,

@@ -17,15 +17,35 @@ public class PlatformBuilder
         };
     }
 
-    public PlatformBuilder WithIsForGamer(bool isForGamer)
+    public PlatformBuilder WithTitle(string title)
+    {
+        _platform.Title = title;
+        return this;
+    }
+    public PlatformBuilder WithMedia(string media)
+    {
+        _platform.Media = media;
+        return this;
+    }
+    public PlatformBuilder WithDescription(string description)
+    {
+        _platform.Description = description;
+        return this;
+    }
+    public PlatformBuilder WithForGamer(bool isForGamer)
     {
         _platform.ForGamer = isForGamer;
         return this;
     }
 
-    public PlatformBuilder WithIsForGameNet(bool isForGameNet)
+    public PlatformBuilder WithForGameNet(bool isForGameNet)
     {
         _platform.ForGamenet = isForGameNet;
         return this;
+    }
+
+    public Platform Build()
+    {
+        return _platform;
     }
 }

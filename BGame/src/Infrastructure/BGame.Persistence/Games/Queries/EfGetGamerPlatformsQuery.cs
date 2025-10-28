@@ -1,14 +1,12 @@
-using BGame.Entities.Games;
 using BGame.Entities.Games.Platforms;
 using BGame.Persistence.DataContext;
-using BGame.Services.Games.Contracts;
 using BGame.Services.Games.Contracts.DTOs.Response;
 using BGame.Services.Games.Contracts.Queries;
 using Microsoft.EntityFrameworkCore;
 
-namespace BGame.Persistence.Games;
+namespace BGame.Persistence.Games.Queries;
 
-public class EfGetGetGamerPlatformsQuery(EfDataContext context) : GetGamerPlatformsQuery
+public class EfGetGamerPlatformsQuery(EfDataContext context) : GetGamerPlatformsQuery
 {
     public async Task<List<GetGamerPlatformsDto>> Execute()
     {

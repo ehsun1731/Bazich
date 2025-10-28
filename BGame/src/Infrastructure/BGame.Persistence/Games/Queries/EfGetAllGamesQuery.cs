@@ -4,7 +4,7 @@ using BGame.Services.Games.Contracts.DTOs.Response;
 using BGame.Services.Games.Contracts.Queries;
 using Microsoft.EntityFrameworkCore;
 
-namespace BGame.Persistence.Games;
+namespace BGame.Persistence.Games.Queries;
 
 public class EfGetAllGamesQuery(EfDataContext context) : GetAllGamesQuery
 {

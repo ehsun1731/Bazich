@@ -7,8 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BGame.Persistence.Users.Queries;
 
-public class EfDoesGamerPhoneNumberExistsQuery
-    (EfDataContext context): DoesGamerPhoneNumberExistsQuery
+public class EfDoesGamerPhoneNumberExistsQuery(EfDataContext context) : DoesGamerPhoneNumberExistsQuery
 {
     public async Task<DoesGamerPhoneNumberExistsDto> Execute(string phoneNumber)
     {
@@ -19,12 +18,13 @@ public class EfDoesGamerPhoneNumberExistsQuery
                 join gamer in context.Set<Gamer>()
                     on user.Id equals gamer.UserId into gamerGroup
                 from gamer in gamerGroup.DefaultIfEmpty()
-                where user.PhoneNumber == phoneNumber
+                where
+                    user.PhoneNumber == phoneNumber &&
+                    !user.IsDeleted
                 select new
                 {
                     user.PhoneNumber,
                 }).AnyAsync()
         };
-
     }
 }
