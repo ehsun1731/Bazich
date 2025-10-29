@@ -13,7 +13,15 @@ public class UserController(
     DoesGamenetPhoneNumberExistsQuery
         doesGamenetPhoneNumberExistsQuery,
     DoesGamenetEmailExistsQuery
-        doesGamenetEmailExistsQuery)
+        doesGamenetEmailExistsQuery,
+    DoesGamenetUsernameExistsQuery
+        doesGamenetUsernameExistsQuery,
+    DoesGamerPhoneNumberExistsQuery
+        doesGamerPhoneNumberExistsQuery,
+    DoesGamerEmailExistsQuery 
+        doesGamerEmailExistsQuery,
+    DoesGamerUserNameExistsQuery 
+        doesGamerUserNameExistsQuery)
     : BaseApiController
 {
     [HttpGet("gamenet-nationalcode-exists")]
@@ -22,18 +30,45 @@ public class UserController(
     {
         return await doesGamenetNationalCodeExistsQuery.Execute(phoneNumber);
     }
-    
+
     [HttpGet("gamenet-phonenumber-exists")]
     public async Task<DoesGamenetPhoneNumberExistsQueryDto>
         DoesGamenetPhoneNumberExists([FromQuery] string phoneNumber)
     {
         return await doesGamenetPhoneNumberExistsQuery.Execute(phoneNumber);
     }
-    
+
     [HttpGet("gamenet-email-exists")]
     public async Task<DoesGamenetEmailExistsQueryDto>
         DoesGamenetEmailExists([FromQuery] string email)
     {
         return await doesGamenetEmailExistsQuery.Execute(email);
+    }
+
+    [HttpGet("gamenet-usernamme-exists")]
+    public async Task<DoesGamenetUsernameExistsQueryDto>
+        DoesGamenetUsernameExists([FromQuery] string username)
+    {
+        return await doesGamenetUsernameExistsQuery.Execute(username);
+    }
+    [HttpGet("gamer-phonenumber-exists")]
+    public async Task<DoesGamerPhoneNumberExistsQueryDto> DoesGamerPhoneNumberExists(
+        [FromQuery] string phoneNumber)
+    {
+        return await doesGamerPhoneNumberExistsQuery.Execute(phoneNumber);
+    }
+
+    [HttpGet("gamer-email-exists")]
+    public async Task<DoesGamerEmailExistsQueryDto> DoesGamerEmailExists(
+        [FromQuery] string email)
+    {
+        return await doesGamerEmailExistsQuery.Execute(email);
+    }
+
+    [HttpGet("gamer-username-exists")]
+    public async Task<DoesGamerUserNameExistsQueryDto> DoesGamerUserNameExists(
+        [FromQuery] string userName)
+    {
+        return await doesGamerUserNameExistsQuery.Execute(userName);
     }
 }

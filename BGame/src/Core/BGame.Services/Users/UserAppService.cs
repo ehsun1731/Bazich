@@ -3,6 +3,7 @@ using BGame.Entities.Users.Roles;
 using BGame.Services.Common.Interfaces.identity;
 using BGame.Services.UnitOfWorks;
 using BGame.Services.Users.Contracts;
+using BGame.Services.Users.Contracts.DTOs.Query;
 using BGame.Services.Users.Contracts.DTOs.Request;
 using BGame.Services.Users.Contracts.DTOs.Response;
 using BGame.Services.Users.Exceptions;
@@ -117,4 +118,5 @@ public class UserAppService(
             Roles = user.Roles.Select(selector: r => r.Role.Title).ToList()
         };
     }
+
 }

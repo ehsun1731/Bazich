@@ -16,8 +16,8 @@ public class EfDoesGamenetPhoneNumberExistsQuery(
     {
         var exists = await (
                 from user in context.Set<User>()
-                where user.PhoneNumber == phoneNumber
-                      && !user.IsDeleted
+                where user.PhoneNumber == phoneNumber &&
+                      !user.IsDeleted
                 join gamenet in context.Set<Gamenet>()
                     on user.Id equals gamenet.UserId
                 where !gamenet.IsDeleted
@@ -27,7 +27,7 @@ public class EfDoesGamenetPhoneNumberExistsQuery(
 
         return new DoesGamenetPhoneNumberExistsQueryDto()
         {
-            Exists = exists
+            IsExists = exists
         };
     }
 }

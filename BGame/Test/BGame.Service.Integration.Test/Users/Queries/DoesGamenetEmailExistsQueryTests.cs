@@ -10,20 +10,20 @@ namespace BGame.Service.Integration.Test.Users.Queries;
 
 public class DoesGamenetEmailExistsQueryTests : BusinessIntegrationTest
 {
-       private readonly DoesGamenetEmailExistsQuery _sut;
+    private readonly DoesGamenetEmailExistsQuery _sut;
 
     public DoesGamenetEmailExistsQueryTests()
     {
         _sut = new EfDoesGamenetEmailExistsQuery(SetupContext);
     }
-    
+
     [Theory]
-    [InlineData(false ,true)]
-    [InlineData(true ,true)]
-    [InlineData(true ,false)]
+    [InlineData(false, true)]
+    [InlineData(true, true)]
+    [InlineData(true, false)]
     public async Task
         Execute_return_false_if_Email_not_exists_as_a_gamenet_or_if_exists_it_is_deleted(
-            bool isUserDeleted,bool isGamenetDeleted)
+            bool isUserDeleted, bool isGamenetDeleted)
     {
         //Arrange
         var email = "batman@gmail.com";
@@ -47,12 +47,12 @@ public class DoesGamenetEmailExistsQueryTests : BusinessIntegrationTest
             .WithIsDeleted(false)
             .Build();
         Save(gamer);
-        
+
         //Act
-        var result= await _sut.Execute(email);
+        var result = await _sut.Execute(email);
 
         //Assert
-        result.Exists.Should().BeFalse();
+        result.IsExists.Should().BeFalse();
     }
 
     [Fact]
@@ -69,12 +69,12 @@ public class DoesGamenetEmailExistsQueryTests : BusinessIntegrationTest
             .WithUserId(user.Id)
             .Build();
         Save(gamenet);
-        
+
         //Act
-        var result= await _sut.Execute(newEmail);
+        var result = await _sut.Execute(newEmail);
 
         //Assert
-        result.Exists.Should().BeFalse();
+        result.IsExists.Should().BeFalse();
     }
 
     [Fact]
@@ -90,13 +90,13 @@ public class DoesGamenetEmailExistsQueryTests : BusinessIntegrationTest
             .WithUserId(user.Id)
             .Build();
         Save(gamenet);
-        
+
         //Act
-        var result= await _sut.Execute(email);
+        var result = await _sut.Execute(email);
 
         //Assert
-        result.Exists.Should().BeTrue();
+        result.IsExists.Should().BeTrue();
     }
-    
+
     // will need to create test for condition on RecoveryOpportunity to get false //batman
 }

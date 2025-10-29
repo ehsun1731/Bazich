@@ -1,4 +1,4 @@
-using BGame.Application.Gamers.AddGamer.Contracts.DTOs;
+using BGame.Application.Gamers.AddGamer.Contracts.Commands;
 
 namespace BGame.Application.Gamers.AddGamer.Contracts;
 

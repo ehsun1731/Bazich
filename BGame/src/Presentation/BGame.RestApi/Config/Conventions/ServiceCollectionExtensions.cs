@@ -1,4 +1,5 @@
 using BGame.RestApi.Config.BaseAPI;
+using BGame.RestApi.Config.BaseAPI.Attributes;
 
 namespace BGame.RestApi.Config.Conventions;
 
