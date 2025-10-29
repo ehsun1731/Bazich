@@ -29,4 +29,8 @@
       <ProjectReference Include="..\..\src\Infrastructure\BGame.Persistence\BGame.Persistence.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="Provinces\" />
+    </ItemGroup>
+
 </Project>

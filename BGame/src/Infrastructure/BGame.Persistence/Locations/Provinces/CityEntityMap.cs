@@ -2,7 +2,7 @@ using BGame.Entities.Locations.Cities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace BGame.Persistence.Locations.Cities;
+namespace BGame.Persistence.Locations.Provinces;
 
 public class CityEntityMap : IEntityTypeConfiguration<City>
 {

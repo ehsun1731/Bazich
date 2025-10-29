@@ -1,10 +1,8 @@
-using BGame.Persistence.DataContext;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
-
-namespace WorkPulse.Persistence.DataContext;
-
 using Microsoft.Extensions.Configuration;
+
+namespace BGame.Persistence.DataContext;
 
 public class EfDataContextFactory : IDesignTimeDbContextFactory<EfDataContext>
 {

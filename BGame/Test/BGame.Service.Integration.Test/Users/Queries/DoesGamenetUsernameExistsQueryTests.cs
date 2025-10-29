@@ -52,7 +52,7 @@ public class DoesGamenetUsernameExistsQueryTests : BusinessIntegrationTest
         var result = await _sut.Execute(username);
 
         //Assert
-        result.Exists.Should().BeFalse();
+        result.IsExists.Should().BeFalse();
     }
 
     [Fact]
@@ -74,7 +74,7 @@ public class DoesGamenetUsernameExistsQueryTests : BusinessIntegrationTest
         var result = await _sut.Execute(newUsername);
 
         //Assert
-        result.Exists.Should().BeFalse();
+        result.IsExists.Should().BeFalse();
     }
 
     [Fact]
@@ -95,7 +95,7 @@ public class DoesGamenetUsernameExistsQueryTests : BusinessIntegrationTest
         var result = await _sut.Execute(username);
 
         //Assert
-        result.Exists.Should().BeTrue();
+        result.IsExists.Should().BeTrue();
     }
 
     // will need to create test for condition on RecoveryOpportunity to get false //batman

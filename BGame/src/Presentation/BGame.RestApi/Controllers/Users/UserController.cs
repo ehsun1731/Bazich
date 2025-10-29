@@ -15,7 +15,13 @@ public class UserController(
     DoesGamenetEmailExistsQuery
         doesGamenetEmailExistsQuery,
     DoesGamenetUsernameExistsQuery
-        doesGamenetUsernameExistsQuery)
+        doesGamenetUsernameExistsQuery,
+    DoesGamerPhoneNumberExistsQuery
+        doesGamerPhoneNumberExistsQuery,
+    DoesGamerEmailExistsQuery 
+        doesGamerEmailExistsQuery,
+    DoesGamerUserNameExistsQuery 
+        doesGamerUserNameExistsQuery)
     : BaseApiController
 {
     [HttpGet("gamenet-nationalcode-exists")]
@@ -44,5 +50,25 @@ public class UserController(
         DoesGamenetUsernameExists([FromQuery] string username)
     {
         return await doesGamenetUsernameExistsQuery.Execute(username);
+    }
+    [HttpGet("gamer-phonenumber-exists")]
+    public async Task<DoesGamerPhoneNumberExistsQueryDto> DoesGamerPhoneNumberExists(
+        [FromQuery] string phoneNumber)
+    {
+        return await doesGamerPhoneNumberExistsQuery.Execute(phoneNumber);
+    }
+
+    [HttpGet("gamer-email-exists")]
+    public async Task<DoesGamerEmailExistsQueryDto> DoesGamerEmailExists(
+        [FromQuery] string email)
+    {
+        return await doesGamerEmailExistsQuery.Execute(email);
+    }
+
+    [HttpGet("gamer-username-exists")]
+    public async Task<DoesGamerUserNameExistsQueryDto> DoesGamerUserNameExists(
+        [FromQuery] string userName)
+    {
+        return await doesGamerUserNameExistsQuery.Execute(userName);
     }
 }

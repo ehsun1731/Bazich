@@ -1,3 +1,4 @@
+using BGame.Entities.Users;
 using BGame.Persistence.Users.Queries;
 using BGame.Services.Users.Contracts.Queries;
 using BGame.TestTools.Gamenets;
@@ -5,6 +6,7 @@ using BGame.TestTools.Gamers;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
 using BGame.TestTools.Users;
 using FluentAssertions;
+
 
 namespace BGame.Service.Integration.Test.Users.Queries;
 
@@ -52,7 +54,7 @@ public class DoesGamenetPhoneNumberExistsQueryTests : BusinessIntegrationTest
         var result= await _sut.Execute(phoneNumber);
 
         //Assert
-        result.Exists.Should().BeFalse();
+        result.IsExists.Should().BeFalse();
     }
 
     [Fact]
@@ -74,7 +76,7 @@ public class DoesGamenetPhoneNumberExistsQueryTests : BusinessIntegrationTest
         var result= await _sut.Execute(newPhoneNumber);
 
         //Assert
-        result.Exists.Should().BeFalse();
+        result.IsExists.Should().BeFalse();
     }
 
     [Fact]
@@ -90,13 +92,35 @@ public class DoesGamenetPhoneNumberExistsQueryTests : BusinessIntegrationTest
             .WithUserId(user.Id)
             .Build();
         Save(gamenet);
-        
+
         //Act
-        var result= await _sut.Execute(phoneNumber);
+        var result = await _sut.Execute(phoneNumber);
 
         //Assert
-        result.Exists.Should().BeTrue();
+        result.IsExists.Should().BeTrue();
+    }
+
+    private User CreateUser(bool isDeleted, string phoneNumber)
+    {
+        return new User()
+        {
+            Id = Guid.NewGuid().ToString(),
+            PhoneNumber = phoneNumber,
+            IsDeleted = isDeleted,
+            Username = "ehsanPP",
+            Password = "dummy-password",
+            CreatedAt = DateTime.UtcNow
+        };
     }
     
     // will need to create test for condition on RecoveryOpportunity to get false //batman
+    //
+    // private Gamenet CreateGamenet(string userId)
+    // {
+    //     return new Gamenet()
+    //     {
+    //         UserId = userId,
+    //         
+    //     }
+    // }
 }

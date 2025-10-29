@@ -1,10 +1,8 @@
-using FluentMigrator;
-
-namespace Clinic.Migrations;
+namespace BGame.Migration;
 
 public static class MigrationExtensions
 {
-    public static SafeScriptExecutor Safe(this Migration migration)
+    public static SafeScriptExecutor Safe(this FluentMigrator.Migration migration)
     {
         return new SafeScriptExecutor(migration);
     }

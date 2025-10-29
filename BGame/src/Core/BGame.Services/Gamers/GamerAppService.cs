@@ -4,7 +4,7 @@ using BGame.Services.Gamers.Contracts;
 using BGame.Services.Gamers.Contracts.DTOs.Request;
 using BGame.Services.Games.Contracts;
 using BGame.Services.Games.Exceptions;
-using BGame.Services.Tools.StringsAndIntegers.Randomgenerator;
+using BGame.Services.Tools.StringsAndIntegers.RandomGenerator;
 using BGame.Services.UnitOfWorks;
 
 namespace BGame.Services.Gamers;

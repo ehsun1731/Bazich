@@ -19,6 +19,11 @@
       <Folder Include="Gamers\Levels\Contracts\Dtos\Response\" />
       <Folder Include="Gamers\Levels\Contracts\Queries\" />
       <Folder Include="Gamers\Levels\Exceptions\" />
+
+      <Folder Include="Locations\" />
+      <Folder Include="Users\Contracts\DTOs\Query\" />
+
+
       <Folder Include="Users\RecoveryOpportunities\Contracts\DTOs\Request\" />
       <Folder Include="Users\RecoveryOpportunities\Contracts\DTOs\Query\" />
       <Folder Include="Users\RecoveryOpportunities\Contracts\DTOs\Response\" />
@@ -29,11 +34,51 @@
       <Folder Include="Users\Roles\Contracts\DTOs\Response\" />
       <Folder Include="Users\Roles\Contracts\Queries\" />
       <Folder Include="Users\Roles\Eceptopns\" />
+        <Folder Include="Gamenets\Contracts\DTOs\Query\"/>
+        <Folder Include="Gamenets\Contracts\DTOs\Response\"/>
+        <Folder Include="Gamenets\Contracts\Queries\"/>
+        <Folder Include="Gamenets\Exceptions\"/>
+        <Folder Include="Gamers\Contracts\DTOs\Response\"/>
+
+        <Folder Include="Users\Contracts\DTOs\Query\"/>
+
+        <Folder Include="Users\RecoveryOpportunities\Contracts\DTOs\Request\"/>
+        <Folder Include="Users\RecoveryOpportunities\Contracts\DTOs\Query\"/>
+        <Folder Include="Users\RecoveryOpportunities\Contracts\DTOs\Response\"/>
+        <Folder Include="Users\RecoveryOpportunities\Contracts\Queries\"/>
+        <Folder Include="Users\RecoveryOpportunities\Exceptions\"/>
+        <Folder Include="Users\Roles\Contracts\DTOs\Query\"/>
+        <Folder Include="Users\Roles\Contracts\DTOs\Request\"/>
+        <Folder Include="Users\Roles\Contracts\DTOs\Response\"/>
+        <Folder Include="Users\Roles\Contracts\Queries\"/>
+        <Folder Include="Users\Roles\Eceptopns\"/>
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\BGame.Contracts\BGame.Contracts.csproj" />
-      <ProjectReference Include="..\BGame.Entities\BGame.Entities.csproj" />
+        <ProjectReference Include="..\BGame.Contracts\BGame.Contracts.csproj"/>
+        <ProjectReference Include="..\BGame.Entities\BGame.Entities.csproj"/>
+      <Folder Include="Locations\" />
+      <Folder Include="Users\Contracts\DTOs\Query\" />
+        <Folder Include="Gamenets\Contracts\DTOs\Query\"/>
+        <Folder Include="Gamenets\Contracts\DTOs\Response\"/>
+        <Folder Include="Gamenets\Contracts\Queries\"/>
+        <Folder Include="Gamenets\Exceptions\"/>
+        <Folder Include="Gamers\Contracts\DTOs\Response\"/>
+
+        <Folder Include="Users\Contracts\DTOs\Query\"/>
+
+        <Folder Include="Users\RecoveryOpportunities\Contracts\DTOs\Request\"/>
+        <Folder Include="Users\RecoveryOpportunities\Contracts\DTOs\Query\"/>
+        <Folder Include="Users\RecoveryOpportunities\Contracts\DTOs\Response\"/>
+        <Folder Include="Users\RecoveryOpportunities\Contracts\Queries\"/>
+        <Folder Include="Users\RecoveryOpportunities\Exceptions\"/>
+        <Folder Include="Users\Roles\Contracts\DTOs\Query\"/>
+        <Folder Include="Users\Roles\Contracts\DTOs\Request\"/>
+        <Folder Include="Users\Roles\Contracts\DTOs\Response\"/>
+        <Folder Include="Users\Roles\Contracts\Queries\"/>
+        <Folder Include="Users\Roles\Eceptopns\"/>
+        <ProjectReference Include="..\BGame.Contracts\BGame.Contracts.csproj"/>
+        <ProjectReference Include="..\BGame.Entities\BGame.Entities.csproj"/>
     </ItemGroup>
 
 </Project>

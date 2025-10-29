@@ -53,7 +53,7 @@ public class DoesGamenetNationalCodeExistsQueryTests : BusinessIntegrationTest
         var result= await _sut.Execute(nationalCode);
 
         //Assert
-        result.Exists.Should().BeFalse();
+        result.IsExists.Should().BeFalse();
     }
 
     [Fact]
@@ -75,7 +75,7 @@ public class DoesGamenetNationalCodeExistsQueryTests : BusinessIntegrationTest
         var result= await _sut.Execute(newNationalCode);
 
         //Assert
-        result.Exists.Should().BeFalse();
+        result.IsExists.Should().BeFalse();
     }
 
     [Fact]
@@ -96,7 +96,7 @@ public class DoesGamenetNationalCodeExistsQueryTests : BusinessIntegrationTest
         var result= await _sut.Execute(nationalCode);
 
         //Assert
-        result.Exists.Should().BeTrue();
+        result.IsExists.Should().BeTrue();
     }
     
     // will need to create test for condition on RecoveryOpportunity to get false //batman

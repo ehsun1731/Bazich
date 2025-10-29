@@ -1,7 +1,7 @@
 using BGame.Application.Gamenet.AddGamenet.Contracts;
 using BGame.Application.Gamenet.AddGamenet.Contracts.Commands;
 using BGame.Application.Gamers.AddGamer.Contracts;
-using BGame.Application.Gamers.AddGamer.Contracts.DTOs;
+using BGame.Application.Gamers.AddGamer.Contracts.Commands;
 using BGame.RestApi.Config.BaseAPI;
 using BGame.RestApi.Config.BaseAPI.Attributes;
 using BGame.Services.Common.Interfaces.identity;

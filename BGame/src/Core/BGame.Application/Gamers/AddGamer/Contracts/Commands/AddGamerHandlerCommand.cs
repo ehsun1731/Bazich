@@ -1,8 +1,7 @@
-using BGame.Entities.Games;
 using BGame.Entities.Games.Platforms;
 using BGame.Entities.Infrastructure.Enums;
 
-namespace BGame.Application.Gamers.AddGamer.Contracts.DTOs;
+namespace BGame.Application.Gamers.AddGamer.Contracts.Commands;
 
 public class AddGamerHandlerCommand
 {
