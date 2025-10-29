@@ -1,19 +1,18 @@
-
 using BGame.Persistence.Games.Queries;
-using BGame.Services.Games.Contracts.Queries;
+using BGame.Services.Games.Platforms.Contracts.Queries;
 using BGame.TestTools.Games.Platforms;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
 using FluentAssertions;
 
-namespace BGame.Service.Integration.Test.Games;
+namespace BGame.Service.Integration.Test.Games.Platforms.Queries;
 
-public class GetGameNetPlatformsQueryTest : BusinessIntegrationTest
+public class GetGamenetPlatformsQueryTest : BusinessIntegrationTest
 {
-   private readonly GetGameNetPlatformsQuery _sut;
+   private readonly GetGamenetPlatformsQuery _sut;
 
-        public GetGameNetPlatformsQueryTest()
+        public GetGamenetPlatformsQueryTest()
         {
-            _sut = new EfGetGameNetPlatformsQuery(SetupContext);
+            _sut = new EfGetGamenetPlatformsQuery(SetupContext);
         }
 
         [Fact]

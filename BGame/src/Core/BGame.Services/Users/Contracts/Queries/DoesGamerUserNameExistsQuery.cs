@@ -5,5 +5,5 @@ namespace BGame.Services.Users.Contracts.Queries;
 
 public interface DoesGamerUserNameExistsQuery : IQuery
 {
-    Task<DoesGamerUserNameExistsDto> Execute(string username);
+    Task<DoesGamerUserNameExistsQueryDto> Execute(string username);
 }

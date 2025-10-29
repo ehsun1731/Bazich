@@ -5,5 +5,5 @@ namespace BGame.Services.Locations.Provinces.Contracts.Queries;
 
 public interface GetAllProvincesQuery : IQuery
 {
-    Task<List<GetAllProvincesDto>> Execute();
+    Task<List<GetAllProvincesQueryDto>?> Execute();
 }

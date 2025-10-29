@@ -54,7 +54,7 @@ public class DoesGamenetPhoneNumberExistsQueryTests : BusinessIntegrationTest
         var result= await _sut.Execute(phoneNumber);
 
         //Assert
-        result.Exists.Should().BeFalse();
+        result.IsExists.Should().BeFalse();
     }
 
     [Fact]
@@ -76,7 +76,7 @@ public class DoesGamenetPhoneNumberExistsQueryTests : BusinessIntegrationTest
         var result= await _sut.Execute(newPhoneNumber);
 
         //Assert
-        result.Exists.Should().BeFalse();
+        result.IsExists.Should().BeFalse();
     }
 
     [Fact]
@@ -97,7 +97,7 @@ public class DoesGamenetPhoneNumberExistsQueryTests : BusinessIntegrationTest
         var result = await _sut.Execute(phoneNumber);
 
         //Assert
-        result.Exists.Should().BeTrue();
+        result.IsExists.Should().BeTrue();
     }
 
     private User CreateUser(bool isDeleted, string phoneNumber)

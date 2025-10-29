@@ -26,7 +26,7 @@ public class EfDoesGamenetEmailExistsQuery(
 
         return new DoesGamenetEmailExistsQueryDto()
         {
-            Exists = exists
+            IsExists = exists
         };
     }
 }

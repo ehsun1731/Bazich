@@ -27,7 +27,7 @@ public class EfDoesGamenetUsernameExistsQuery(
 
         return new DoesGamenetUsernameExistsQueryDto()
         {
-            Exists = exists
+            IsExists = exists
         };
     }
 }

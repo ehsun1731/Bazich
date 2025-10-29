@@ -27,7 +27,7 @@ public class EfDoesGamenetNationalCodeExistsQuery(
 
         return new DoesGamenetNationalCodeExistsQueryDto()
         {
-            Exists = exists
+            IsExists = exists
         };
     }
 }

@@ -1,6 +1,6 @@
 namespace BGame.Services.Games.Contracts.DTOs.Response;
 
-public class GetGamerPlatformsDto
+public class GetAllGamesQueryDto
 {
     public int Id { get; set; }
     public string Title { get; set; }

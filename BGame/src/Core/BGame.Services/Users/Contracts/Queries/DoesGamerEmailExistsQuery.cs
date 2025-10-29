@@ -5,5 +5,5 @@ namespace BGame.Services.Users.Contracts.Queries;
 
 public interface DoesGamerEmailExistsQuery : IQuery
 {
-    Task <DoesGamerEmailExistsDto> Execute(string email);
+    Task <DoesGamerEmailExistsQueryDto> Execute(string email);
 }

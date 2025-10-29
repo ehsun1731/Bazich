@@ -9,23 +9,22 @@ namespace BGame.Persistence.Users.Queries;
 
 public class EfDoesGamerEmailExistsQuery(EfDataContext context) : DoesGamerEmailExistsQuery
 {
-    public async Task<DoesGamerEmailExistsDto> Execute(string email)
+    public async Task<DoesGamerEmailExistsQueryDto> Execute(string email)
     {
-        return new DoesGamerEmailExistsDto()
+        var exists = await (
+            from user in context.Set<User>()
+            where
+                user.Email == email &&
+                !user.IsDeleted
+            join gamer in context.Set<Gamer>()
+                on user.Id equals gamer.UserId
+            where !gamer.IsDeleted
+            select user
+        ).AnyAsync();
+
+        return new DoesGamerEmailExistsQueryDto()
         {
-            IsExists = await (
-                from user in context.Set<User>()
-                where
-                    user.Email == email &&
-                    !user.IsDeleted
-                join gamer in context.Set<Gamer>()
-                    on user.Id equals gamer.UserId into gamerGroup
-               from gamer in gamerGroup.DefaultIfEmpty()
-                    where !gamer.IsDeleted
-                select new
-                {
-                    user.Email,
-                }).AnyAsync()
+            IsExists = exists
         };
     }
 }

@@ -1,6 +1,7 @@
 using BGame.Entities.Locations.Cities;
 using BGame.Entities.Locations.Provinces;
 using BGame.Persistence.Locations.Provinces.Queries;
+using BGame.Services.Locations.Provinces.Contracts.DTOs.Query;
 using BGame.Services.Locations.Provinces.Contracts.Queries;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
 using FluentAssertions;
@@ -54,10 +55,26 @@ public class GetAllCitiesByProvinceIdQueryTest : BusinessIntegrationTest
         
         var actual = await _sut.Execute(province1.Id);
 
-        actual.Should().NotBeNull();
         actual.Should().HaveCount(2);
         actual.Should().ContainSingle(c => c.Name == city1.Name && c.Id == city1.Id);
         actual.Should().ContainSingle(c => c.Name == city2.Name && c.Id == city2.Id);
+    }
+
+    [Fact]
+    public async Task GetCities_returns_empty_when_no_city_exisits()
+    {
+        //Arrange
+        var province = new Province
+        {
+           
+            Name = "fars"
+        };
+        Save(province);
+        
+        //Act & Assert
+        Assert.Empty(
+            Assert.IsType<List<GetAllCitiesByProvinceIdQueryDto>>(
+                await _sut.Execute(province.Id)));
     }
     
 }

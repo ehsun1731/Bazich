@@ -16,13 +16,13 @@ public class ProvinceController(
     : BaseApiController
 {
     [HttpGet]
-    public async Task <List<GetAllProvincesDto>> GetAll()
+    public async Task<List<GetAllProvincesQueryDto>?> GetAll()
     {
         return await getAllProvincesQuery.Execute();
     }
 
     [HttpGet("{Id}/cities")]
-    public async Task<List<GetAllCitiesByProvinceIdDto>> getCitiesByProvinceId(
+    public async Task<List<GetAllCitiesByProvinceIdQueryDto>> GetCitiesByProvinceId(
         [FromRoute] int Id)
     {
         return await getAllCitiesByProvinceIdQuery.Execute(Id);

@@ -52,21 +52,21 @@ public class UserController(
         return await doesGamenetUsernameExistsQuery.Execute(username);
     }
     [HttpGet("gamer-phonenumber-exists")]
-    public async Task<DoesGamerPhoneNumberExistsDto> DoesGamerPhoneNumberExists(
+    public async Task<DoesGamerPhoneNumberExistsQueryDto> DoesGamerPhoneNumberExists(
         [FromQuery] string phoneNumber)
     {
         return await doesGamerPhoneNumberExistsQuery.Execute(phoneNumber);
     }
 
     [HttpGet("gamer-email-exists")]
-    public async Task<DoesGamerEmailExistsDto> DoesGamerEmailExists(
+    public async Task<DoesGamerEmailExistsQueryDto> DoesGamerEmailExists(
         [FromQuery] string email)
     {
         return await doesGamerEmailExistsQuery.Execute(email);
     }
 
     [HttpGet("gamer-username-exists")]
-    public async Task<DoesGamerUserNameExistsDto> DoesGamerUserNameExists(
+    public async Task<DoesGamerUserNameExistsQueryDto> DoesGamerUserNameExists(
         [FromQuery] string userName)
     {
         return await doesGamerUserNameExistsQuery.Execute(userName);

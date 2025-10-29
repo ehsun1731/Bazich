@@ -8,10 +8,10 @@ namespace BGame.Persistence.Games.Queries;
 
 public class EfGetAllGamesQuery(EfDataContext context) : GetAllGamesQuery
 {
-    public async Task<List<GetAllGamesDto>> Execute()
+    public async Task<List<GetAllGamesQueryDto>> Execute()
     {
         return await context.Set<Game>()
-            .Select(g => new GetAllGamesDto
+            .Select(g => new GetAllGamesQueryDto
             {
                 Id = g.Id,
                 Title = g.Title,

@@ -6,5 +6,5 @@ namespace BGame.Services.Games.Contracts.Queries;
 public interface GetAllGamesQuery : IQuery
 
 {
-    Task<List<GetAllGamesDto>> Execute();
+    Task<List<GetAllGamesQueryDto>> Execute();
 }

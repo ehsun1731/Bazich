@@ -5,5 +5,5 @@ namespace BGame.Services.Users.Contracts.Queries;
 
 public interface DoesGamerPhoneNumberExistsQuery : IQuery
 {
-    Task <DoesGamerPhoneNumberExistsDto> Execute (string phoneNumber);
+    Task <DoesGamerPhoneNumberExistsQueryDto> Execute (string phoneNumber);
 }

@@ -9,23 +9,23 @@ namespace BGame.Persistence.Users.Queries;
 
 public class EfDoesGamerPhoneNumberExistsQuery(EfDataContext context) : DoesGamerPhoneNumberExistsQuery
 {
-    public async Task<DoesGamerPhoneNumberExistsDto> Execute(string phoneNumber)
+    public async Task<DoesGamerPhoneNumberExistsQueryDto> Execute(
+        string phoneNumber)
     {
-        return new DoesGamerPhoneNumberExistsDto()
+        var exists = await (
+            from user in context.Set<User>()
+            where
+                user.PhoneNumber == phoneNumber &&
+                !user.IsDeleted
+            join gamer in context.Set<Gamer>()
+                on user.Id equals gamer.UserId
+            where !gamer.IsDeleted
+            select user
+        ).AnyAsync();
+
+        return new DoesGamerPhoneNumberExistsQueryDto()
         {
-            IsExists = await (
-                from user in context.Set<User>()
-                where
-                    user.PhoneNumber == phoneNumber &&
-                    !user.IsDeleted
-                join gamer in context.Set<Gamer>()
-                    on user.Id equals gamer.UserId into gamerGroup
-                from gamer in gamerGroup.DefaultIfEmpty()
-                where !gamer.IsDeleted
-                select new
-                {
-                    user.PhoneNumber,
-                }).AnyAsync()
+            IsExists = exists
         };
     }
 }

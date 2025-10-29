@@ -1,13 +1,10 @@
-using BGame.Entities.Games.Platforms;
-using BGame.Persistence.Games;
 using BGame.Persistence.Games.Queries;
-using BGame.Services.Games.Contracts;
-using BGame.Services.Games.Contracts.Queries;
+using BGame.Services.Games.Platforms.Contracts.Queries;
 using BGame.TestTools.Games.Platforms;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
 using FluentAssertions;
 
-namespace BGame.Service.Integration.Test.Games;
+namespace BGame.Service.Integration.Test.Games.Platforms.Queries;
 
 public class GetGamerPlatformsQueryTest : BusinessIntegrationTest
 {

@@ -8,12 +8,12 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BGame.Persistence.Locations.Provinces.Queries;
 
-public class EfGetAllProvincesQuery(EfDataContext _context) : GetAllProvincesQuery
+public class EfGetAllProvincesQuery(EfDataContext context) : GetAllProvincesQuery
 {
-    public async Task<List<GetAllProvincesDto>> Execute()
+    public async Task<List<GetAllProvincesQueryDto>?> Execute()
     {
-        return await _context.Set<Province>()
-            .Select(p => new GetAllProvincesDto()
+        return await context.Set<Province>()
+            .Select(p => new GetAllProvincesQueryDto()
             {
                 Id = p.Id,
                 Name = p.Name,

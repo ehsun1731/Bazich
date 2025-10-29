@@ -8,11 +8,11 @@ namespace BGame.Persistence.Locations.Provinces.Queries;
 
 public class EfGetAllAllCitiesByProvinceIdQuery(EfDataContext context) : GetAllCitiesByProvinceIdQuery
 {
-    public async Task<List<GetAllCitiesByProvinceIdDto>> Execute(int provinceId)
+    public async Task<List<GetAllCitiesByProvinceIdQueryDto>> Execute(int provinceId)
     {
         return await context.Set<City>()
             .Where(c => c.ProvinceId == provinceId)
-            .Select(c => new GetAllCitiesByProvinceIdDto()
+            .Select(c => new GetAllCitiesByProvinceIdQueryDto()
             {
                 Id = c.Id,
                 Name = c.Name,
