@@ -30,7 +30,7 @@ public class _202509161108_AddedUsers_Roles_RecoveryOportunitiesTables: Migratio
     {
         Create.Table("Users")
             .WithColumn("Id").AsString(255).PrimaryKey().NotNullable()
-            .WithColumn("Username").AsString(255).Unique("Ix_Users_Username").NotNullable()
+            .WithColumn("Username").AsString(255).NotNullable()
             .WithColumn("Password").AsString(128).NotNullable()
             .WithColumn("PhoneNumber").AsString(20).NotNullable()
             .WithColumn("NationalCode").AsString(20).Nullable()

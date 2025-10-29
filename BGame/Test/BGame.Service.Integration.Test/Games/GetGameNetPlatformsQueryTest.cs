@@ -20,16 +20,16 @@ public class GetGameNetPlatformsQueryTest : BusinessIntegrationTest
         public async Task GetGameNetPlatforms_get_all_gamenet_platforms_properly()
         {
             var platform1 = new PlatformBuilder()
-                .WithForGameNet(true)
+                .WithForGamenet(true)
                 .Build();
             Save(platform1);
             var platform2 = new PlatformBuilder()
                 .WithTitle("platformTitle2")
-                .WithForGameNet(true)
+                .WithForGamenet(true)
                 .Build();
             Save(platform2);
             var platform3 = new PlatformBuilder()
-                .WithForGameNet(false)
+                .WithForGamenet(false)
                 .WithForGamer(true)
                 .Build();
             Save(platform3);

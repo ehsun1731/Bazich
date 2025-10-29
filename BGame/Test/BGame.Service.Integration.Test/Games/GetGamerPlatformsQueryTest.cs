@@ -31,7 +31,7 @@ public class GetGamerPlatformsQueryTest : BusinessIntegrationTest
             .Build();
         Save(platform2);
         var platform3 = new PlatformBuilder()
-            .WithForGameNet(true)
+            .WithForGamenet(true)
             .WithForGamer(false)
             .Build();
         Save(platform3);
