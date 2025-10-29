@@ -15,12 +15,13 @@ public class EfDoesGamerPhoneNumberExistsQuery(EfDataContext context) : DoesGame
         {
             IsExists = await (
                 from user in context.Set<User>()
-                join gamer in context.Set<Gamer>()
-                    on user.Id equals gamer.UserId into gamerGroup
-                from gamer in gamerGroup.DefaultIfEmpty()
                 where
                     user.PhoneNumber == phoneNumber &&
                     !user.IsDeleted
+                join gamer in context.Set<Gamer>()
+                    on user.Id equals gamer.UserId into gamerGroup
+                from gamer in gamerGroup.DefaultIfEmpty()
+                where !gamer.IsDeleted
                 select new
                 {
                     user.PhoneNumber,

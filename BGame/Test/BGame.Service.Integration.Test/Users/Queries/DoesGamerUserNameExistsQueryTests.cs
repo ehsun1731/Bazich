@@ -1,7 +1,10 @@
 using BGame.Entities.Users;
 using BGame.Persistence.Users.Queries;
 using BGame.Services.Users.Contracts.Queries;
+using BGame.TestTools.Gamenets;
+using BGame.TestTools.Gamers;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
+using BGame.TestTools.Users;
 using FluentAssertions;
 
 namespace BGame.Service.Integration.Test.Users.Queries;
@@ -15,44 +18,75 @@ public class DoesGamerUserNameExistsQueryTests : BusinessIntegrationTest
         _sut = new EfDoesGamerUserNameExistsQuery(SetupContext);
     }
 
-    [Fact]
-    public async Task user_gamer_user_name_is_exist_true_properly()
-    {
-        var user1 = new User()
-        {
-            Username = "ehsan",
-            PhoneNumber = "09177393126",
-            Password = "password",
-            IsDeleted = false,
-            CreatedAt = DateTime.UtcNow,
-            Email = "ehsan@gmail.com",
-        };
-        Save(user1);
-
-        var actual = await _sut.Execute(user1.Username);
-
-        actual.Should().NotBeNull();
-        actual.IsExists.Should().BeTrue();
-    }
     [Theory]
-    [InlineData("test")]
-    public async Task user_userName_is_exist_false_properly(string userName)
+    [InlineData(false, true)]
+    [InlineData(true, true)]
+    [InlineData(true, false)]
+    public async Task Execute_return_false_if_Username_not_exists_as_a_gamer_or_if_exists_it_is_deleted(
+        bool isUserDeleted, bool isGamerDeleted)
     {
-        var user = new User()
-        {
-            Username = "ehsan",
-            PhoneNumber = "09177393126",
-            Password = "password",
-            IsDeleted = true,
-            CreatedAt = DateTime.UtcNow,
-            Email = "ehsan@gmail.com",
-        };
-        Save(user);
+        var username = "superman";
+        var deletedUserName = "batman";
+        var deletedGamerUser = new UserBuilder()
+            .WithUsername(deletedUserName)
+            .WithIsDeleted(isUserDeleted)
+            .Build();
+        Save(deletedGamerUser);
+        var deletedGamer = new GamerBuilder()
+            .WithUserId(deletedGamerUser.Id)
+            .WithIsDeleted(isGamerDeleted)
+            .Build();
+        Save(deletedGamer);
+        var gamenetUser = new UserBuilder()
+            .WithUsername(username)
+            .WithIsDeleted(false)
+            .Build();
+        Save(gamenetUser);
+        var gamenet = new GamenetBuilder()
+            .WithUserId(gamenetUser.Id)
+            .WithIsDeleted(false)
+            .Build();
+        Save(gamenet);
 
-        var actual = await _sut.Execute(userName);
+        var result = await _sut.Execute(username);
 
-        actual.Should().NotBeNull();
-        actual.IsExists.Should().BeFalse();
+        result.IsExists.Should().BeFalse();
     }
-    
+
+    [Fact]
+    public async Task Execute_return_false_if_Username_not_exists()
+    {
+        var newUsername = "batman";
+        var existingUsername = "superman";
+        var user = new UserBuilder()
+            .WithUsername(existingUsername)
+            .Build();
+        Save(user);
+        var gamer = new GamerBuilder()
+            .WithUserId(user.Id)
+            .Build();
+        Save(gamer);
+
+        var result = await _sut.Execute(newUsername);
+
+        result.IsExists.Should().BeFalse();
+    }
+
+    [Fact]
+    public async Task Execute_return_true_if_Username_exists()
+    {
+        var username = "batman";
+        var user = new UserBuilder()
+            .WithUsername(username)
+            .Build();
+        Save(user);
+        var gamer = new GamerBuilder()
+            .WithUserId(user.Id)
+            .Build();
+        Save(gamer);
+
+        var result = await _sut.Execute(username);
+
+        result.IsExists.Should().BeTrue();
+    }
 }

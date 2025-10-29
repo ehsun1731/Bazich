@@ -66,7 +66,7 @@ public class UserController(
     }
 
     [HttpGet("gamer-username-exists")]
-    public async Task<DoesGamerUserNameExistsDto> DoesGameruserNameExists(
+    public async Task<DoesGamerUserNameExistsDto> DoesGamerUserNameExists(
         [FromQuery] string userName)
     {
         return await doesGamerUserNameExistsQuery.Execute(userName);
