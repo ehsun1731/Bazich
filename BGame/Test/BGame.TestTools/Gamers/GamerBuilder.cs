@@ -15,7 +15,6 @@ public class GamerBuilder
         {
             UserId = Guid.NewGuid().ToString(),
             NickName = "silver_hand",
-            PlatformId = -1,
             CityId = -1,
             InviteCode = "fake_invite_code",
             Gender = Gender.Male,
@@ -47,7 +46,13 @@ public class GamerBuilder
 
     public GamerBuilder WithPlatformId(int platformId)
     {
-        _gamer.PlatformId = platformId;
+        _gamer.Platforms = new List<GamerPlatform>()
+        {
+            new GamerPlatform()
+            {
+                PlatformId = platformId,
+            }
+        };
         return this;
     }
 

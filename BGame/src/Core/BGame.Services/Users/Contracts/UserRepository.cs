@@ -8,9 +8,10 @@ public interface UserRepository : IRepository
 {
     void Add(User user);
     Task<bool> IsExistByUsername(string username);
-    Task<Role> FindGamerRole();
+
     Task<bool> IsExistByPhoneNumber(string phoneNumber);
     Task<User?> FindById(string userId);
     Task<User?> FindByUsername(string username);
-    Task<Role> FindGamenetRole();
+    
+    Task<bool> ExistsById(string userId);
 }

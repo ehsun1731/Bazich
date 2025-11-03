@@ -12,7 +12,7 @@ public class EfGameRepository(EfDataContext context) : GameRepository
         => await _games.FirstOrDefaultAsync(predicate: g => g.Id == gameId);
     
 
-    public async Task<bool> DoesIdExists(int gameId)
+    public async Task<bool> DoesExistById(int gameId)
     => await _games.AnyAsync(predicate: g => g.Id == gameId);
 
 

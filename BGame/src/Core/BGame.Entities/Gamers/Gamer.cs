@@ -13,7 +13,6 @@ public class Gamer
     public string UserId { get; set; } = default!;
     public string NickName { get; set; } = default!;
     public int Rank { get; set; }
-    public int PlatformId { get; set; }
     public int CityId { get; set; }
     public string InviteCode { get; set; } = default!;
     public string? Avatar { get; set; }
@@ -22,6 +21,7 @@ public class Gamer
     public Gender Gender { get; set; }
     public DateOnly BirthDate { get; set; }
     public GamerExperience Experience { get; set; } = new();
+    public List<GamerPlatform> Platforms { get; set; } = [];
     public List<GamerGame> Games { get; set; } = [];
     public List<Participation> Participations { get; set; } = [];
 }

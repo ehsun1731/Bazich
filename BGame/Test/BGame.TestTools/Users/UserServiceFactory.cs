@@ -1,5 +1,6 @@
 using BGame.Persistence.UnitOfWorks;
 using BGame.Persistence.Users;
+using BGame.Persistence.Users.Roles;
 using BGame.Services.Common.Interfaces.identity;
 using BGame.Services.Users;
 using BGame.Services.Users.Contracts;
@@ -14,8 +15,10 @@ public static class UserServiceFactory
     {
         repository ??= new EfUserRepository(context);
         var unitOfWork = new EfUnitOfWork(context);
+        var roleRepository = new EfRoleRepository(context);
         return new UserAppService(
             unitOfWork,
-            repository);
+            repository,
+            roleRepository);
     }
 }

@@ -10,15 +10,14 @@ public class GamerEntityMap : IEntityTypeConfiguration<Gamer>
     {
         builder.ToTable(name: "Gamers");
         builder.HasKey(keyExpression: x => x.Id);
-        builder.Property(propertyExpression: x => x.Id).ValueGeneratedOnAdd();
+        builder.Property(propertyExpression: x => x.Id).ValueGeneratedOnAdd().IsRequired();
         builder.Property(propertyExpression: x => x.UserId).HasMaxLength(255).IsRequired();
         builder.Property(propertyExpression: x => x.NickName).HasMaxLength(150).IsRequired();
         builder.Property(propertyExpression: x => x.Rank).HasDefaultValue(0).IsRequired();
-        builder.Property(propertyExpression: x => x.PlatformId).IsRequired();
         builder.Property(propertyExpression: x => x.CityId).IsRequired();
         builder.Property(propertyExpression: x => x.InviteCode).HasMaxLength(20).IsRequired();
         builder.Property(propertyExpression: x => x.Avatar).HasMaxLength(255).IsRequired(false);
-        builder.Property(propertyExpression: x => x.IsActive).HasDefaultValue(false).IsRequired();
+        builder.Property(propertyExpression: x => x.IsActive).HasDefaultValue(true).IsRequired();
         builder.Property(propertyExpression: x => x.IsDeleted).HasDefaultValue(false).IsRequired();
         builder.Property(propertyExpression: x => x.Gender).IsRequired();
         builder.Property(propertyExpression: x => x.BirthDate).IsRequired();
