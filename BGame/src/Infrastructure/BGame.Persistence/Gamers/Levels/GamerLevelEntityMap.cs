@@ -11,7 +11,7 @@ public class GamerLevelEntityMap : IEntityTypeConfiguration<GamerLevel>
         builder.ToTable("GamerLevels");
         builder.HasKey(x => x.Id);
         builder.Property(x => x.Id).ValueGeneratedOnAdd().IsRequired();
-        builder.Property(x => x.Level).HasMaxLength(10).IsRequired();
+        builder.Property(x => x.Level).IsRequired();
         builder.Property(x => x.Media).HasMaxLength(255).IsRequired(false);
     }
 }

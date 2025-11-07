@@ -1,4 +1,6 @@
-namespace BGame.Entities.Games.Platforms;
+using BGame.Entities.Games.Platforms;
+
+namespace BGame.Entities.Games;
 
 public class GamePlatform
 {

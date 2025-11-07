@@ -7,12 +7,14 @@ using BGame.Services.Users.Contracts.DTOs.Query;
 using BGame.Services.Users.Contracts.DTOs.Request;
 using BGame.Services.Users.Contracts.DTOs.Response;
 using BGame.Services.Users.Exceptions;
+using BGame.Services.Users.Roles.Contracts;
 
 namespace BGame.Services.Users;
 
 public class UserAppService(
     UnitOfWork unitOfWork,
-    UserRepository repository) : UserService
+    UserRepository repository,
+    RoleRepository roleRepository) : UserService
 {
     public async Task<string> Add(AddUserDto dto)
     {
@@ -46,7 +48,7 @@ public class UserAppService(
     public async Task<BaseUserInformationDto> AddGamerRole(string userId)
     {
         var user = await repository.FindById(userId);
-        var gamerRole = await repository.FindGamerRole();
+        var gamerRole = await roleRepository.FindGamerRole();
 
         user!.Roles.Add(new UserRole
         {
@@ -97,7 +99,7 @@ public class UserAppService(
     public async Task<BaseUserInformationDto> AddGamenetRole(string userId)
     {
         var user = await repository.FindById(userId: userId);
-        var gamenetRole = await repository.FindGamenetRole();
+        var gamenetRole = await roleRepository.FindGamenetRole();
 
         user!.Roles.Add(item: new UserRole
         {

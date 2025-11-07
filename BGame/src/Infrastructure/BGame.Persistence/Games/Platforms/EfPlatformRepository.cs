@@ -15,4 +15,7 @@ public class EfPlatformRepository (
 
     public async Task<bool> ExistsByTitle(string title)
         => await _platforms.AnyAsync(p => p.Title == title);
+
+    public async Task<bool> ExistsById(int platformId)
+        => await _platforms.AnyAsync(_ => _.Id == platformId);
 }

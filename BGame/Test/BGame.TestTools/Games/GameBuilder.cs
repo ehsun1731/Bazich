@@ -1,4 +1,9 @@
 using BGame.Entities.Games;
+using BGame.Entities.Games.Categories;
+using BGame.Entities.Games.Platforms;
+using BGame.Entities.Games.Categories;
+using BGame.Entities.Games.Platforms;
+using FluentAssertions;
 
 namespace BGame.TestTools.Games;
 
@@ -10,15 +15,9 @@ public class GameBuilder
     {
         _game = new Game()
         {
-            Media = "dummy Media",
-            Title = "dummy Title",
+            Title = "IGI",
+            Media = Guid.NewGuid().ToString()
         };
-    }
-
-    public GameBuilder WithMedia(string media)
-    {
-        _game.Media = media;
-        return this;
     }
 
     public GameBuilder WithTitle(string title)
@@ -27,9 +26,30 @@ public class GameBuilder
         return this;
     }
 
-    public GameBuilder WithDescription(string description)
+    public GameBuilder WithDescription(string? description)
     {
         _game.Description = description;
+        return this;
+    }
+
+    public GameBuilder WithMedia(string media)
+    {
+        _game.Media = media;
+        return this;
+    }
+
+    public GameBuilder WithPlatforms(List<Platform>  platforms)
+    {
+        _game.Platforms = platforms.Select(_ => new GamePlatform()
+        {
+            PlatformId = _.Id,
+        }).ToList();
+        return this;
+    }
+
+    public GameBuilder WithCategories(List<GameCategory> categories)
+    {
+        _game.Categories = categories;
         return this;
     }
 
