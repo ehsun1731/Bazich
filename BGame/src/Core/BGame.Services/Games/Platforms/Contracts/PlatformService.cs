@@ -1,5 +1,5 @@
 using BGame.Contracts;
-using BGame.Services.Games.Platforms.Contracts.Dtos.Request;
+using BGame.Services.Games.Platforms.Contracts.DTOs.Request;
 
 namespace BGame.Services.Games.Platforms.Contracts;
 

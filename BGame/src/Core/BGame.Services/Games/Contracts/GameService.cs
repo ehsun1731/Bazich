@@ -5,5 +5,5 @@ namespace BGame.Services.Games.Contracts;
 
 public interface GameService : IService
 {
-    Task<int> Add(AddGameDto addGameDto);
+    Task Add(AddGameDto addGameDto);
 }

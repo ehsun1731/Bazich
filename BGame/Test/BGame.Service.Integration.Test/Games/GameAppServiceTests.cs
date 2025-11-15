@@ -41,6 +41,7 @@ public class GameAppServiceTests : BusinessIntegrationTest
             CategoryIds = new List<int> { category1.Id, category2.Id }
         };
 
-        var actual = await _sut.Add(addGameDto);
+           await _sut.Add(addGameDto);
+        
     }
 }

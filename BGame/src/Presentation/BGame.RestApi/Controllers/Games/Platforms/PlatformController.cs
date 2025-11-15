@@ -1,7 +1,7 @@
 using BGame.RestApi.Config.BaseAPI;
 using BGame.Services.Games.Platforms.Contracts;
 using BGame.Services.Games.Platforms.Contracts.DTOs.Query;
-using BGame.Services.Games.Platforms.Contracts.Dtos.Request;
+using BGame.Services.Games.Platforms.Contracts.DTOs.Request;
 using BGame.Services.Games.Platforms.Contracts.Queries;
 using Microsoft.AspNetCore.Mvc;
 

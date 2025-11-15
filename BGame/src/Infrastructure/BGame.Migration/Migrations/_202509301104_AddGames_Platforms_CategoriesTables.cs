@@ -73,8 +73,7 @@ public class _202509301104_AddedGames_Platforms_CategoriesTables : Migration
         Create.Table("Categories")
             .WithColumn("Id").AsInt32().PrimaryKey().Identity().NotNullable()
             .WithColumn("Title").AsString(100).NotNullable()
-            .WithColumn("Description").AsString(250).Nullable()
-            .WithColumn("Media").AsString(36).NotNullable();
+            .WithColumn("Description").AsString(250).Nullable();
     }
 
     private void CreateGameCategoriesTable()

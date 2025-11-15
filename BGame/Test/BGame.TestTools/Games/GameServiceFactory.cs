@@ -1,4 +1,6 @@
 using BGame.Persistence.Games;
+using BGame.Persistence.Games.Categories;
+using BGame.Persistence.Games.Platforms;
 using BGame.Persistence.UnitOfWorks;
 using BGame.Services.Games;
 using BGame.Services.Games.Contracts;
@@ -14,6 +16,12 @@ public static class GameServiceFactory
     {
         repository ??= new EfGameRepository(context);
         var unitOfWork = new EfUnitOfWork(context);
-        return new GameAppService(unitOfWork, repository);
+        var platformRepository = new EfPlatformRepository(context);
+        var categoryRepository = new EfCategoryRepository(context);
+        return new GameAppService(
+            unitOfWork,
+            repository,
+            platformRepository,
+            categoryRepository);
     }
 }

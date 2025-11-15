@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace BGame.Services.Games.Platforms.Contracts.Dtos.Request;
+namespace BGame.Services.Games.Platforms.Contracts.DTOs.Request;
 
 public class AddPlatformDto
 {
