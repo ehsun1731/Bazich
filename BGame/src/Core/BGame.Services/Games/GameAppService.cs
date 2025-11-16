@@ -20,6 +20,9 @@ public class GameAppService(
 {
     public async Task Add(AddGameDto dto)
     {
+        StopIfTitleTooLongException(dto.Title);
+        StopIfDescriptionTooLongException(dto.Description);
+        StopIfGameMediaTooLong(dto.Media);
         await StopIfGameTitleIsDuplicated(dto.Title);
         await StopIfGamePlatformNotSpecified(dto.PlatformIds);
         await StopIfGameCategoryNotSpecified(dto.CategoryIds);
@@ -80,13 +83,14 @@ public class GameAppService(
         => _ = categoryIds.Count == 0
             ? throw new SomeCategoriesNotFoundsException()
             : true;
+
     private async Task StopIfSomeCategoriesNotFound(List<int> categoryIds)
-        => _ = await categoryRepository.DoAllIdsExists(categoryIds)
+        => _ = !await categoryRepository.DoAllIdsExists(categoryIds)
             ? throw new SomeCategoriesNotFoundsException()
             : true;
+
     private async Task StopIfSomePlatformsNotFound(List<int> platformIds)
-        => _ = await platformRepository.DoAllIdsExists(platformIds)
-            ? throw new SomeCategoriesNotFoundsException()
+        => _ = !await platformRepository.DoAllIdsExists(platformIds)
+            ? throw new SomePlatformsNotFoundException()
             : true;
-    
 }
