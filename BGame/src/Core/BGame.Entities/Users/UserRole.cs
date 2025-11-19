@@ -4,9 +4,9 @@ namespace BGame.Entities.Users;
 
 public class UserRole
 {
-    public required string UserId { get; set; }
+    public string UserId { get; set; } = default!;
     public User User { get; set; } = default!;
     
-    public required int RoleId { get; set; }
+    public int RoleId { get; set; }
     public Role Role { get; set; } = default!;
 }

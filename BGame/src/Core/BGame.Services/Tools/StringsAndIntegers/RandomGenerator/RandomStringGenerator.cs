@@ -1,7 +1,7 @@
 
 namespace BGame.Services.Tools.StringsAndIntegers.RandomGenerator;
 
-public static class RandomGenerator 
+public static class RandomStringGenerator 
 {
     private const string AlphanumericChars =
         "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
@@ -20,4 +20,8 @@ public static class RandomGenerator
 
         return filtered.Substring(startIndex: 0, length: length);
     }
+
+    public static string InviteCode(this string text)
+        => "@" + Alphanumeric(10) + "/" + text;
+
 }
