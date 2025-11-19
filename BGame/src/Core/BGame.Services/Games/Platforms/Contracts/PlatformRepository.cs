@@ -8,4 +8,5 @@ public interface PlatformRepository : IRepository
     void Add(Platform platform);
     Task<bool> ExistsByTitle(string title);
     Task<bool> ExistsById(int platformId);
+    Task<bool> AllIdsExists(List<int> platformIds);
 }

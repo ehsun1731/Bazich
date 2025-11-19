@@ -1,6 +1,6 @@
 using BGame.Entities.Games.Platforms;
 using BGame.Services.Games.Platforms.Contracts;
-using BGame.Services.Games.Platforms.Contracts.Dtos.Request;
+using BGame.Services.Games.Platforms.Contracts.DTOs.Request;
 using BGame.Services.Games.Platforms.Exceptions;
 using BGame.TestTools.Games.Platforms;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;

@@ -1,6 +1,8 @@
 using BGame.Entities.Games;
 using BGame.Entities.Games.Categories;
 using BGame.Entities.Games.Platforms;
+using BGame.Entities.Games.Categories;
+using BGame.Entities.Games.Platforms;
 using FluentAssertions;
 
 namespace BGame.TestTools.Games;
