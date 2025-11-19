@@ -25,9 +25,4 @@
       <ProjectReference Include="..\BGame.TestTools\BGame.TestTools.csproj" />
     </ItemGroup>
 
-    <ItemGroup>
-      <Folder Include="Users\RecoveryOpportunities\" />
-      <Folder Include="Users\Roles\" />
-    </ItemGroup>
-
 </Project>

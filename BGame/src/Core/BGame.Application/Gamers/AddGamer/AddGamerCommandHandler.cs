@@ -20,7 +20,7 @@ public class AddGamerCommandHandler(
         try
         {
             var hashedPassword = identityService.HashPassword(cmd.Password);
-            var userId = await userService.Add(new AddUserDto
+            var addUserDto = new AddUserDto
             {
                 Username = cmd.Username,
                 Password = hashedPassword,
@@ -28,8 +28,9 @@ public class AddGamerCommandHandler(
                 FirstName = cmd.FirstName,
                 LastName = cmd.LastName,
                 Email = cmd.Email
-            });
-            await gamerService.Add(new AddGamerDto
+            };
+            var userId = await userService.Add(addUserDto);
+            var addGamerDto = new AddGamerDto
             {
                 NickName = cmd.NickName,
                 UserId = userId,
@@ -38,11 +39,11 @@ public class AddGamerCommandHandler(
                 BirthDate = cmd.BirthDate,
                 Gender = cmd.Gender,
                 GameIds = cmd.GameIds
-            });
+            };
+            await gamerService.Add(addGamerDto);
             var response = await userService.AddGamerRole(userId);
             await unitOfWork.Commit();
             return response;
-
         }
         catch (Exception e)
         {

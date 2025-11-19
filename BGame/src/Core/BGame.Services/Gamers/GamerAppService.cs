@@ -31,8 +31,8 @@ public class GamerAppService(
         await StopIfCityIdNotFound(dto.CityId);
         var distinctGameIds = dto.GameIds.Distinct().ToList();
         await StopIfSomeGamesNotFound(distinctGameIds);
-        var inviteCode = "@" + RandomGenerator.Alphanumeric(10)
-                             + "/" + dto.BirthDate.Month;
+        var inviteCode =
+            RandomStringGenerator.InviteCode(dto.BirthDate.Month.ToString());
         var gamer = new Gamer
         {
             IsActive = true,

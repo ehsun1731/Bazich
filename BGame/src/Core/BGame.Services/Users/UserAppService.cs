@@ -1,6 +1,7 @@
 using BGame.Entities.Users;
 using BGame.Entities.Users.Roles;
 using BGame.Services.Common.Interfaces.identity;
+using BGame.Services.DateTimes.Contracts;
 using BGame.Services.UnitOfWorks;
 using BGame.Services.Users.Contracts;
 using BGame.Services.Users.Contracts.DTOs.Query;
@@ -13,6 +14,7 @@ namespace BGame.Services.Users;
 
 public class UserAppService(
     UnitOfWork unitOfWork,
+    DateTimeService dateTimeService,
     UserRepository repository,
     RoleRepository roleRepository) : UserService
 {
@@ -28,7 +30,7 @@ public class UserAppService(
             LastName = dto.LastName,
             Email = dto.Email,
             PhoneNumber = dto.PhoneNumber,
-            CreatedAt = DateTime.UtcNow,
+            CreatedAt = dateTimeService.UtcNow(),
             NationalCode = dto.NationalCode
         };
 
