@@ -20,12 +20,12 @@ public class GameAppService(
 {
     public async Task Add(AddGameDto dto)
     {
-        StopIfTitleTooLongException(dto.Title);
-        StopIfDescriptionTooLongException(dto.Description);
-        StopIfGameMediaTooLong(dto.Media);
+        StopIfTitleIsTooLong(dto.Title);
+        StopIfDescriptionIsTooLong(dto.Description);
+        StopIfGameMediaIsTooLong(dto.Media);
+        StopIfGamePlatformNotSpecified(dto.PlatformIds);
+        StopIfGameCategoryNotSpecified(dto.CategoryIds);
         await StopIfGameTitleIsDuplicated(dto.Title);
-        await StopIfGamePlatformNotSpecified(dto.PlatformIds);
-        await StopIfGameCategoryNotSpecified(dto.CategoryIds);
         await StopIfSomePlatformsNotFound(dto.PlatformIds);
         await StopIfSomeCategoriesNotFound(dto.CategoryIds);
 
@@ -50,17 +50,17 @@ public class GameAppService(
         await unitOfWork.Save();
     }
 
-    private void StopIfDescriptionTooLongException(string? description)
+    private void StopIfDescriptionIsTooLong(string? description)
         => _ = description != null && description.Length > 250
             ? throw new GameDescriptionTooLongException()
             : true;
 
-    private void StopIfTitleTooLongException(string title)
+    private void StopIfTitleIsTooLong(string title)
         => _ = title.Length > 100
             ? throw new GameTitleTooLongException()
             : true;
 
-    private void StopIfGameMediaTooLong(string media)
+    private void StopIfGameMediaIsTooLong(string media)
         => _ = media.Length > 36
             ? throw new GameMediaTooLongException()
             : true;
@@ -68,29 +68,28 @@ public class GameAppService(
 
     private async Task StopIfGameTitleIsDuplicated(string title)
         => _ = await repository.ExistsByTitle(title)
-            ? throw new GameTitleIsDuplicatedException()
+            ? throw new GameTitleDuplicatedException()
             : true;
 
 
-    private async Task StopIfGamePlatformNotSpecified(List<int> platformIds)
-        => _ =
-            platformIds.Count == 0
-                ? throw new SomePlatformsNotFoundException()
-                : true;
+    private void StopIfGamePlatformNotSpecified(List<int> platformIds)
+        => _ = platformIds.Count == 0
+            ? throw new GamePlatformNotSpecifiedException()
+            : true;
 
 
-    private async Task StopIfGameCategoryNotSpecified(List<int> categoryIds)
+    private void StopIfGameCategoryNotSpecified(List<int> categoryIds)
         => _ = categoryIds.Count == 0
-            ? throw new SomeCategoriesNotFoundsException()
+            ? throw new GameCategoryNotSpecifiedException()
             : true;
 
     private async Task StopIfSomeCategoriesNotFound(List<int> categoryIds)
-        => _ = !await categoryRepository.DoAllIdsExists(categoryIds)
+        => _ = !await categoryRepository.AllIdsExists(categoryIds)
             ? throw new SomeCategoriesNotFoundsException()
             : true;
 
     private async Task StopIfSomePlatformsNotFound(List<int> platformIds)
-        => _ = !await platformRepository.DoAllIdsExists(platformIds)
+        => _ = !await platformRepository.AllIdsExists(platformIds)
             ? throw new SomePlatformsNotFoundException()
             : true;
 }

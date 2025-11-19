@@ -7,7 +7,9 @@ namespace BGame.Persistence.Games.Categories;
 
 public class EfCategoryRepository(EfDataContext context) : CategoryRepository
 {
-    public async Task<bool> DoAllIdsExists(List<int> categoryIds)
-    => await context.Set<Category>().Where(_ =>
-        categoryIds.Contains(_.Id)).CountAsync() == categoryIds.Count;
+    private readonly DbSet<Category> _categories = context.Set<Category>();
+
+    public async Task<bool> AllIdsExists(List<int> categoryIds)
+        => await _categories.Where(_ =>
+            categoryIds.Contains(_.Id)).CountAsync() == categoryIds.Count;
 }

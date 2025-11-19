@@ -14,9 +14,9 @@ public class CategoryBuilder
         };
     }
 
-    public CategoryBuilder WithDescription(string description)
+    public CategoryBuilder WithDescription(string? description = null)
     {
-        _category.Description = description;
+        _category.Description = description ?? "dummy description";
         return this;
     }
 

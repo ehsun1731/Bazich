@@ -4,5 +4,5 @@ namespace BGame.Services.Games.Categories.Contacts;
 
 public interface CategoryRepository : IRepository
 {
-    Task<bool> DoAllIdsExists(List<int> categoryIds);
+    Task<bool> AllIdsExists(List<int> categoryIds);
 }

@@ -17,7 +17,7 @@ public class GetAllGamesQueryTests : BusinessIntegrationTest
     }
 
     [Fact]
-    public async Task GetAllGamesQuery_should_return_all_games_properly()
+    public async Task Execute_should_return_all_games_properly()
     {
         var game1 = new GameBuilder()
             .WithTitle("game1")
@@ -42,8 +42,9 @@ public class GetAllGamesQueryTests : BusinessIntegrationTest
             game.Description == game2.Description &&
             game.Media == game2.Media);
     }
+    
     [Fact]
-    public async Task GetProvinces_returns_empty_when_no_provinces()
+    public async Task Execute_returns_empty_list_when_no_game_exist()
     {
        
         Assert.Empty(Assert.IsType<List<GetAllGamesQueryDto>>(await _sut.Execute()));
