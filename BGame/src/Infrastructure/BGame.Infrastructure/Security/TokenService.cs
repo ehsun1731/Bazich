@@ -11,19 +11,19 @@ namespace BGame.Infrastructure.Security;
 public class TokenService(IConfiguration config):ITokenService
 {
     
-    private readonly TimeSpan _tokenLifetime = TimeSpan.FromHours(value: 8);
+    private readonly TimeSpan _tokenLifetime = TimeSpan.FromHours(8);
     
     public string GenerateToken(BaseUserInformationDto user)
     {
         var tokenHandler = new JwtSecurityTokenHandler();
-        var key = Encoding.UTF8.GetBytes(s: config[key: "Jwt:Secret"]);
+        var key = Encoding.UTF8.GetBytes(s: config["Jwt:Secret"]);
         
         var claims = new List<Claim>
         {
-            new(type: JwtRegisteredClaimNames.Sub, value: user.Id),
-            new(type: JwtRegisteredClaimNames.Name, value: $"{user.FirstName} {user.LastName}"),
-            new(type: JwtRegisteredClaimNames.PhoneNumber, value: user.PhoneNumber),
-            new(type: "userid", value: user.Id)
+            new("userid", user.Id),
+            new(JwtRegisteredClaimNames.Sub, user.Id),
+            new(JwtRegisteredClaimNames.Name, $"{user.FirstName} {user.LastName}"),
+            new(JwtRegisteredClaimNames.PhoneNumber, user.PhoneNumber)
         };
         
         claims.AddRange(collection: user.Roles.Select(selector: role => new Claim(type: ClaimTypes.Role, value: role)));

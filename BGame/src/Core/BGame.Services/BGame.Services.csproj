@@ -7,9 +7,9 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <Folder Include="ExtendedServices\Contracts\Dtos\Query\" />
-      <Folder Include="ExtendedServices\Contracts\Dtos\Request\" />
-      <Folder Include="ExtendedServices\Contracts\Queries\" />
+      <Folder Include="ExtendedServiceTokens\Contracts\Dtos\Query\" />
+      <Folder Include="ExtendedServiceTokens\Contracts\Dtos\Request\" />
+      <Folder Include="ExtendedServiceTokens\Contracts\Queries\" />
       <Folder Include="Gamenets\Contracts\DTOs\Query\" />
       <Folder Include="Gamenets\Contracts\DTOs\Response\" />
       <Folder Include="Gamenets\Contracts\Queries\" />

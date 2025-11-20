@@ -26,6 +26,7 @@
     </ItemGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\..\src\Infrastructure\BGame.Infrastructure\BGame.Infrastructure.csproj" />
       <ProjectReference Include="..\..\src\Infrastructure\BGame.Persistence\BGame.Persistence.csproj" />
     </ItemGroup>
 

@@ -14,44 +14,72 @@ using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
 using Microsoft.AspNetCore.Mvc.ApiExplorer;
 
-var builder = WebApplication.CreateBuilder(args: args);
+var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+// builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(c =>
+{
+    c.AddSecurityDefinition("Bearer", new Microsoft.OpenApi.Models.OpenApiSecurityScheme
+    {
+        Name = "Authorization",
+        Type = Microsoft.OpenApi.Models.SecuritySchemeType.Http,
+        Scheme = "Bearer",
+        BearerFormat = "JWT",
+        In = Microsoft.OpenApi.Models.ParameterLocation.Header,
+        Description = "Import JWT Bearer token. Example: \"Bearer {token}\""
+    });
+
+    c.AddSecurityRequirement(new Microsoft.OpenApi.Models.OpenApiSecurityRequirement
+    {
+        {
+            new Microsoft.OpenApi.Models.OpenApiSecurityScheme
+            {
+                Reference = new Microsoft.OpenApi.Models.OpenApiReference
+                {
+                    Type = Microsoft.OpenApi.Models.ReferenceType.SecurityScheme,
+                    Id = "Bearer"
+                }
+            },
+            new string[] { }
+        }
+    });
+});
 
 // VersionApi
-builder.Services.AddVersionedSwagger(apiVersion: ApiVersionConstants.Current);
+builder.Services.AddVersionedSwagger(ApiVersionConstants.Current);
 // Conventions
 builder.Services.AddControllers().AddCustomConventions(); 
 
 // DbContext
 builder.Services
     .AddDbContext<EfDataContext>(
-        optionsAction: option => option.UseSqlServer(
-            connectionString: builder.Configuration.GetConnectionString(name: "DefaultConnection")));
+        option => option.UseSqlServer(
+            builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// Jwt & Minio config
+// Jwt
 builder.Services.Configure<JwtSettings>(
-    config: builder.Configuration.GetSection(key: "Jwt"));
-var jwtSettings = builder.Configuration.GetSection(key: "Jwt").Get<JwtSettings>();
-var key = Encoding.UTF8.GetBytes(s: jwtSettings.Secret);
+    builder.Configuration.GetSection("Jwt"));
+var jwtSettings = builder.Configuration.GetSection("Jwt").Get<JwtSettings>();
+var key = Encoding.UTF8.GetBytes(jwtSettings.Secret);
 
+// Minio
 builder.Services.Configure<MinioSettings>(
-    config: builder.Configuration.GetSection(key: "Minio"));
+    builder.Configuration.GetSection("Minio"));
 
 // Authentication & Authorization
-builder.Services.AddAuthentication(configureOptions: x =>
+builder.Services.AddAuthentication(x =>
 {
     x.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
     x.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
     x.DefaultScheme = JwtBearerDefaults.AuthenticationScheme;
-}).AddJwtBearer(configureOptions: x =>
+}).AddJwtBearer(x =>
 {
     x.TokenValidationParameters = new TokenValidationParameters
     {
-        IssuerSigningKey = new SymmetricSecurityKey(key: key),
+        IssuerSigningKey = new SymmetricSecurityKey(key),
         ValidateIssuerSigningKey = true,
         ValidateLifetime = true,
         ValidIssuer = jwtSettings.Issuer,
@@ -117,15 +145,15 @@ if (app.Environment.IsDevelopment())
     });
 
     app.MapScalarApiReference();
-    app.MapControllers();
     app.UseDeveloperExceptionPage();
 }
 
-app.UseCors(policyName: "AllowAllOrigins");
-app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseCors("AllowAllOrigins");
+app.UseRouting();
 app.UseStaticFiles();
 app.UseHttpsRedirection();
 
+app.MapControllers();
 app.Run();
