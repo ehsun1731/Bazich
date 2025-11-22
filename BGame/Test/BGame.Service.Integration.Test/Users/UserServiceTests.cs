@@ -54,4 +54,48 @@ public class UserServiceTests : BusinessIntegrationTest
         expected.Roles.Should().BeEmpty();
         expected.RecoveryOpportunities.Should().BeEmpty();
     }
+
+    [Fact]
+    public async Task Update_update_user_info_properly()
+    {
+        var user = new UserBuilder()
+            .Build();
+        Save(user);
+        var fakeUser = new UserBuilder()
+            .Build();
+        Save(fakeUser);
+        var updateUserDto = new UpdateUserDto()
+        {
+            FirstName = "newFirstName",
+            LastName = "newLastName",
+            UserName = "newUserName",
+            Email = "newEmail",
+        };
+
+        await _sut.Update(updateUserDto, user.Id);
+
+        var expectedUsers = await ReadContext.Set<User>()
+            .Include(user => user.RecoveryOpportunities)
+            .Include(user => user.Roles)
+            .ToListAsync();
+        expectedUsers.Count.Should().Be(2);
+        expectedUsers.Should().ContainEquivalentOf(fakeUser,
+            options => options
+                .Excluding(u => u.CreatedAt)
+                .Excluding(u => u.UpdatedAt));
+        expectedUsers.Should().Contain(u => u.Id == user.Id &&
+                                            u.IsDeleted == user.IsDeleted &&
+                                            u.IsActive == user.IsActive &&
+                                            u.Password == user.Password &&
+                                            u.NationalCode == user.NationalCode &&
+                                            u.PhoneNumber == user.PhoneNumber &&
+                                            //   u.CreatedAt == user.CreatedAt && 
+                                            //  u.UpdatedAt == user.UpdatedAt &&   
+                                            u.RecoveryOpportunities.Count == user.RecoveryOpportunities.Count &&
+                                            u.Roles.Count == user.Roles.Count &&
+                                            u.Email == updateUserDto.Email &&
+                                            u.Username == updateUserDto.UserName && //User(n)ame?
+                                            u.FirstName == updateUserDto.FirstName &&
+                                            u.LastName == updateUserDto.LastName);
+    }
 }

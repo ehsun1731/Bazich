@@ -123,4 +123,22 @@ public class UserAppService(
         };
     }
 
+    public async Task Update(UpdateUserDto updateUserDto, string userId)
+    {
+        await StopIfUserIdNotFound(userId);
+        var user = await repository.FindById(userId);
+        
+        user.Username = updateUserDto.UserName;
+        user.Email = updateUserDto.Email;
+        user.FirstName = updateUserDto.FirstName;
+        user.LastName = updateUserDto.LastName;
+        user.UpdatedAt = dateTimeService.UtcNow();
+        
+        await unitOfWork.Save();
+    }
+
+    private async Task StopIfUserIdNotFound(string userId)
+        => _ = !await repository.ExistsById(userId)
+            ? throw new UserNotFoundException()
+            : true;
 }

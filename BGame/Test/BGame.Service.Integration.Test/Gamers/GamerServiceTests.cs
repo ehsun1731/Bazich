@@ -1,7 +1,8 @@
-
 using BGame.Entities.Gamers;
 using BGame.Entities.Gamers.GamerProperties;
+using BGame.Entities.Users;
 using BGame.Services.Gamers.Contracts;
+using BGame.Services.Gamers.Contracts.DTOs.Request;
 using BGame.Services.Games.Exceptions;
 using BGame.Services.Games.Platforms.Exceptions;
 using BGame.Services.Locations.Cities.Exceptions;
@@ -62,14 +63,14 @@ public class GamerServiceTests : BusinessIntegrationTest
             .WithAvatar(avatar)
             .WithCityId(city.Id)
             .Build();
-        
+
         //Act
         await _sut.Add(dto);
 
         //Assert
-        var expected =  ReadContext.Set<Gamer>()
-            .Include(_=>_.Platforms)
-            .Include(_=>_.Games)
+        var expected = ReadContext.Set<Gamer>()
+            .Include(_ => _.Platforms)
+            .Include(_ => _.Games)
             .Single();
         expected.UserId.Should().Be(user.Id);
         expected.Gender.Should().Be(dto.Gender);
@@ -97,31 +98,31 @@ public class GamerServiceTests : BusinessIntegrationTest
         //Arrange
         var dto = new AddGamerDtoBuilder()
             .Build();
-        
+
         //Act
         var expected = async () => await _sut.Add(dto);
-        
+
         //Assert
         await expected.Should().ThrowExactlyAsync<UserNotFoundException>();
     }
-    
+
     [Fact]
     public async Task Add_throw_PlatformNotFoundException_when_platform_not_found()
     {
         //Arrange
         var user = new UserBuilder().Build();
         Save(user);
-        var dto=new AddGamerDtoBuilder()
+        var dto = new AddGamerDtoBuilder()
             .WithUserId(user.Id)
             .Build();
-        
+
         //Act
         var expected = async () => await _sut.Add(dto);
-        
+
         //Assert
         await expected.Should().ThrowExactlyAsync<PlatformNotFoundException>();
     }
-    
+
     [Fact]
     public async Task Add_throw_CityNotFoundException_when_city_not_found()
     {
@@ -134,14 +135,14 @@ public class GamerServiceTests : BusinessIntegrationTest
             .WithUserId(user.Id)
             .WithPlatformId(platform.Id)
             .Build();
-        
+
         //Act
         var expected = async () => await _sut.Add(dto);
-        
+
         //Assert
         await expected.Should().ThrowExactlyAsync<CityNotFoundException>();
     }
-    
+
     [Fact]
     public async Task Add_throw_SomeGamesNotFoundException_when_one_or_more_games_not_found()
     {
@@ -169,12 +170,58 @@ public class GamerServiceTests : BusinessIntegrationTest
                 game.Id
             })
             .Build();
-        
+
         //Act
         var expected = async () => await _sut.Add(dto);
-        
+
         //Assert
         await expected.Should().ThrowExactlyAsync<SomeGamesNotFoundException>();
     }
-    
+
+    [Fact]
+    public async Task Update_should_update_gamer_info_properly()
+    {
+        var user = new UserBuilder()
+            .Build();
+        Save(user);
+        var gamer = new GamerBuilder()
+            .WithUserId(user.Id)
+            .Build();
+        Save(gamer);
+        var user2 = new UserBuilder()
+            .Build();
+        Save(user2);
+        var gamer2 = new GamerBuilder()
+            .WithUserId(user2.Id)
+            .Build();
+        Save(gamer2);
+        var platform = new PlatformBuilder()
+            .Build();
+        Save(platform);
+        var province = new ProvinceBuilder().Build();
+        Save(province);
+        var city = new CityBuilder()
+            .WithProvinceId(province.Id)
+            .Build();
+        Save(city);
+        var updateGamerDto = new UpdateGamerDto()
+        {
+            Avatar = "newAvatar",
+            NicKName = "newNickName",
+            PlatformId = platform.Id,
+            CityId = city.Id,
+        };
+
+        await _sut.Update(updateGamerDto, gamer.UserId);
+
+        var expectedGamers = await ReadContext.Set<Gamer>()
+            .Include(gamer => gamer.Platforms)
+            .ToListAsync();
+        expectedGamers.Should().HaveCount(2);
+        expectedGamers.Should().Contain(g => g.Id == gamer.Id &&
+                                             g.Avatar == updateGamerDto.Avatar &&
+                                             g.NickName == updateGamerDto.NicKName &&
+                                             g.CityId == updateGamerDto.CityId);
+        //g.Platforms.first.Plat Id == dto.Plat Id?);
+    }
 }

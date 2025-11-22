@@ -2,6 +2,7 @@ using BGame.Entities.Gamers;
 using BGame.Entities.Games;
 using BGame.Services.Gamers.Contracts;
 using BGame.Services.Gamers.Contracts.DTOs.Request;
+using BGame.Services.Gamers.Exceptions;
 using BGame.Services.Games.Contracts;
 using BGame.Services.Games.Exceptions;
 using BGame.Services.Games.Platforms.Contracts;
@@ -21,7 +22,7 @@ public class GamerAppService(
     GameRepository gameRepository,
     UserRepository userRepository,
     PlatformRepository platformRepository,
-    CityRepository  cityRepository) 
+    CityRepository cityRepository)
     : GamerService
 {
     public async Task Add(AddGamerDto dto)
@@ -56,8 +57,31 @@ public class GamerAppService(
                 }
             ).ToList()
         };
-        
+
         repository.Add(gamer);
+        await unitOfWork.Save();
+    }
+
+    public async Task Update(
+        UpdateGamerDto dto,
+        string userId)
+    {
+       
+        var gamer = await repository.FindByUserId(userId);
+
+        await StopIfGamerNotFound(gamer.Id);
+        await StopIfCityIdNotFound(dto.CityId);
+        await StopIfPlatformIdNotFound(dto.PlatformId);
+
+        gamer.Avatar = dto.Avatar;
+        gamer.NickName = dto.NicKName;
+        gamer.CityId = dto.CityId;
+        gamer.Platforms.Clear();
+        gamer.Platforms.Add(new GamerPlatform
+        {
+            PlatformId = dto.PlatformId,
+            GamerId = gamer.Id
+        });
         await unitOfWork.Save();
     }
 
@@ -80,7 +104,9 @@ public class GamerAppService(
         => _ = !await gameRepository.DoAllIdsExists(gameIds)
             ? throw new SomeGamesNotFoundException()
             : true;
-    
-    
 
+    private async Task StopIfGamerNotFound(long gamerId)
+        => _ = !await repository.ExistsById(gamerId)
+            ? throw new GamerNotFoundException()
+            : true;
 }
