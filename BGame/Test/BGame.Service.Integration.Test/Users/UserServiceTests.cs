@@ -1,5 +1,5 @@
 using BGame.Entities.Users;
-using BGame.Services.DateTimes.Contracts;
+using BGame.Services.Common.Interfaces.DateTimes;
 using BGame.Services.Tools.DateTimes;
 using BGame.Services.Users.Contracts;
 using BGame.Services.Users.Contracts.DTOs.Request;
@@ -21,7 +21,7 @@ public class UserServiceTests : BusinessIntegrationTest
     {
         _dateTime = DateTime.UtcNow.TruncateMilliseconds();
         _dateTimeServiceMock = new Mock<DateTimeService>();
-        _dateTimeServiceMock.Setup(d => d.UtcNow()).Returns(_dateTime);
+        _dateTimeServiceMock.Setup(d => d.Now()).Returns(_dateTime);
         _sut = UserServiceFactory.Generate(
             SetupContext,
             _dateTimeServiceMock.Object);

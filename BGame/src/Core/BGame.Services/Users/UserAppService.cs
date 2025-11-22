@@ -1,7 +1,7 @@
 using BGame.Entities.Users;
 using BGame.Entities.Users.Roles;
+using BGame.Services.Common.Interfaces.DateTimes;
 using BGame.Services.Common.Interfaces.identity;
-using BGame.Services.DateTimes.Contracts;
 using BGame.Services.UnitOfWorks;
 using BGame.Services.Users.Contracts;
 using BGame.Services.Users.Contracts.DTOs.Query;
@@ -30,7 +30,7 @@ public class UserAppService(
             LastName = dto.LastName,
             Email = dto.Email,
             PhoneNumber = dto.PhoneNumber,
-            CreatedAt = dateTimeService.UtcNow(),
+            CreatedAt = dateTimeService.Now(),
             NationalCode = dto.NationalCode
         };
 
