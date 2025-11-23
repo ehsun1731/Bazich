@@ -66,10 +66,9 @@ public class GamerAppService(
         UpdateGamerDto dto,
         string userId)
     {
-       
         var gamer = await repository.FindByUserId(userId);
 
-        await StopIfGamerNotFound(gamer.Id);
+        StopIfGamerNotFound(gamer);
         await StopIfCityIdNotFound(dto.CityId);
         await StopIfPlatformIdNotFound(dto.PlatformId);
 
@@ -105,8 +104,6 @@ public class GamerAppService(
             ? throw new SomeGamesNotFoundException()
             : true;
 
-    private async Task StopIfGamerNotFound(long gamerId)
-        => _ = !await repository.ExistsById(gamerId)
-            ? throw new GamerNotFoundException()
-            : true;
+    private void StopIfGamerNotFound(Gamer? gamer)
+        => _ = gamer ?? throw new GamerNotFoundException();
 }

@@ -132,7 +132,7 @@ public class UserAppService(
         user.Email = updateUserDto.Email;
         user.FirstName = updateUserDto.FirstName;
         user.LastName = updateUserDto.LastName;
-        user.UpdatedAt = dateTimeService.UtcNow();
+        user.UpdatedAt = dateTimeService.Now();
         
         await unitOfWork.Save();
     }

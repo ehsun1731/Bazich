@@ -3,6 +3,7 @@ using BGame.Services.Common.Interfaces.DateTimes;
 using BGame.Services.Tools.DateTimes;
 using BGame.Services.Users.Contracts;
 using BGame.Services.Users.Contracts.DTOs.Request;
+using BGame.Services.Users.Exceptions;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
 using BGame.TestTools.Users;
 using FluentAssertions;
@@ -98,4 +99,21 @@ public class UserServiceTests : BusinessIntegrationTest
                                             u.FirstName == updateUserDto.FirstName &&
                                             u.LastName == updateUserDto.LastName);
     }
+    [Theory]
+    [InlineData("fakeId")]
+    public async Task Update_throw_GamerNotFoundException_when_gamer_not_found(string gamerId)
+    {
+        var updateUserDto = new UpdateUserDto()
+        {
+            FirstName = "newFirstName",
+            LastName = "newLastName",
+            UserName = "newUserName",
+            Email = "newEmail",
+        };
+
+        var expected = async () => await _sut.Update(updateUserDto, gamerId);
+        
+        await expected.Should().ThrowExactlyAsync<UserNotFoundException>();
+    }
+    
 }

@@ -3,6 +3,7 @@ using BGame.Entities.Gamers.GamerProperties;
 using BGame.Entities.Users;
 using BGame.Services.Gamers.Contracts;
 using BGame.Services.Gamers.Contracts.DTOs.Request;
+using BGame.Services.Gamers.Exceptions;
 using BGame.Services.Games.Exceptions;
 using BGame.Services.Games.Platforms.Exceptions;
 using BGame.Services.Locations.Cities.Exceptions;
@@ -191,10 +192,10 @@ public class GamerServiceTests : BusinessIntegrationTest
         var user2 = new UserBuilder()
             .Build();
         Save(user2);
-        var gamer2 = new GamerBuilder()
+        var fakeGamer = new GamerBuilder()
             .WithUserId(user2.Id)
             .Build();
-        Save(gamer2);
+        Save(fakeGamer);
         var platform = new PlatformBuilder()
             .Build();
         Save(platform);
@@ -218,10 +219,102 @@ public class GamerServiceTests : BusinessIntegrationTest
             .Include(gamer => gamer.Platforms)
             .ToListAsync();
         expectedGamers.Should().HaveCount(2);
-        expectedGamers.Should().Contain(g => g.Id == gamer.Id &&
+        expectedGamers.Should().ContainEquivalentOf(fakeGamer);
+        expectedGamers.Should().Contain(g => g.UserId == gamer.UserId &&
+                                             g.Rank == gamer.Rank &&
+                                             g.InviteCode == gamer.InviteCode &&
+                                             g.IsActive == gamer.IsActive &&
+                                             g.IsDeleted == gamer.IsDeleted &&
+                                             g.Gender == gamer.Gender &&
+                                             g.BirthDate == gamer.BirthDate &&
+                                             g.Experience.Level == gamer.Experience.Level &&
+                                             g.Experience.LevelId == gamer.Experience.LevelId &&
+                                             g.Experience.Xp == gamer.Experience.Xp &&
                                              g.Avatar == updateGamerDto.Avatar &&
                                              g.NickName == updateGamerDto.NicKName &&
                                              g.CityId == updateGamerDto.CityId);
         //g.Platforms.first.Plat Id == dto.Plat Id?);
+    }
+
+    [Theory]
+    [InlineData("fakeId")]
+    public async Task Update_throw_GamerNotFoundException_when_gamer_not_found(string gamerId)
+    {
+        var platform = new PlatformBuilder()
+            .Build();
+        Save(platform);
+        var province = new ProvinceBuilder().Build();
+        Save(province);
+        var city = new CityBuilder()
+            .WithProvinceId(province.Id)
+            .Build();
+        Save(city);
+        var updateGamerDto = new UpdateGamerDto()
+        {
+            Avatar = "newAvatar",
+            NicKName = "newNickName",
+            PlatformId = platform.Id,
+            CityId = city.Id,
+        };
+
+        var expected = async () => await _sut.Update(updateGamerDto, gamerId);
+        
+        await expected.Should().ThrowExactlyAsync<GamerNotFoundException>();
+    }
+    [Theory]
+    [InlineData(-1)]
+    public async Task Update_throw_CityNotFoundException_when_city_not_found(int cityId)
+    {
+        var platform = new PlatformBuilder()
+            .Build();
+        Save(platform);
+        var user = new UserBuilder()
+            .Build();
+        Save(user);
+        var gamer = new GamerBuilder()
+            .WithUserId(user.Id)
+            .Build();
+        Save(gamer); 
+        var updateGamerDto = new UpdateGamerDto()
+        {
+            Avatar = "newAvatar",
+            NicKName = "newNickName",
+            PlatformId = platform.Id,
+            CityId = cityId,
+        };
+
+        var expected = async () => await _sut.Update(updateGamerDto, gamer.UserId);
+        
+        await expected.Should().ThrowExactlyAsync<CityNotFoundException>();
+    }
+    [Theory]
+    [InlineData(-1)]
+    public async Task Update_throw_PlatformNotFoundException_when_platform_not_found(int platformId)
+    {
+       
+        var user = new UserBuilder()
+            .Build();
+        Save(user);
+        var gamer = new GamerBuilder()
+            .WithUserId(user.Id)
+            .Build();
+        Save(gamer); 
+        var province = new ProvinceBuilder().Build();
+        Save(province);
+        var city = new CityBuilder()
+            .WithProvinceId(province.Id)
+            .Build();
+        Save(city);
+        var updateGamerDto = new UpdateGamerDto()
+        {
+            Avatar = "newAvatar",
+            NicKName = "newNickName",
+            PlatformId = platformId,
+            CityId = city.Id,
+        };
+
+        var expected = async () => await _sut.Update(updateGamerDto, gamer.UserId);
+        
+        await expected.Should().ThrowExactlyAsync<PlatformNotFoundException>();
     }
 }
