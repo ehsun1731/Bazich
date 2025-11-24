@@ -1,4 +1,4 @@
-namespace BGame.Services.Tools.DateTimes;
+namespace BGame.Services.Common.Tools.DateTimes;
 
 public static class DateTimeHelper
 {

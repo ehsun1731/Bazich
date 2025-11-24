@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace BGame.Services.Tools.StringsAndIntegers.StringValidator;
+namespace BGame.Services.Common.Tools.StringsAndIntegers.StringValidator;
 
 public static class StringValidator
 {
