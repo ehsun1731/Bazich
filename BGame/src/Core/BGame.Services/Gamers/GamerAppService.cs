@@ -72,7 +72,8 @@ public class GamerAppService(
         await StopIfCityIdNotFound(dto.CityId);
         await StopIfPlatformIdNotFound(dto.PlatformId);
 
-        gamer.Avatar = dto.Avatar;
+        
+        gamer!.Avatar = dto.Avatar;
         gamer.NickName = dto.NicKName;
         gamer.CityId = dto.CityId;
         gamer.Platforms.Clear();
@@ -83,7 +84,7 @@ public class GamerAppService(
         });
         await unitOfWork.Save();
     }
-
+    
     private async Task StopIfCityIdNotFound(int cityId)
         => _ = !await cityRepository.ExistsById(cityId)
             ? throw new CityNotFoundException()
@@ -105,5 +106,8 @@ public class GamerAppService(
             : true;
 
     private void StopIfGamerNotFound(Gamer? gamer)
-        => _ = gamer ?? throw new GamerNotFoundException();
+        => _ = gamer is null
+            ? throw new GamerNotFoundException()
+            : true;
+
 }
