@@ -25,8 +25,9 @@ public class TokenService(IConfiguration config):ITokenService
             new(JwtRegisteredClaimNames.Name, $"{user.FirstName} {user.LastName}"),
             new(JwtRegisteredClaimNames.PhoneNumber, user.PhoneNumber)
         };
-        
-        claims.AddRange(collection: user.Roles.Select(selector: role => new Claim(type: ClaimTypes.Role, value: role)));
+
+        claims.AddRange(user.Roles.Select(role =>
+            new Claim(ClaimTypes.Role, role)));
 
         var tokenDescriptor = new SecurityTokenDescriptor
         {

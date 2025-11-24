@@ -8,6 +8,7 @@
 
     <ItemGroup>
         <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
+        <PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.2.0" />
         <PackageReference Include="Microsoft.Extensions.Configuration" Version="8.0.0" />
         <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" Version="8.8.0" />
         <PackageReference Include="Microsoft.IdentityModel.Tokens" Version="8.8.0" />
@@ -17,6 +18,10 @@
 
     <ItemGroup>
       <ProjectReference Include="..\..\Core\BGame.Services\BGame.Services.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Reference Include="Microsoft.Extensions.Identity.Core" />
     </ItemGroup>
 
 </Project>
