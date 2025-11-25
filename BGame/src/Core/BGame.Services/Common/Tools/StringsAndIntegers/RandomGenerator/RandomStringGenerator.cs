@@ -1,5 +1,5 @@
 
-namespace BGame.Services.Tools.StringsAndIntegers.RandomGenerator;
+namespace BGame.Services.Common.Tools.StringsAndIntegers.RandomGenerator;
 
 public static class RandomStringGenerator 
 {

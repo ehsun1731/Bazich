@@ -16,7 +16,8 @@ public class GameAppService(
     UnitOfWork unitOfWork,
     GameRepository repository,
     PlatformRepository platformRepository,
-    CategoryRepository categoryRepository) : GameService
+    CategoryRepository categoryRepository)
+    : GameService
 {
     public async Task Add(AddGameDto dto)
     {
