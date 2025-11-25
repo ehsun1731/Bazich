@@ -21,10 +21,15 @@ public class GetGamerInfoTests : BusinessIntegrationTest
         _sut = new EfGetGamerInfoQuery(SetupContext);
     }
 
-    [Fact]
-    public async Task GetGamerInfoQuery_should_return_gamer_profile_info_properly()
+    [Theory]
+    [InlineData(null, null)]
+    [InlineData("notNull", "notNull")]
+    public async Task
+        GetGamerInfoQuery_should_return_gamer_profile_info_properly(
+            string? avatar, string? email)
     {
         var user = new UserBuilder()
+            .WithEmail(email)
             .Build();
         Save(user);
         var province = new ProvinceBuilder()
@@ -41,25 +46,29 @@ public class GetGamerInfoTests : BusinessIntegrationTest
             .WithUserId(user.Id)
             .WithCityId(city.Id)
             .WithPlatformId(platform.Id)
+            .WithAvatar(avatar)
+            .WithIsActive(true)
             .Build();
         Save(gamer);
 
-        var expected = await _sut.Execute(user.Id);
+        var result = await _sut.Execute(user.Id);
 
-        expected.City.Id.Should().Be(city.Id);
-        expected.City.Title.Should().Be(city.Name);
-        expected.Avatar.Should().Be(gamer.Avatar);
-        expected.NickName.Should().Be(gamer.NickName);
-        expected.FirstName.Should().Be(user.FirstName);
-        expected.LastName.Should().Be(user.LastName);
-        expected.Email.Should().Be(user.Email);
-        expected.Username.Should().Be(user.Username);
-        expected.PlatformId.Should().Be(gamer.Platforms.First().PlatformId);
+        result.City.Id.Should().Be(city.Id);
+        result.City.Title.Should().Be(city.Name);
+        result.Avatar.Should().Be(gamer.Avatar);
+        result.NickName.Should().Be(gamer.NickName);
+        result.FirstName.Should().Be(user.FirstName);
+        result.LastName.Should().Be(user.LastName);
+        result.Email.Should().Be(user.Email);
+        result.Username.Should().Be(user.Username);
+        result.PlatformId.Should().Be(gamer.Platforms.First().PlatformId);
     }
+
     [Fact]
     public async Task Execute_returns_null_when_no_gamer_info_exist()
     {
-        var user = new UserBuilder().Build();
+        var user = new UserBuilder()
+            .Build();
         Save(user);
 
         var result = await _sut.Execute(user.Id);

@@ -17,7 +17,7 @@ public class EfGetGamerInfoQuery(
             where user.Id == userId && !user.IsDeleted
             join gamer in context.Set<Gamer>()
                 on user.Id equals gamer.UserId
-            where !gamer.IsDeleted
+            where !gamer.IsDeleted && gamer.IsActive
             join city in context.Set<City>()
                 on gamer.CityId equals city.Id
             select new GetGamerInfoDto()

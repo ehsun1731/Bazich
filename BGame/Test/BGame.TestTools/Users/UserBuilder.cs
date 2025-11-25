@@ -12,11 +12,10 @@ public class UserBuilder
         _user = new User()
         {
             Id = Guid.NewGuid().ToString(),
-            Username = "mrWho-"+Guid.NewGuid(),
+            Username = "mrWho-" + Guid.NewGuid(),
             Password = "get_OPEN_please",
             FirstName = "Mr.",
             LastName = "Nobody",
-            Email = "mr.nobody@gmail.com",
             PhoneNumber = "09171231234",
             CreatedAt = DateTime.UtcNow
         };
@@ -46,7 +45,7 @@ public class UserBuilder
         return this;
     }
 
-    public UserBuilder WithEmail(string email)
+    public UserBuilder WithEmail(string? email = null)
     {
         _user.Email = email;
         return this;
@@ -94,12 +93,12 @@ public class UserBuilder
         return this;
     }
 
-    public UserBuilder WithNationalCode(string? nationalCode=null)
+    public UserBuilder WithNationalCode(string? nationalCode = null)
     {
-        _user.NationalCode = nationalCode??"3510228547";
+        _user.NationalCode = nationalCode ?? "3510228547";
         return this;
     }
-    
+
     public User Build()
     {
         return _user;
