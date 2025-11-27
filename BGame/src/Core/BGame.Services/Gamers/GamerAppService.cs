@@ -1,6 +1,7 @@
 using BGame.Entities.Gamers;
 using BGame.Entities.Games;
 using BGame.Services.Common.Tools.StringsAndIntegers.RandomGenerator;
+using BGame.Services.Common.Tools.UpdateExtentions;
 using BGame.Services.Gamers.Contracts;
 using BGame.Services.Gamers.Contracts.DTOs.Request;
 using BGame.Services.Gamers.Exceptions;
@@ -41,7 +42,6 @@ public class GamerAppService(
             NickName = dto.NickName,
             CityId = dto.CityId,
             Gender = dto.Gender,
-            Avatar = dto.Avatar,
             BirthDate = dto.BirthDate,
             InviteCode = inviteCode,
             Platforms = new List<GamerPlatform>()
@@ -63,26 +63,34 @@ public class GamerAppService(
     }
 
     public async Task Update(
-        UpdateGamerDto dto,
-        string userId)
+        string userId,
+        UpdateGamerDto dto)
     {
-        var gamer = await repository.FindByUserId(userId);
-
+        var gamer = await repository.FindByUserIdWithPlatforms(userId);
         StopIfGamerNotFound(gamer);
         await StopIfCityIdNotFound(dto.CityId);
         await StopIfPlatformIdNotFound(dto.PlatformId);
 
-        
-        gamer!.Avatar = dto.Avatar;
-        gamer.NickName = dto.NicKName;
-        gamer.CityId = dto.CityId;
-        gamer.Platforms.Clear();
-        gamer.Platforms.Add(new GamerPlatform
-        {
-            PlatformId = dto.PlatformId,
-            GamerId = gamer.Id
-        });
-        await unitOfWork.Save();
+        var isUpdated = false;
+        isUpdated |= UpdateExtensions.SetIfChanged(gamer!.NickName,
+            dto.NicKName, v => gamer.NickName = v);
+        isUpdated |= UpdateExtensions.SetIfChanged(gamer.CityId, dto.CityId,
+            v => gamer.CityId = v);
+
+        var platformIds = new List<int> { dto.PlatformId };
+
+        isUpdated |= gamer.Platforms.SyncByKey(
+            platformIds,
+            p => p.PlatformId,
+            id => new GamerPlatform
+            {
+                PlatformId = id,
+                GamerId = gamer.Id
+            }
+        );
+
+        if (isUpdated)
+            await unitOfWork.Save();
     }
     
     private async Task StopIfCityIdNotFound(int cityId)
@@ -96,7 +104,7 @@ public class GamerAppService(
             : true;
 
     private async Task StopIfUserIdNotFound(string userId)
-        => _ = !await userRepository.ExistsById(userId)
+        => _ = !await userRepository.IdExists(userId)
             ? throw new UserNotFoundException()
             : true;
 

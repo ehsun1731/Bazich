@@ -6,5 +6,5 @@ namespace BGame.Services.Gamers.Contracts;
 public interface GamerRepository : IRepository
 {
     void Add(Gamer gamer);
-    Task<Gamer?> FindByUserId(string userId);
+    Task<Gamer?> FindByUserIdWithPlatforms(string userId);
 }

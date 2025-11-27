@@ -15,7 +15,6 @@ public class Gamer
     public int Rank { get; set; }
     public int CityId { get; set; }
     public string InviteCode { get; set; } = default!;
-    public string? Avatar { get; set; }
     public bool IsActive { get; set; }
     public bool IsDeleted { get; set; }
     public Gender Gender { get; set; }

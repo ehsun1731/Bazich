@@ -1,6 +1,5 @@
 using BGame.Entities.Gamers;
 using BGame.Entities.Gamers.GamerProperties;
-using BGame.Entities.Users;
 using BGame.Services.Gamers.Contracts;
 using BGame.Services.Gamers.Contracts.DTOs.Request;
 using BGame.Services.Gamers.Exceptions;
@@ -61,7 +60,6 @@ public class GamerServiceTests : BusinessIntegrationTest
                 secondGame.Id,
                 secondGame.Id
             })
-            .WithAvatar(avatar)
             .WithCityId(city.Id)
             .Build();
 
@@ -76,7 +74,6 @@ public class GamerServiceTests : BusinessIntegrationTest
         expected.UserId.Should().Be(user.Id);
         expected.Gender.Should().Be(dto.Gender);
         expected.CityId.Should().Be(dto.CityId);
-        expected.Avatar.Should().Be(dto.Avatar);
         expected.NickName.Should().Be(dto.NickName);
         expected.BirthDate.Should().Be(dto.BirthDate);
         expected.IsActive.Should().BeTrue();
@@ -192,10 +189,10 @@ public class GamerServiceTests : BusinessIntegrationTest
         var user2 = new UserBuilder()
             .Build();
         Save(user2);
-        var fakeGamer = new GamerBuilder()
+        var gamer2 = new GamerBuilder()
             .WithUserId(user2.Id)
             .Build();
-        Save(fakeGamer);
+        Save(gamer2);
         var platform = new PlatformBuilder()
             .Build();
         Save(platform);
@@ -207,20 +204,19 @@ public class GamerServiceTests : BusinessIntegrationTest
         Save(city);
         var updateGamerDto = new UpdateGamerDto()
         {
-            Avatar = "newAvatar",
             NicKName = "newNickName",
             PlatformId = platform.Id,
             CityId = city.Id,
         };
 
-        await _sut.Update(updateGamerDto, gamer.UserId);
+        await _sut.Update(gamer.UserId, updateGamerDto);
 
-        var expectedGamers = await ReadContext.Set<Gamer>()
-            .Include(gamer => gamer.Platforms)
+        var expected = await ReadContext.Set<Gamer>()
+            .Include(g => g.Platforms)
             .ToListAsync();
-        expectedGamers.Should().HaveCount(2);
-        expectedGamers.Should().ContainEquivalentOf(fakeGamer);
-        expectedGamers.Should().Contain(g => g.UserId == gamer.UserId &&
+        expected.Should().HaveCount(2);
+        expected.Should().ContainEquivalentOf(gamer2);
+        expected.Should().Contain(g => g.UserId == gamer.UserId &&
                                              g.Rank == gamer.Rank &&
                                              g.InviteCode == gamer.InviteCode &&
                                              g.IsActive == gamer.IsActive &&
@@ -230,10 +226,10 @@ public class GamerServiceTests : BusinessIntegrationTest
                                              g.Experience.Level == gamer.Experience.Level &&
                                              g.Experience.LevelId == gamer.Experience.LevelId &&
                                              g.Experience.Xp == gamer.Experience.Xp &&
-                                             g.Avatar == updateGamerDto.Avatar &&
                                              g.NickName == updateGamerDto.NicKName &&
                                              g.CityId == updateGamerDto.CityId);
-        //g.Platforms.first.Plat Id == dto.Plat Id?);
+        expected.First(_ => _.Id == gamer.Id).Platforms.Should().HaveCount(1)
+            .And.Contain(_ => _.PlatformId == platform.Id);
     }
 
     [Theory]
@@ -251,13 +247,12 @@ public class GamerServiceTests : BusinessIntegrationTest
         Save(city);
         var updateGamerDto = new UpdateGamerDto()
         {
-            Avatar = "newAvatar",
             NicKName = "newNickName",
             PlatformId = platform.Id,
             CityId = city.Id,
         };
 
-        var expected = async () => await _sut.Update(updateGamerDto, gamerId);
+        var expected = async () => await _sut.Update(gamerId, updateGamerDto);
         
         await expected.Should().ThrowExactlyAsync<GamerNotFoundException>();
     }
@@ -277,13 +272,13 @@ public class GamerServiceTests : BusinessIntegrationTest
         Save(gamer); 
         var updateGamerDto = new UpdateGamerDto()
         {
-            Avatar = "newAvatar",
             NicKName = "newNickName",
             PlatformId = platform.Id,
             CityId = cityId,
         };
 
-        var expected = async () => await _sut.Update(updateGamerDto, gamer.UserId);
+        var expected = async () =>
+            await _sut.Update(gamer.UserId, updateGamerDto);
         
         await expected.Should().ThrowExactlyAsync<CityNotFoundException>();
     }
@@ -307,13 +302,13 @@ public class GamerServiceTests : BusinessIntegrationTest
         Save(city);
         var updateGamerDto = new UpdateGamerDto()
         {
-            Avatar = "newAvatar",
             NicKName = "newNickName",
             PlatformId = platformId,
             CityId = city.Id,
         };
 
-        var expected = async () => await _sut.Update(updateGamerDto, gamer.UserId);
+        var expected = async () =>
+            await _sut.Update(gamer.UserId, updateGamerDto);
         
         await expected.Should().ThrowExactlyAsync<PlatformNotFoundException>();
     }

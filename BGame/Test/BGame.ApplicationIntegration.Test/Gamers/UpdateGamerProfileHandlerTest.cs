@@ -49,25 +49,25 @@ public class UpdateGamerProfileHandlerTest
         await _handler.Handle(command, userId);
 
 
-        _userServiceMock.Verify(s => s.Update(
-                It.Is<UpdateUserDto>(dto =>
-                    dto.UserName == "user1" &&
+        _userServiceMock.Verify(s => s.UpdateGamerUser(
+                userId,
+                It.Is<UpdateGamerUserDto>(dto =>
+                    dto.Username == "user1" &&
+                    dto.Avatar == "avatar.png" &&
                     dto.FirstName == "John" &&
                     dto.LastName == "Doe" &&
                     dto.Email == "john@test.com"
-                ),
-                userId),
+                )),
             Times.Once);
 
 
         _gamerServiceMock.Verify(s => s.Update(
+                userId,
                 It.Is<UpdateGamerDto>(dto =>
                     dto.NicKName == "ProGamer" &&
-                    dto.Avatar == "avatar.png" &&
                     dto.CityId == 10 &&
                     dto.PlatformId == 5
-                ),
-                userId),
+                )),
             Times.Once);
 
 

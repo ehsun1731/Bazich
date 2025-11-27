@@ -17,23 +17,23 @@ public class UpdateGamerProfileCommandHandler(
         await unitOfWork.Begin();
         try
         {
-            var updateUserDto = new UpdateUserDto()
+            var updateUserDto = new UpdateGamerUserDto()
             {
-                UserName = command.UserName,
+                Username = command.UserName,
                 FirstName = command.FirstName,
+                Avatar = command.Avatar,
                 LastName = command.LastName,
                 Email = command.Email,
             };
-           await userService.Update(updateUserDto,userId);
+           await userService.UpdateGamerUser(userId, updateUserDto);
 
             var updateGamerDto = new UpdateGamerDto()
             {
                 NicKName = command.NicKName,
-                Avatar = command.Avatar,
                 CityId = command.CityId,
                 PlatformId = command.PlatformId,
             };
-          await  gamerService.Update(updateGamerDto,userId);
+            await gamerService.Update(userId, updateGamerDto);
             
             await unitOfWork.Commit();
         }

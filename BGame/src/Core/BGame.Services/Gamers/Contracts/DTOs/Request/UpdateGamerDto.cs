@@ -1,9 +1,10 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace BGame.Services.Gamers.Contracts.DTOs.Request;
 
 public class UpdateGamerDto
 {
-    public string NicKName { get; set; }
-    public string? Avatar { get; set; }
-    public int CityId { get; set; }
-    public int PlatformId { get; set; }
+    [Required, MaxLength(150)] public required string NicKName { get; set; }
+    public required int CityId { get; set; }
+    public required int PlatformId { get; set; }
 }

@@ -1,7 +1,10 @@
+using System.Security.Cryptography;
 using BGame.Entities.Users;
 using BGame.Entities.Users.Roles;
 using BGame.Services.Common.Interfaces.DateTimes;
 using BGame.Services.Common.Interfaces.identity;
+using BGame.Services.Common.Tools.StringsAndIntegers.StringValidator;
+using BGame.Services.Common.Tools.UpdateExtentions;
 using BGame.Services.UnitOfWorks;
 using BGame.Services.Users.Contracts;
 using BGame.Services.Users.Contracts.DTOs.Query;
@@ -20,8 +23,8 @@ public class UserAppService(
 {
     public async Task<string> Add(AddUserDto dto)
     {
-        await StopIfUsernameIsDuplicate(dto.Username);
-        await StopIfPhoneNumberIsDuplicate(dto.PhoneNumber);
+        await StopIfUsernameAlreadyExists(dto.Username);
+        await StopIfPhoneNumberAlreadyExists(dto.PhoneNumber);
         var user = new User
         {
             Username = dto.Username,
@@ -39,12 +42,6 @@ public class UserAppService(
         await unitOfWork.Save();
 
         return user.Id;
-    }
-
-    private async Task StopIfPhoneNumberIsDuplicate(string phoneNumber)
-    {
-        if (await repository.IsExistByPhoneNumber(phoneNumber))
-            throw new DuplicatePhoneNumberException();
     }
 
     public async Task<BaseUserInformationDto> AddGamerRole(string userId)
@@ -68,21 +65,14 @@ public class UserAppService(
             PhoneNumber = user.PhoneNumber,
             FirstName = user.FirstName,
             LastName = user.LastName,
-            Roles = user.Roles.Select(selector: r => r.Role.Title).ToList()
+            Roles = user.Roles.Select(r => r.Role.Title).ToList()
         };
-    }
-
-    private async Task StopIfUsernameIsDuplicate(string username)
-    {
-        if (await repository.IsExistByUsername(username: username))
-            throw new DuplicateUsernameException();
     }
 
     public async Task<FindUserResponseDto> FindByUsername(string username)
     {
         var user = await repository
-            .FindByUsername(username: username);
-
+            .FindByUsernameWithRoles(username);
 
         return new FindUserResponseDto
         {
@@ -100,7 +90,7 @@ public class UserAppService(
 
     public async Task<BaseUserInformationDto> AddGamenetRole(string userId)
     {
-        var user = await repository.FindById(userId: userId);
+        var user = await repository.FindById(userId);
         var gamenetRole = await roleRepository.FindGamenetRole();
 
         user!.Roles.Add(item: new UserRole
@@ -123,22 +113,67 @@ public class UserAppService(
         };
     }
 
-    public async Task Update(UpdateUserDto updateUserDto, string userId)
+    public async Task UpdateGamerUser(string userId, UpdateGamerUserDto dto)
     {
-        await StopIfUserIdNotFound(userId);
-        var user = await repository.FindById(userId);
+        StopIfEmailIsNotValid(dto.Email);
+        var user = await repository.FindByIdAsGamer(userId);
+        StopIfUserNotFound(user);
+        if (user!.Username != dto.Username)
+           await StopIfGamerUserNameAlreadyExists(dto.Username);
+        if (user.Email != dto.Email)
+           await StopIfGamerEmailAlreadyExistsException(dto.Email);
         
-        user.Username = updateUserDto.UserName;
-        user.Email = updateUserDto.Email;
-        user.FirstName = updateUserDto.FirstName;
-        user.LastName = updateUserDto.LastName;
-        user.UpdatedAt = dateTimeService.Now();
-        
-        await unitOfWork.Save();
+
+        var isUpdated = false;
+        isUpdated |= UpdateExtensions.SetIfChanged(user.Username,
+            dto.Username, v => user.Username = v);
+        isUpdated |= UpdateExtensions.SetIfChanged(user.Avatar, dto.Avatar,
+            v => user.Avatar = v);
+        isUpdated |= UpdateExtensions.SetIfChanged(user.Email, dto.Email,
+            v => user.Email = v);
+        isUpdated |= UpdateExtensions.SetIfChanged(user.FirstName,
+            dto.FirstName,
+            v => user.FirstName = v);
+        isUpdated |= UpdateExtensions.SetIfChanged(user.LastName, dto.LastName,
+            v => user.LastName = v);
+        if (isUpdated)
+        {
+            user.UpdatedAt = dateTimeService.Now();
+            await unitOfWork.Save();
+        }
     }
 
-    private async Task StopIfUserIdNotFound(string userId)
-        => _ = !await repository.ExistsById(userId)
+    private async Task StopIfGamerEmailAlreadyExistsException(string email)
+        => _ = await repository.GamerEmailExists(email)
+            ? throw new EmailAlreadyExistsException()
+            : true;
+
+    private async Task StopIfGamerUserNameAlreadyExists(string username)
+        => _ = await repository.GamerUsernameExists(username)
+            ? throw new UserNameAlreadyExistsException()
+            : true;
+
+    private void StopIfEmailIsNotValid(string email)
+        => _ = !email.IsValidEmail()
+            ? throw new InvalidEmailException()
+            : true;
+
+    private void StopIfUserNotFound(User? user)
+        => _ = user is null
             ? throw new UserNotFoundException()
             : true;
+    
+    
+    private async Task StopIfUsernameAlreadyExists(string username)
+    {
+        if (await repository.UsernameExists(username))
+            throw new UserNameAlreadyExistsException();
+    }
+    
+    
+    private async Task StopIfPhoneNumberAlreadyExists(string phoneNumber)
+    {
+        if (await repository.PhoneNumberExists(phoneNumber))
+            throw new PhoneNumberAlreadyExistsException();
+    }
 }

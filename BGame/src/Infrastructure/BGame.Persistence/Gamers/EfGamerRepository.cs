@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BGame.Persistence.Gamers;
 
-public class EfGamerRepository (
+public class EfGamerRepository(
     EfDataContext context)
     : GamerRepository
 {
@@ -14,8 +14,8 @@ public class EfGamerRepository (
     public void Add(Gamer gamer)
         => _gamers.Add(gamer);
 
-    public async Task<Gamer?> FindByUserId(string userId)
-        => await _gamers.FirstOrDefaultAsync(gamer => gamer.UserId == userId);
-
-    
+    public async Task<Gamer?> FindByUserIdWithPlatforms(string userId)
+        => await _gamers
+            .Include(_ => _.Platforms)
+            .FirstOrDefaultAsync(gamer => gamer.UserId == userId);
 }
