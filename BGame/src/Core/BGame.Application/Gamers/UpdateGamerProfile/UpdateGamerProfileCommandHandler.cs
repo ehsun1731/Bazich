@@ -10,9 +10,7 @@ public class UpdateGamerProfileCommandHandler(
     GamerService gamerService,
     UnitOfWork unitOfWork) : UpdateGamerProfileHandler
 {
-    public async Task Handle(
-        UpdateGamerProfileCommand command ,
-        string userId)
+    public async Task Handle(string userId, UpdateGamerProfileCommand command)
     {
         await unitOfWork.Begin();
         try
@@ -25,7 +23,7 @@ public class UpdateGamerProfileCommandHandler(
                 LastName = command.LastName,
                 Email = command.Email,
             };
-           await userService.UpdateGamerUser(userId, updateUserDto);
+            await userService.UpdateGamerUser(userId, updateUserDto);
 
             var updateGamerDto = new UpdateGamerDto()
             {
@@ -34,7 +32,7 @@ public class UpdateGamerProfileCommandHandler(
                 PlatformId = command.PlatformId,
             };
             await gamerService.Update(userId, updateGamerDto);
-            
+
             await unitOfWork.Commit();
         }
         catch (Exception e)

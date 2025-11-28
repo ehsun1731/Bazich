@@ -80,14 +80,9 @@ public class UserServiceTests : BusinessIntegrationTest
         var secondUser = new UserBuilder()
             .Build();
         Save(secondUser);
-        var updateUserDto = new UpdateGamerUserDto()
-        {
-            FirstName = "newFirstName",
-            LastName = "newLastName",
-            Username = "newUserName",
-            Email = "batman@gmail.com",
-            Avatar = newAvatar,
-        };
+        var updateUserDto = new UpdateGamerUserDtoBuilder()
+            .WithAvatar(newAvatar)
+            .Build();
 
         await _sut.UpdateGamerUser(user.Id, updateUserDto);
 
@@ -123,13 +118,9 @@ public class UserServiceTests : BusinessIntegrationTest
         var user = new UserBuilder()
             .Build();
         Save(user);
-        var updateUserDto = new UpdateGamerUserDto()
-        {
-            FirstName = "newFirstName",
-            LastName = "newLastName",
-            Username = "newUserName",
-            Email = invalidEmail,
-        };
+        var updateUserDto = new UpdateGamerUserDtoBuilder()
+            .WithEmail(invalidEmail)
+            .Build();
 
         var expected = async () => await _sut.UpdateGamerUser(user.Id, updateUserDto);
         
@@ -140,13 +131,7 @@ public class UserServiceTests : BusinessIntegrationTest
     [InlineData("fakeId")]
     public async Task UpdateGamerUser_throw_UserNotFoundException_when_gamer_user_not_found(string userId)
     {
-        var updateUserDto = new UpdateGamerUserDto()
-        {
-            FirstName = "newFirstName",
-            LastName = "newLastName",
-            Username = "newUserName",
-            Email = "batman@gmail.com"
-        };
+        var updateUserDto = new UpdateGamerUserDtoBuilder().Build();
 
         var expected = async () => await _sut.UpdateGamerUser(userId, updateUserDto);
         

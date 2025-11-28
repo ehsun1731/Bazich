@@ -4,7 +4,5 @@ namespace BGame.Application.Gamers.UpdateGamerProfile.Contracts;
 
 public interface UpdateGamerProfileHandler : IService
 {
-    Task Handle(
-        UpdateGamerProfileCommand command ,
-        string userId); 
+    Task Handle(string userId, UpdateGamerProfileCommand command);
 }

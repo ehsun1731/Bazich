@@ -7,14 +7,13 @@ namespace BGame.RestApi.Controllers.Gamers;
 
 public class GamerController(
     UpdateGamerProfileHandler updateGamerProfileHandler
-    ): BaseApiController
+) : BaseApiController
 {
     [HttpPatch("info")]
     public async Task UpdateGamerProfile(
-        UpdateGamerProfileCommand command,
-        string userId)
+        string userId,
+        UpdateGamerProfileCommand command)
     {
-        updateGamerProfileHandler.Handle(command , userId);
+        await updateGamerProfileHandler.Handle(userId, command);
     }
-    
 }
