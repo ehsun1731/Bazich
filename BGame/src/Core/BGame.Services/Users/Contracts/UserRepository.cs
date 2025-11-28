@@ -7,11 +7,14 @@ namespace BGame.Services.Users.Contracts;
 public interface UserRepository : IRepository
 {
     void Add(User user);
-    Task<bool> IsExistByUsername(string username);
+    Task<bool> UsernameExists(string username);
 
-    Task<bool> IsExistByPhoneNumber(string phoneNumber);
+    Task<bool> PhoneNumberExists(string phoneNumber);
     Task<User?> FindById(string userId);
-    Task<User?> FindByUsername(string username);
+    Task<User?> FindByUsernameWithRoles(string username);
     
-    Task<bool> ExistsById(string userId);
+    Task<bool> IdExists(string userId);
+    Task<User?> FindByIdAsGamer(string userId);
+    Task<bool> GamerUsernameExists(string username);
+    Task<bool> GamerEmailExists(string email);
 }

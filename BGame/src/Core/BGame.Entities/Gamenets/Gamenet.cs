@@ -18,7 +18,6 @@ public class Gamenet
     public int Rank { get; set; }
     public string? Description { get; set; }
     public string? LandLinePhone { get; set; }
-    public string? Avatar { get; set; }
     public string? BigPoster { get; set; }
     public bool IsValid { get; set; } 
     public bool IsDeleted { get; set; }

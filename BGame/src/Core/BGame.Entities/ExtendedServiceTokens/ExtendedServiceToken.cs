@@ -1,6 +1,4 @@
-using BGame.Entities.Users;
-
-namespace BGame.Entities.ExtendedServices;
+namespace BGame.Entities.ExtendedServiceTokens;
 
 public class ExtendedServiceToken
 {

@@ -9,7 +9,6 @@ public class AddGamerDto
     public required string UserId { get; set; }
     public int PlatformId { get; set; }
     public int CityId { get; set; }
-    public string? Avatar { get; set; }
     public Gender Gender { get; set; }
     public DateOnly BirthDate { get; set; }
     public List<int> GameIds { get; set; } = [];

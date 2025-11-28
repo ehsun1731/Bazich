@@ -1,5 +1,6 @@
 using BGame.Entities.Users;
 using BGame.Entities.Users.RecoveryOpportunities;
+using BGame.Services.Common.Tools.DateTimes;
 
 namespace BGame.TestTools.Users;
 
@@ -14,23 +15,20 @@ public class UserBuilder
             Id = Guid.NewGuid().ToString(),
             Username = "mrWho-"+Guid.NewGuid(),
             Password = "get_OPEN_please",
-            FirstName = "Mr.",
-            LastName = "Nobody",
-            Email = "mr.nobody@gmail.com",
             PhoneNumber = "09171231234",
-            CreatedAt = DateTime.UtcNow
+            CreatedAt = DateTime.UtcNow.TruncateMilliseconds()
         };
     }
 
-    public UserBuilder WithFirstName(string firstName)
+    public UserBuilder WithFirstName(string? firstName = null)
     {
-        _user.FirstName = firstName;
+        _user.FirstName = firstName ?? "Mr.";
         return this;
     }
 
-    public UserBuilder WithLastName(string lastName)
+    public UserBuilder WithLastName(string? lastName = null)
     {
-        _user.LastName = lastName;
+        _user.LastName = lastName ?? "Nobody";
         return this;
     }
 
@@ -46,9 +44,9 @@ public class UserBuilder
         return this;
     }
 
-    public UserBuilder WithEmail(string email)
+    public UserBuilder WithEmail(string? email = null)
     {
-        _user.Email = email;
+        _user.Email = email ?? "mr.nobody@gmail.com";
         return this;
     }
 
@@ -97,6 +95,12 @@ public class UserBuilder
     public UserBuilder WithNationalCode(string? nationalCode=null)
     {
         _user.NationalCode = nationalCode??"3510228547";
+        return this;
+    }
+
+    public UserBuilder WithAvatar(string? avatar = null)
+    {
+        _user.Avatar = avatar ?? "batman's-cry";
         return this;
     }
     
