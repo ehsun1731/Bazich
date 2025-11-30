@@ -13,7 +13,7 @@ public class UserBuilder
         _user = new User()
         {
             Id = Guid.NewGuid().ToString(),
-            Username = "mrWho-"+Guid.NewGuid(),
+            Username = "mrWho-" + Guid.NewGuid(),
             Password = "get_OPEN_please",
             PhoneNumber = "09171231234",
             CreatedAt = DateTime.UtcNow.TruncateMilliseconds()
@@ -92,9 +92,9 @@ public class UserBuilder
         return this;
     }
 
-    public UserBuilder WithNationalCode(string? nationalCode=null)
+    public UserBuilder WithNationalCode(string? nationalCode = null)
     {
-        _user.NationalCode = nationalCode??"3510228547";
+        _user.NationalCode = nationalCode ?? "3510228547";
         return this;
     }
 
