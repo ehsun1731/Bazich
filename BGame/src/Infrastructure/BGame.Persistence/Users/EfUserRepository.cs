@@ -1,3 +1,4 @@
+using BGame.Entities.Gamers;
 using BGame.Entities.Users;
 using BGame.Entities.Users.Roles;
 using BGame.Persistence.DataContext;
@@ -9,38 +10,52 @@ namespace BGame.Persistence.Users;
 public class EfUserRepository(EfDataContext context) : UserRepository
 {
     private readonly DbSet<User> _users = context.Set<User>();
-    public void Add(User user)
-        =>  _users.Add(entity: user);
-    
-    public async Task<bool> IsExistByUsername(string username)
-    {
-        return await _users
-            .AnyAsync(predicate: u => u.Username == username);
-    }
 
-    public async Task<bool> IsExistByPhoneNumber(string phoneNumber)
-    {
-        return await _users
-            .Where(predicate: u => u.IsDeleted == false)
-            .AnyAsync(predicate: u => u.PhoneNumber == phoneNumber);
-    }
+    public void Add(User user)
+        => _users.Add(entity: user);
+
+    public async Task<bool> UsernameExists(string username)
+        => await _users.AnyAsync(u => u.Username == username);
+
+    public async Task<bool> PhoneNumberExists(string phoneNumber)
+        => await _users.Where(u => u.IsDeleted == false)
+            .AnyAsync(u => u.PhoneNumber == phoneNumber);
 
     public async Task<User?> FindById(string userId)
-    {
-        return await _users
-            .Include(navigationPropertyPath: u => u.Roles)
-            .FirstOrDefaultAsync(predicate: u => u.Id == userId);
-    }
-    
-    public async Task<User?> FindByUsername(string username)
-    {
-        return await _users
-            .Include(navigationPropertyPath: u => u.Roles)
-            .ThenInclude(navigationPropertyPath: ur => ur.Role)
-            .FirstOrDefaultAsync(predicate: u => u.Username == username);
-    }
+        => await _users
+            .Include(u => u.Roles)
+            .FirstOrDefaultAsync(u => u.Id == userId);
 
+    public async Task<User?> FindByUsernameWithRoles(string username)
+        => await _users
+            .Include(u => u.Roles)
+            .ThenInclude(ur => ur.Role)
+            .FirstOrDefaultAsync(u => u.Username == username);
 
-    public async Task<bool> ExistsById(string userId)
+    public async Task<bool> IdExists(string userId)
         => await _users.AnyAsync(_ => _.Id == userId);
+
+    public async Task<User?> FindByIdAsGamer(string userId)
+        => await (from user in _users
+            where user.Id == userId && !user.IsDeleted
+            join gamer in context.Set<Gamer>()
+                on user.Id equals gamer.UserId
+            where !gamer.IsDeleted
+            select user).FirstOrDefaultAsync();
+
+    public async Task<bool> GamerUsernameExists(string username)
+        => await (from user in _users
+            where user.Username == username && !user.IsDeleted
+            join gamer in context.Set<Gamer>()
+                on user.Id equals gamer.UserId
+            where !gamer.IsDeleted
+            select user).AnyAsync();
+
+    public async Task<bool> GamerEmailExists(string email)
+        => await (from user in _users
+            where user.Email == email && !user.IsDeleted
+            join gamer in context.Set<Gamer>()
+                on user.Id equals gamer.UserId
+            where !gamer.IsDeleted
+            select user).AnyAsync();
 }

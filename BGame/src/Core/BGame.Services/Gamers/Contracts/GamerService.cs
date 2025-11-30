@@ -6,4 +6,5 @@ namespace BGame.Services.Gamers.Contracts;
 public interface GamerService : IService
 {
     Task Add(AddGamerDto dto);
+    Task Update(string userId, UpdateGamerDto updateGamerDto);
 }

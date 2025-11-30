@@ -37,6 +37,7 @@ public class _202509161108_AddedUsers_Roles_RecoveryOportunitiesTables: Migratio
             .WithColumn("Email").AsString(255).Nullable()
             .WithColumn("FirstName").AsString(100).Nullable()
             .WithColumn("LastName").AsString(100).Nullable()
+            .WithColumn("Avatar").AsString(36).Nullable()
             .WithColumn("CreatedAt").AsDateTime().NotNullable()
             .WithColumn("UpdatedAt").AsDateTime().Nullable()
             .WithColumn("IsDeleted").AsBoolean().WithDefaultValue(false).NotNullable()

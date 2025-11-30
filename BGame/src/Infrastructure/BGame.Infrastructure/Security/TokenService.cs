@@ -23,7 +23,8 @@ public class TokenService(IConfiguration config):ITokenService
             new("userid", user.Id),
             new(JwtRegisteredClaimNames.Sub, user.Id),
             new(JwtRegisteredClaimNames.Name, $"{user.FirstName} {user.LastName}"),
-            new(JwtRegisteredClaimNames.PhoneNumber, user.PhoneNumber)
+            new(JwtRegisteredClaimNames.PhoneNumber, user.PhoneNumber),
+            new(JwtRegisteredClaimNames.Email, user.Email!),
         };
 
         claims.AddRange(user.Roles.Select(role =>

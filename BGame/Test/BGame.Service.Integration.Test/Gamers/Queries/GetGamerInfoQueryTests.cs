@@ -12,24 +12,24 @@ using FluentAssertions;
 
 namespace BGame.Service.Integration.Test.Gamers.Queries;
 
-public class GetGamerInfoTests : BusinessIntegrationTest
+public class GetGamerInfoQueryTests : BusinessIntegrationTest
 {
     private readonly GetGamerInfoQuery _sut;
 
-    public GetGamerInfoTests()
+    public GetGamerInfoQueryTests()
     {
         _sut = new EfGetGamerInfoQuery(SetupContext);
     }
 
     [Theory]
-    [InlineData(null, null)]
-    [InlineData("notNull", "notNull")]
+    [InlineData(null)]
+    [InlineData("notNull")]
     public async Task
-        GetGamerInfoQuery_should_return_gamer_profile_info_properly(
-            string? avatar, string? email)
+        GetGamerInfoQuery_should_return_gamer_profile_info_properly(string? avatar)
     {
         var user = new UserBuilder()
-            .WithEmail(email)
+            .WithEmail()
+            .WithAvatar(avatar)
             .Build();
         Save(user);
         var province = new ProvinceBuilder()
@@ -46,16 +46,15 @@ public class GetGamerInfoTests : BusinessIntegrationTest
             .WithUserId(user.Id)
             .WithCityId(city.Id)
             .WithPlatformId(platform.Id)
-            .WithAvatar(avatar)
             .WithIsActive(true)
             .Build();
         Save(gamer);
 
         var result = await _sut.Execute(user.Id);
 
-        result.City.Id.Should().Be(city.Id);
+        result!.City.Id.Should().Be(city.Id);
         result.City.Title.Should().Be(city.Name);
-        result.Avatar.Should().Be(gamer.Avatar);
+        result.Avatar.Should().Be(user.Avatar);
         result.NickName.Should().Be(gamer.NickName);
         result.FirstName.Should().Be(user.FirstName);
         result.LastName.Should().Be(user.LastName);
@@ -67,8 +66,7 @@ public class GetGamerInfoTests : BusinessIntegrationTest
     [Fact]
     public async Task Execute_returns_null_when_no_gamer_info_exist()
     {
-        var user = new UserBuilder()
-            .Build();
+        var user = new UserBuilder().Build();
         Save(user);
 
         var result = await _sut.Execute(user.Id);

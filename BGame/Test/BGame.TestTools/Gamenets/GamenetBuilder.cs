@@ -72,12 +72,6 @@ public class GamenetBuilder
         return this;
     }
     
-    public GamenetBuilder WithAvatar(string? avatar = null)
-    {
-        _gamenet.Avatar = avatar ?? Guid.NewGuid().ToString();
-        return this;
-    }
-    
     public GamenetBuilder WithBigPoster(string? bigPoster = null)
     {
         _gamenet.BigPoster = bigPoster??"fake_big_poster";

@@ -5,5 +5,5 @@ namespace BGame.Services.Gamers.Contracts.Queries;
 
 public interface GetGamerInfoQuery : IQuery
 {
-    Task<GetGamerInfoDto?> Execute(string userId);
+    Task<GetGamerInfoQueryDto?> Execute(string userId);
 }

@@ -31,7 +31,6 @@ public class _202510081315_AddedGamenets_GamenetGamersTables : Migration
             .WithColumn("Rank").AsInt32().WithDefaultValue(0).NotNullable()
             .WithColumn("Description").AsString(2000).Nullable()
             .WithColumn("LandLinePhone").AsString(50).Nullable()
-            .WithColumn("Avatar").AsString(255).Nullable()
             .WithColumn("BigPoster").AsString(255).Nullable()
             .WithColumn("IsValid").AsBoolean().WithDefaultValue(false).Nullable()
             .WithColumn("IsDeleted").AsBoolean().WithDefaultValue(false).Nullable()
