@@ -18,6 +18,7 @@ public class UserEntityMap : IEntityTypeConfiguration<User>
         builder.Property(u => u.PhoneNumber).IsRequired().HasMaxLength(20);
         builder.Property(u => u.NationalCode).IsRequired(false).HasMaxLength(20);
         builder.Property(u => u.Email).IsRequired(false).HasMaxLength(255);
+        builder.Property(u => u.Avatar).HasMaxLength(36).IsRequired(false);
         builder.Property(u => u.FirstName).IsRequired(false).HasMaxLength(100);
         builder.Property(u => u.LastName).IsRequired(false).HasMaxLength(100);
         builder.Property(u => u.CreatedAt).IsRequired();

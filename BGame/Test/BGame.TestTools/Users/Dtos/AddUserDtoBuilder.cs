@@ -1,6 +1,6 @@
 using BGame.Services.Users.Contracts.DTOs.Request;
 
-namespace BGame.TestTools.Users;
+namespace BGame.TestTools.Users.Dtos;
 
 public class AddUserDtoBuilder
 {
@@ -55,6 +55,12 @@ public class AddUserDtoBuilder
     public AddUserDtoBuilder WithEmail(string? email = null)
     {
         _dto.Email = email ?? "batman@gamil.com";
+        return this;
+    }
+
+    public AddUserDtoBuilder WithAvatar(string? avatar = null)
+    {
+        _dto.Email = avatar ?? "batman-blinking-image";
         return this;
     }
 

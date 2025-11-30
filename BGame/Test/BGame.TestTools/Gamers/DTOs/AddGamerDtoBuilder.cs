@@ -44,12 +44,6 @@ public class AddGamerDtoBuilder
         return this;
     }
 
-    public AddGamerDtoBuilder WithAvatar(string? avatar=null)
-    {
-        _dto.Avatar = avatar ?? Guid.NewGuid().ToString();
-        return this;
-    }
-
     public AddGamerDtoBuilder WithGender(Gender gender)
     {
         _dto.Gender = gender;

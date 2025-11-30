@@ -1,4 +1,4 @@
-using BGame.Entities.ExtendedServices;
+using BGame.Entities.ExtendedServiceTokens;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

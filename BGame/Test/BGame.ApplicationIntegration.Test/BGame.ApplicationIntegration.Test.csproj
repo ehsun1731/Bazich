@@ -20,4 +20,9 @@
         <Using Include="Xunit"/>
     </ItemGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\..\src\Core\BGame.Application\BGame.Application.csproj" />
+      <ProjectReference Include="..\BGame.TestTools\BGame.TestTools.csproj" />
+    </ItemGroup>
+
 </Project>

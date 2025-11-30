@@ -68,12 +68,6 @@ public class GamerBuilder
         return this;
     }
 
-    public GamerBuilder WithAvatar(string? avatar = null)
-    {
-        _gamer.Avatar = avatar;
-        return this;
-    }
-
     public GamerBuilder WithIsActive(bool isActive)
     {
         _gamer.IsActive = isActive;
