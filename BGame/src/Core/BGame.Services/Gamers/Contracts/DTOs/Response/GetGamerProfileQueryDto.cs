@@ -2,7 +2,7 @@ using System.Security.AccessControl;
 
 namespace BGame.Services.Gamers.Contracts.DTOs.Response;
 
-public class GetGamerProfileDto
+public class GetGamerProfileQueryDto
 {
     public string? Avatar { get; set; }
     public string Nickname { get; set; } = null!;

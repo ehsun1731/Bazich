@@ -11,18 +11,18 @@ namespace BGame.Persistence.Gamers.Queries;
 
 public class EfGetGamerProfileQuery(EfDataContext context) : GetGamerProfileQuery
 {
-    public async Task<GetGamerProfileDto> Execute(string userId)
+    public async Task<GetGamerProfileQueryDto> Execute(string userId)
     {
         var query = await (from user in context.Set<User>()
                 where user.Id == userId && !user.IsDeleted
                 join gamer in context.Set<Gamer>()
                     on user.Id equals gamer.UserId
-                where !gamer.IsDeleted && gamer.IsActive
+                where !gamer.IsDeleted
                 join platform in context.Set<Platform>()
-                    on gamer.Platforms.First().Id equals platform.Id
-                select new GetGamerProfileDto()
-                {
-                   // TimePlay = gamer.TimePlay
+                    on gamer.Platforms.First().PlatformId equals platform.Id
+                select new GetGamerProfileQueryDto()
+                { 
+                    TimePlay = 0.0,
                     Avatar = gamer.Avatar,
                     Nickname = gamer.NickName,
                     Username = user.Username,
