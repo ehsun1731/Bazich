@@ -20,7 +20,7 @@ public class GetGamerProfileQueryTests : BusinessIntegrationTest
     [Theory]
     [InlineData(null)]
     [InlineData("NotNull")]
-    public async Task GetGamerProfileQuery_should_return_gamer_porfile_properly(string? avatar)
+    public async Task GetGamerProfileQuery_should_return_gamer_profile_properly(string? avatar)
     {
         var user = new UserBuilder()
             .Build();
