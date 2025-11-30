@@ -29,7 +29,6 @@
     
     <ItemGroup>
       <Folder Include="ExtendedServices\Queries\" />
-      <Folder Include="Gamers\Queries\" />
     </ItemGroup>
 
 </Project>
