@@ -15,8 +15,6 @@ public class AddGamerDtoBuilder
             NickName = "SilverHand",
             BirthDate = new DateOnly(2025, 08, 23),
             Gender = Gender.Other,
-            PlatformId = -1,
-            CityId = -1
         };
     }
 
@@ -32,18 +30,6 @@ public class AddGamerDtoBuilder
         return this;
     }
 
-    public AddGamerDtoBuilder WithPlatformId(int platformId)
-    {
-        _dto.PlatformId = platformId;
-        return this;
-    }
-
-    public AddGamerDtoBuilder WithCityId(int cityId)
-    {
-        _dto.CityId = cityId;
-        return this;
-    }
-
     public AddGamerDtoBuilder WithGender(Gender gender)
     {
         _dto.Gender = gender;
@@ -53,12 +39,6 @@ public class AddGamerDtoBuilder
     public AddGamerDtoBuilder WithBirthDate(DateOnly birthDate)
     {
         _dto.BirthDate = birthDate;
-        return this;
-    }
-
-    public AddGamerDtoBuilder WithGameIds(List<int> gameIds)
-    {
-        _dto.GameIds = gameIds;
         return this;
     }
 

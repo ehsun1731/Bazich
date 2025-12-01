@@ -8,6 +8,7 @@ using BGame.TestTools.Gamers;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
 using BGame.TestTools.Users;
 using BGame.TestTools.Users.Dtos;
+using BGame.TestTools.Users.Roles;
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using Moq;
@@ -36,6 +37,10 @@ public class UserServiceTests : BusinessIntegrationTest
     {
         var email="test@test.com";
         var phoneNumber = "09003121380";
+        var role = new RoleBuilder()
+            .WithTitle("Gamer")
+            .Build();
+        Save(role);
         var user = new UserBuilder()
             .WithEmail(email)
             .WithPhoneNumber(phoneNumber)
@@ -50,15 +55,16 @@ public class UserServiceTests : BusinessIntegrationTest
             .WithPhoneNumber(phoneNumber)
             .Build();
 
-        var actual = await _sut.AddGamerUser(dto);
+        var result = await _sut.AddGamerUser(dto);
 
         var expected = await ReadContext.Set<User>()
             .Include(_ => _.Roles)
+            .ThenInclude(_=>_.Role)
             .Include(_ => _.RecoveryOpportunities)
             .ToListAsync();
         expected.Should().HaveCount(2);
-        var expectedUser=expected.First(_=>_.Id != user.Id);
-        expectedUser.Id.Should().Be(actual);
+        var expectedUser=expected.First(_=>_.Id == result);
+        expectedUser.Id.Should().Be(result);
         expectedUser.Username.Should().Be(dto.Username);
         expectedUser.Password.Should().Be(dto.Password);
         expectedUser.PhoneNumber.Should().Be(dto.PhoneNumber);
@@ -71,7 +77,6 @@ public class UserServiceTests : BusinessIntegrationTest
         expectedUser.IsActive.Should().BeTrue();
         expectedUser.CreatedAt.Should().Be(_dateTime);
         expectedUser.UpdatedAt.Should().BeNull();
-        expectedUser.Roles.Should().BeEmpty();
         expectedUser.RecoveryOpportunities.Should().BeEmpty();
     }
 

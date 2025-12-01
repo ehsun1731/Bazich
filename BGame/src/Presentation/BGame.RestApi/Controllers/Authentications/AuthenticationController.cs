@@ -25,9 +25,7 @@ public class AuthenticationController(
     [HttpPost("register-gamer")]
     public async Task<IActionResult> RegisterGamer([FromBody] AddGamerHandlerCommand cmd)
     {
-        var response = await addGamerHandler.Handle(cmd);
-        
-        var jwt = tokenService.GenerateToken(response);
+        var jwt = await addGamerHandler.Handle(cmd);
         return Ok(jwt);
     }
     

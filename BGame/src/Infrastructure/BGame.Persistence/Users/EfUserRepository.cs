@@ -25,10 +25,11 @@ public class EfUserRepository(EfDataContext context) : UserRepository
             where !gamer.IsDeleted
             select user).AnyAsync();
 
-    public async Task<User?> FindById(string userId)
+    public async Task<User?> FindByIdWithRoleDetails(string id)
         => await _users
             .Include(u => u.Roles)
-            .FirstOrDefaultAsync(u => u.Id == userId);
+            .ThenInclude(_=>_.Role)
+            .FirstOrDefaultAsync(u => u.Id == id);
 
     public async Task<User?> FindByUsernameWithRoles(string username)
         => await _users
@@ -36,12 +37,12 @@ public class EfUserRepository(EfDataContext context) : UserRepository
             .ThenInclude(ur => ur.Role)
             .FirstOrDefaultAsync(u => u.Username == username);
 
-    public async Task<bool> IdExists(string userId)
-        => await _users.AnyAsync(_ => _.Id == userId);
+    public async Task<bool> IdExists(string id)
+        => await _users.AnyAsync(_ => _.Id == id);
 
-    public async Task<User?> FindByIdAsGamer(string userId)
+    public async Task<User?> FindByIdAsGamer(string id)
         => await (from user in _users
-            where user.Id == userId && !user.IsDeleted
+            where user.Id == id && !user.IsDeleted
             join gamer in context.Set<Gamer>()
                 on user.Id equals gamer.UserId
             where !gamer.IsDeleted
@@ -62,4 +63,5 @@ public class EfUserRepository(EfDataContext context) : UserRepository
                 on user.Id equals gamer.UserId
             where !gamer.IsDeleted
             select user).AnyAsync();
+    
 }

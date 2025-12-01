@@ -1,49 +1,49 @@
 using BGame.Application.Gamers.AddGamer.Contracts;
 using BGame.Application.Gamers.AddGamer.Contracts.Commands;
 using BGame.Services.Common.Interfaces.identity;
+using BGame.Services.Common.Interfaces.Security;
 using BGame.Services.Gamers.Contracts;
 using BGame.Services.Gamers.Contracts.DTOs.Request;
 
 namespace BGame.Application.Gamers.AddGamer;
 
 public class AddGamerCommandHandler(
-    UserService userService,
     UnitOfWork unitOfWork,
+    UserService userService,
     GamerService gamerService,
+    ITokenService tokenService,
     IIdentityService identityService) : AddGamerHandler
 {
-    public async Task<BaseUserInformationDto> Handle(AddGamerHandlerCommand cmd)
+    public async Task<string> Handle(AddGamerHandlerCommand cmd)
     {
-
         await unitOfWork.Begin();
-
         try
         {
-            var hashedPassword = identityService.HashPassword(cmd.Password);
+            var hashedPassword = identityService.HashPassword(cmd.User.Password);
             var addUserDto = new AddGamerUserDto
             {
-                Username = cmd.Username,
+                Username = cmd.User.Username,
                 Password = hashedPassword,
-                PhoneNumber = cmd.PhoneNumber,
-                FirstName = cmd.FirstName,
-                LastName = cmd.LastName,
-                Email = cmd.Email
+                PhoneNumber = cmd.User.PhoneNumber,
+                FirstName = cmd.User.FirstName,
+                LastName = cmd.User.LastName,
+                Email = cmd.User.Email
             };
             var userId = await userService.AddGamerUser(addUserDto);
             var addGamerDto = new AddGamerDto
             {
-                NickName = cmd.NickName,
+                NickName = cmd.Gamer.NickName,
                 UserId = userId,
-                CityId = cmd.CityId,
-                PlatformId = cmd.PlatformId,
-                BirthDate = cmd.BirthDate,
-                Gender = cmd.Gender,
-                GameIds = cmd.GameIds
+                BirthDate = cmd.Gamer.BirthDate,
+                Gender = cmd.Gamer.Gender,
             };
             await gamerService.Add(addGamerDto);
-            var response = await userService.AddGamerRole(userId);
+            
+            var baseUserInformation = await userService.AddGamerRole(userId);
+            var jwt = tokenService.GenerateToken(baseUserInformation);
+            
             await unitOfWork.Commit();
-            return response;
+            return jwt;
         }
         catch (Exception e)
         {

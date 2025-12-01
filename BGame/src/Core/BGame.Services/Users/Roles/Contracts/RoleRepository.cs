@@ -5,6 +5,6 @@ namespace BGame.Services.Users.Roles.Contracts;
 
 public interface RoleRepository :  IRepository
 {
-    Task<Role> FindGamerRole();
+    Task<Role> FindGamerRoleId();
     Task<Role> FindGamenetRole();
 }

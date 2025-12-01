@@ -11,12 +11,14 @@ public class EfRoleRepository(
     : RoleRepository
 {
     private readonly DbSet<Role> _role = context.Set<Role>();
-    public async Task<Role> FindGamerRole()
+
+    public async Task<Role> FindGamerRoleId()
         => await _role
-            .Where(predicate: r => r.Title == "Gamer")
+            .Where(r => r.Title == "Gamer")
             .FirstAsync();
+
     public async Task<Role> FindGamenetRole()
         => await _role
-            .Where(predicate: r => r.Title == "Gamenet")
+            .Where(r => r.Title == "Gamenet")
             .FirstAsync();
 }

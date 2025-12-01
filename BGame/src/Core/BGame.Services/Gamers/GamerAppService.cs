@@ -27,30 +27,13 @@ public class GamerAppService(
     public async Task Add(AddGamerDto dto)
     {
         await StopIfUserIdNotFound(dto.UserId);
-        await StopIfPlatformIdNotFound(dto.PlatformId);
-        await StopIfCityIdNotFound(dto.CityId);
-        var distinctGameIds = dto.GameIds.Distinct().ToList();
-        await StopIfSomeGamesNotFound(distinctGameIds);
         var gamer = new Gamer
         {
             IsActive = true,
             UserId = dto.UserId,
             NickName = dto.NickName,
-            CityId = dto.CityId,
             Gender = dto.Gender,
             BirthDate = dto.BirthDate,
-            Platforms = new List<GamerPlatform>()
-            {
-                new GamerPlatform()
-                {
-                    PlatformId = dto.PlatformId
-                }
-            },
-            Games = distinctGameIds.Select(gameId => new GamerGame
-                {
-                    GameId = gameId,
-                }
-            ).ToList()
         };
 
         repository.Add(gamer);

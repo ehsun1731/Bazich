@@ -29,38 +29,15 @@ public class GamerServiceTests : BusinessIntegrationTest
         _sut = GamerServiceFactory.Generate(SetupContext);
     }
 
-    [Theory]
-    [InlineData(null)]
-    [InlineData("notNull")]
+    [Fact]
     public async Task
-        Add_create_and_add_new_gamer_with_primary_required_information_properly(
-            string? avatar)
+        Add_create_and_add_new_gamer_with_primary_required_information_properly()
     {
         //Arrange
         var user = new UserBuilder().Build();
         Save(user);
-        var platform = new PlatformBuilder().Build();
-        Save(platform);
-        var firstGame = new GameBuilder().Build();
-        Save(firstGame);
-        var secondGame = new GameBuilder().Build();
-        Save(secondGame);
-        var province = new ProvinceBuilder().Build();
-        Save(province);
-        var city = new CityBuilder()
-            .WithProvinceId(province.Id)
-            .Build();
-        Save(city);
         var dto = new AddGamerDtoBuilder()
             .WithUserId(user.Id)
-            .WithPlatformId(platform.Id)
-            .WithGameIds(new List<int>()
-            {
-                firstGame.Id,
-                secondGame.Id,
-                secondGame.Id
-            })
-            .WithCityId(city.Id)
             .Build();
 
         //Act
@@ -73,7 +50,7 @@ public class GamerServiceTests : BusinessIntegrationTest
             .Single();
         expected.UserId.Should().Be(user.Id);
         expected.Gender.Should().Be(dto.Gender);
-        expected.CityId.Should().Be(dto.CityId);
+        expected.CityId.Should().BeNull();
         expected.NickName.Should().Be(dto.NickName);
         expected.BirthDate.Should().Be(dto.BirthDate);
         expected.IsActive.Should().BeTrue();
@@ -84,10 +61,8 @@ public class GamerServiceTests : BusinessIntegrationTest
             Xp = 0,
             LevelId = 0
         });
-        expected.Platforms.Single().PlatformId.Should().Be(dto.PlatformId);
-        expected.Games.Should().HaveCount(2)
-            .And.ContainSingle(_ => _.GameId == firstGame.Id)
-            .And.ContainSingle(_ => _.GameId == secondGame.Id);
+        expected.Platforms.Should().BeEmpty();
+        expected.Games.Should().BeEmpty();
     }
 
     [Fact]
@@ -102,78 +77,6 @@ public class GamerServiceTests : BusinessIntegrationTest
 
         //Assert
         await expected.Should().ThrowExactlyAsync<UserNotFoundException>();
-    }
-
-    [Fact]
-    public async Task Add_throw_PlatformNotFoundException_when_platform_not_found()
-    {
-        //Arrange
-        var user = new UserBuilder().Build();
-        Save(user);
-        var dto = new AddGamerDtoBuilder()
-            .WithUserId(user.Id)
-            .Build();
-
-        //Act
-        var expected = async () => await _sut.Add(dto);
-
-        //Assert
-        await expected.Should().ThrowExactlyAsync<PlatformNotFoundException>();
-    }
-
-    [Fact]
-    public async Task Add_throw_CityNotFoundException_when_city_not_found()
-    {
-        //Arrange
-        var user = new UserBuilder().Build();
-        Save(user);
-        var platform = new PlatformBuilder().Build();
-        Save(platform);
-        var dto = new AddGamerDtoBuilder()
-            .WithUserId(user.Id)
-            .WithPlatformId(platform.Id)
-            .Build();
-
-        //Act
-        var expected = async () => await _sut.Add(dto);
-
-        //Assert
-        await expected.Should().ThrowExactlyAsync<CityNotFoundException>();
-    }
-
-    [Fact]
-    public async Task Add_throw_SomeGamesNotFoundException_when_one_or_more_games_not_found()
-    {
-        //Arrange
-        var fakeGameId = -1;
-        var user = new UserBuilder().Build();
-        Save(user);
-        var platform = new PlatformBuilder().Build();
-        Save(platform);
-        var province = new ProvinceBuilder().Build();
-        Save(province);
-        var city = new CityBuilder()
-            .WithProvinceId(province.Id)
-            .Build();
-        Save(city);
-        var game = new GameBuilder().Build();
-        Save(game);
-        var dto = new AddGamerDtoBuilder()
-            .WithUserId(user.Id)
-            .WithPlatformId(platform.Id)
-            .WithCityId(city.Id)
-            .WithGameIds(new List<int>()
-            {
-                fakeGameId,
-                game.Id
-            })
-            .Build();
-
-        //Act
-        var expected = async () => await _sut.Add(dto);
-
-        //Assert
-        await expected.Should().ThrowExactlyAsync<SomeGamesNotFoundException>();
     }
 
     [Fact]

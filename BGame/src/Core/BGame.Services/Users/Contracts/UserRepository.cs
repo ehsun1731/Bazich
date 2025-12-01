@@ -10,11 +10,11 @@ public interface UserRepository : IRepository
     Task<bool> UsernameExists(string username);
 
     Task<bool> GamerPhoneNumberExists(string phoneNumber);
-    Task<User?> FindById(string userId);
+    Task<User?> FindByIdWithRoleDetails(string id);
     Task<User?> FindByUsernameWithRoles(string username);
     
-    Task<bool> IdExists(string userId);
-    Task<User?> FindByIdAsGamer(string userId);
+    Task<bool> IdExists(string id);
+    Task<User?> FindByIdAsGamer(string id);
     Task<bool> GamerUsernameExists(string username);
     Task<bool> GamerEmailExists(string email);
 }

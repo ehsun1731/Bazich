@@ -42,9 +42,8 @@ public class UserAppService(
             Email = dto.Email,
             PhoneNumber = dto.PhoneNumber,
             CreatedAt = dateTimeService.Now(),
-            InviteCode = inviteCode,
+            InviteCode = inviteCode
         };
-
 
         repository.Add(user: user);
         await unitOfWork.Save();
@@ -54,8 +53,8 @@ public class UserAppService(
 
     public async Task<BaseUserInformationDto> AddGamerRole(string userId)
     {
-        var user = await repository.FindById(userId);
-        var gamerRole = await roleRepository.FindGamerRole();
+        var user = await repository.FindByIdWithRoleDetails(userId);
+        var gamerRole = await roleRepository.FindGamerRoleId();
 
         user!.Roles.Add(new UserRole
         {
@@ -98,7 +97,7 @@ public class UserAppService(
 
     public async Task<BaseUserInformationDto> AddGamenetRole(string userId)
     {
-        var user = await repository.FindById(userId);
+        var user = await repository.FindByIdWithRoleDetails(userId);
         var gamenetRole = await roleRepository.FindGamenetRole();
 
         user!.Roles.Add(item: new UserRole
@@ -117,7 +116,7 @@ public class UserAppService(
             PhoneNumber = user.PhoneNumber,
             FirstName = user.FirstName,
             LastName = user.LastName,
-            Roles = user.Roles.Select(selector: r => r.Role.Title).ToList()
+            Roles = user.Roles.Select(r => r.Role.Title).ToList()
         };
     }
 

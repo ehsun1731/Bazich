@@ -8,21 +8,21 @@ using BGame.Services.Users.Contracts;
 using BGame.Services.Users.Contracts.DTOs.Request;
 using Moq;
 
-namespace BGame.ApplicationIntegration.Test.Gamers;
+namespace BGame.ApplicationIntegration.Test.Gamers.UpdateGamerProfile;
 
-public class UpdateGamerProfileHandlerTest
+public class UpdateGamerProfileHandlerTests
 {
-    private readonly UpdateGamerProfileHandler _handler;
+    private readonly UpdateGamerProfileHandler _sut;
     private readonly Mock<UserService> _userServiceMock;
     private readonly Mock<GamerService> _gamerServiceMock;
     private readonly Mock<UnitOfWork> _unitOfWorkMock;
 
-    public UpdateGamerProfileHandlerTest()
+    public UpdateGamerProfileHandlerTests()
     {
         _userServiceMock = new Mock<UserService>();
         _gamerServiceMock = new Mock<GamerService>();
         _unitOfWorkMock = new Mock<UnitOfWork>();
-        _handler = new UpdateGamerProfileCommandHandler(
+        _sut = new UpdateGamerProfileCommandHandler(
             _userServiceMock.Object,
             _gamerServiceMock.Object,
             _unitOfWorkMock.Object);
@@ -44,7 +44,7 @@ public class UpdateGamerProfileHandlerTest
         };
         var userId = "U-123";
 
-        await _handler.Handle(userId, command);
+        await _sut.Handle(userId, command);
 
         _userServiceMock.Verify(s =>
                 s.UpdateGamerUser(userId, It.Is<UpdateGamerUserDto>(dto =>
