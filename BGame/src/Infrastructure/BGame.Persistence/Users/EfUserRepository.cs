@@ -12,14 +12,18 @@ public class EfUserRepository(EfDataContext context) : UserRepository
     private readonly DbSet<User> _users = context.Set<User>();
 
     public void Add(User user)
-        => _users.Add(entity: user);
+        => _users.Add(user);
 
     public async Task<bool> UsernameExists(string username)
-        => await _users.AnyAsync(u => u.Username == username);
+        => await _users.AnyAsync(u => !u.IsDeleted && u.Username == username);
 
-    public async Task<bool> PhoneNumberExists(string phoneNumber)
-        => await _users.Where(u => u.IsDeleted == false)
-            .AnyAsync(u => u.PhoneNumber == phoneNumber);
+    public async Task<bool> GamerPhoneNumberExists(string phoneNumber)
+        => await (from user in _users
+            where user.PhoneNumber == phoneNumber && !user.IsDeleted
+            join gamer in context.Set<Gamer>()
+                on user.Id equals gamer.UserId
+            where !gamer.IsDeleted
+            select user).AnyAsync();
 
     public async Task<User?> FindById(string userId)
         => await _users

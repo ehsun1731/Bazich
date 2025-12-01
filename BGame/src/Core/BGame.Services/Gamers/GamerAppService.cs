@@ -1,6 +1,4 @@
 using BGame.Entities.Gamers;
-using BGame.Entities.Games;
-using BGame.Services.Common.Tools.StringsAndIntegers.RandomGenerator;
 using BGame.Services.Common.Tools.UpdateExtentions;
 using BGame.Services.Gamers.Contracts;
 using BGame.Services.Gamers.Contracts.DTOs.Request;
@@ -33,8 +31,6 @@ public class GamerAppService(
         await StopIfCityIdNotFound(dto.CityId);
         var distinctGameIds = dto.GameIds.Distinct().ToList();
         await StopIfSomeGamesNotFound(distinctGameIds);
-        var inviteCode =
-            RandomStringGenerator.InviteCode(dto.BirthDate.Month.ToString());
         var gamer = new Gamer
         {
             IsActive = true,
@@ -43,7 +39,6 @@ public class GamerAppService(
             CityId = dto.CityId,
             Gender = dto.Gender,
             BirthDate = dto.BirthDate,
-            InviteCode = inviteCode,
             Platforms = new List<GamerPlatform>()
             {
                 new GamerPlatform()

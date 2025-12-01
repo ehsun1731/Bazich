@@ -40,7 +40,6 @@ public class _202510031250_AddedGamers_GamerGames_GamerLevelsTables : Migration
             .WithColumn("Experience_Xp").AsDouble().WithDefaultValue(0).NotNullable()
             .WithColumn("Experience_LevelId").AsInt32().NotNullable()
             .WithColumn("CityId").AsInt32().NotNullable()
-            .WithColumn("InviteCode").AsString(20).NotNullable()
             .WithColumn("IsActive").AsBoolean().WithDefaultValue(true).NotNullable()
             .WithColumn("IsDeleted").AsBoolean().WithDefaultValue(false).NotNullable()
             .WithColumn("Gender").AsByte().NotNullable()

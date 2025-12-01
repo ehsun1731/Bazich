@@ -20,7 +20,7 @@ public class AddGamenetCommandHandler (
         try
         {
             var hashedPassword = identityService.HashPassword(cmd.Password);
-            var userDto = new AddUserDto
+            var userDto = new AddGamerUserDto
             {
                 Username = cmd.Username,
                 Password = hashedPassword,
@@ -28,9 +28,8 @@ public class AddGamenetCommandHandler (
                 FirstName = cmd.FirstName,
                 LastName = cmd.LastName,
                 Email = cmd.Email,
-                NationalCode = cmd.NationalCode
             };
-            var userId = await userService.Add(userDto);
+            var userId = await userService.AddGamerUser(userDto);
 
             var gamenetDto = new AddGamenetDto
             {

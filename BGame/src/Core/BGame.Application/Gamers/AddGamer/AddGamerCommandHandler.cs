@@ -20,7 +20,7 @@ public class AddGamerCommandHandler(
         try
         {
             var hashedPassword = identityService.HashPassword(cmd.Password);
-            var addUserDto = new AddUserDto
+            var addUserDto = new AddGamerUserDto
             {
                 Username = cmd.Username,
                 Password = hashedPassword,
@@ -29,7 +29,7 @@ public class AddGamerCommandHandler(
                 LastName = cmd.LastName,
                 Email = cmd.Email
             };
-            var userId = await userService.Add(addUserDto);
+            var userId = await userService.AddGamerUser(addUserDto);
             var addGamerDto = new AddGamerDto
             {
                 NickName = cmd.NickName,

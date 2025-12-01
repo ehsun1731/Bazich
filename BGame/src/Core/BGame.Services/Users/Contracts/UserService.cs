@@ -7,7 +7,7 @@ namespace BGame.Services.Users.Contracts;
 
 public interface UserService : IService
 {
-    Task<string> Add(AddUserDto dto);
+    Task<string> AddGamerUser(AddGamerUserDto dto);
     Task<BaseUserInformationDto> AddGamerRole(string responseId);
     Task<FindUserResponseDto> FindByUsername(string username);
     Task<BaseUserInformationDto> AddGamenetRole(string userId);

@@ -15,6 +15,7 @@ public class UserBuilder
             Id = Guid.NewGuid().ToString(),
             Username = "mrWho-" + Guid.NewGuid(),
             Password = "get_OPEN_please",
+            InviteCode = "fake_invite_code",
             PhoneNumber = "09171231234",
             CreatedAt = DateTime.UtcNow.TruncateMilliseconds()
         };
@@ -23,6 +24,12 @@ public class UserBuilder
     public UserBuilder WithFirstName(string? firstName = null)
     {
         _user.FirstName = firstName ?? "Mr.";
+        return this;
+    }
+
+    public UserBuilder WithInviteCode(string inviteCode)
+    {
+        _user.InviteCode = inviteCode;
         return this;
     }
 

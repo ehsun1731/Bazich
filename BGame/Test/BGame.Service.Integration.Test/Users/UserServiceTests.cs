@@ -2,8 +2,8 @@ using BGame.Entities.Users;
 using BGame.Services.Common.Interfaces.DateTimes;
 using BGame.Services.Common.Tools.DateTimes;
 using BGame.Services.Users.Contracts;
-using BGame.Services.Users.Contracts.DTOs.Request;
 using BGame.Services.Users.Exceptions;
+using BGame.TestTools.Gamenets;
 using BGame.TestTools.Gamers;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
 using BGame.TestTools.Users;
@@ -32,30 +32,147 @@ public class UserServiceTests : BusinessIntegrationTest
 
     [Fact]
     public async Task
-        Add_create_and_add_new_user_when_nullables_are_not_null_and_return_userId_properly()
+        AddGamerUser_create_and_add_new_user_when_nullables_are_not_null_and_return_userId_properly()
     {
-        var dto = new AddUserDtoBuilder()
-            .WithEmail()
-            .WithFirstName()
-            .WithLastName()
-            .WithNationalCode()
+        var email="test@test.com";
+        var phoneNumber = "09003121380";
+        var user = new UserBuilder()
+            .WithEmail(email)
+            .WithPhoneNumber(phoneNumber)
+            .Build();
+        Save(user);
+        var gamenet = new GamenetBuilder()
+            .WithUserId(user.Id)
+            .Build();
+        Save(gamenet);
+        var dto = new AddGamerUserDtoBuilder()
+            .WithEmail(email)
+            .WithPhoneNumber(phoneNumber)
             .Build();
 
-        var actual = await _sut.Add(dto);
+        var actual = await _sut.AddGamerUser(dto);
 
-        var expected = await ReadContext.Set<User>().SingleAsync();
-        expected.Id.Should().Be(actual);
-        expected.Username.Should().Be(dto.Username);
-        expected.Password.Should().Be(dto.Password);
-        expected.PhoneNumber.Should().Be(dto.PhoneNumber);
-        expected.FirstName.Should().Be(dto.FirstName);
-        expected.LastName.Should().Be(dto.LastName);
-        expected.NationalCode.Should().Be(dto.NationalCode);
-        expected.Email.Should().Be(dto.Email);
-        expected.CreatedAt.Should().Be(_dateTime);
-        expected.UpdatedAt.Should().BeNull();
-        expected.Roles.Should().BeEmpty();
-        expected.RecoveryOpportunities.Should().BeEmpty();
+        var expected = await ReadContext.Set<User>()
+            .Include(_ => _.Roles)
+            .Include(_ => _.RecoveryOpportunities)
+            .ToListAsync();
+        expected.Should().HaveCount(2);
+        var expectedUser=expected.First(_=>_.Id != user.Id);
+        expectedUser.Id.Should().Be(actual);
+        expectedUser.Username.Should().Be(dto.Username);
+        expectedUser.Password.Should().Be(dto.Password);
+        expectedUser.PhoneNumber.Should().Be(dto.PhoneNumber);
+        expectedUser.FirstName.Should().Be(dto.FirstName);
+        expectedUser.LastName.Should().Be(dto.LastName);
+        expectedUser.NationalCode.Should().BeNull();
+        expectedUser.Email.Should().Be(dto.Email);
+        expectedUser.Avatar.Should().BeNull();
+        expectedUser.IsDeleted.Should().BeFalse();
+        expectedUser.IsActive.Should().BeTrue();
+        expectedUser.CreatedAt.Should().Be(_dateTime);
+        expectedUser.UpdatedAt.Should().BeNull();
+        expectedUser.Roles.Should().BeEmpty();
+        expectedUser.RecoveryOpportunities.Should().BeEmpty();
+    }
+
+    [Theory]
+    [InlineData("anything-except-email")]
+    public async Task
+        AddGamerUser_throw_InvalidEmailException_when_gamer_user_email_is_not_valid(
+            string invalidEmail)
+    {
+        var dto = new AddGamerUserDtoBuilder()
+            .WithEmail(invalidEmail)
+            .Build();
+        
+        var expected = async () => await _sut.AddGamerUser(dto);
+
+        await expected.Should().ThrowExactlyAsync<InvalidEmailException>();
+    }
+
+    [Theory]
+    [InlineData("not-phone-number")]
+    [InlineData("1111111")]
+    [InlineData("123123123")]
+    [InlineData("0917")]
+    [InlineData("0917123456")]
+    public async Task
+        AddGamerUser_throw_InvalidPhoneNumberException_when_gamer_user_phoneNumber_is_not_valid(
+            string invalidPhoneNumber)
+    {
+        var dto = new AddGamerUserDtoBuilder()
+            .WithPhoneNumber(invalidPhoneNumber)
+            .Build();
+        
+        var expected = async () => await _sut.AddGamerUser(dto);
+
+        await expected.Should().ThrowExactlyAsync<InvalidPhoneNumberException>();
+    }
+    
+    [Theory]
+    [InlineData("same-username")]
+    public async Task
+        AddGamerUser_throw_UsernameAlreadyExistsException_when_username_already_exists(
+            string sameUsername)
+    {
+        var user = new UserBuilder()
+            .WithUsername(sameUsername)
+            .Build();
+        Save(user);
+        var dto = new AddGamerUserDtoBuilder()
+            .WithUsername(sameUsername)
+            .Build();
+        
+        var expected = async () => await _sut.AddGamerUser(dto);
+
+        await expected.Should().ThrowExactlyAsync<UsernameAlreadyExistsException>();
+    }
+
+    [Theory]
+    [InlineData("09332632293")]
+    public async Task
+        AddGamerUser_throw_PhoneNumberAlreadyExistsException_when_phoneNumber_already_exists(
+            string samePhoneNumber)
+    {
+        var user = new UserBuilder()
+            .WithPhoneNumber(samePhoneNumber)
+            .Build();
+        Save(user);
+        var gamer = new GamerBuilder()
+            .WithUserId(user.Id)
+            .Build();
+        Save(gamer);
+        var dto = new AddGamerUserDtoBuilder()
+            .WithPhoneNumber(samePhoneNumber)
+            .Build();
+
+        var expected = async () => await _sut.AddGamerUser(dto);
+
+        await expected.Should()
+            .ThrowExactlyAsync<PhoneNumberAlreadyExistsException>();
+    }
+    
+    [Theory]
+    [InlineData("design.not.exist@gmail.com")]
+    public async Task
+        AddGamerUser_throw_EmailAlreadyExistsException_when_email_already_exists(
+            string sameEmail)
+    {
+        var user = new UserBuilder()
+            .WithEmail(sameEmail)
+            .Build();
+        Save(user);
+        var gamer=new GamerBuilder()
+            .WithUserId(user.Id)
+            .Build();
+        Save(gamer);
+        var dto = new AddGamerUserDtoBuilder()
+            .WithEmail(sameEmail)
+            .Build();
+        
+        var expected = async () => await _sut.AddGamerUser(dto);
+
+        await expected.Should().ThrowExactlyAsync<EmailAlreadyExistsException>();
     }
 
     [Theory]
@@ -165,7 +282,7 @@ public class UserServiceTests : BusinessIntegrationTest
 
         var expected = async () => await _sut.UpdateGamerUser(user.Id, dto);
         
-        await expected.Should().ThrowExactlyAsync<UserNameAlreadyExistsException>();
+        await expected.Should().ThrowExactlyAsync<UsernameAlreadyExistsException>();
     }
     
     [Theory]

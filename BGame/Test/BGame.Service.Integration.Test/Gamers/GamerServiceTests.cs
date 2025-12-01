@@ -218,7 +218,6 @@ public class GamerServiceTests : BusinessIntegrationTest
         expected.Should().ContainEquivalentOf(gamer2);
         expected.Should().Contain(g => g.UserId == gamer.UserId &&
                                              g.Rank == gamer.Rank &&
-                                             g.InviteCode == gamer.InviteCode &&
                                              g.IsActive == gamer.IsActive &&
                                              g.IsDeleted == gamer.IsDeleted &&
                                              g.Gender == gamer.Gender &&

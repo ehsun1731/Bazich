@@ -16,7 +16,6 @@ public class GamerBuilder
             UserId = Guid.NewGuid().ToString(),
             NickName = "silver_hand",
             CityId = -1,
-            InviteCode = "fake_invite_code",
             Gender = Gender.Male,
             BirthDate = new DateOnly(1990, 1, 1),
             Experience = new GamerExperience()
@@ -59,12 +58,6 @@ public class GamerBuilder
     public GamerBuilder WithCityId(int  cityId)
     {
         _gamer.CityId = cityId;
-        return this;
-    }
-
-    public GamerBuilder WithInviteCode(string inviteCode)
-    {
-        _gamer.InviteCode = inviteCode;
         return this;
     }
 

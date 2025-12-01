@@ -8,6 +8,7 @@ public class User
     public required string Username { get; set; }
     public required string Password { get; set; }
     public required string PhoneNumber { get; set; }
+    public required string InviteCode { get; set; }
     public string? NationalCode { get; set; }
     public string? Email { get; set; }
     public string? FirstName { get; set; }
@@ -15,7 +16,8 @@ public class User
     public string? Avatar { get; set; }
 
     public bool IsDeleted { get; set; }
-    public bool IsActive { get; set; }
+    public bool IsActive { get; set; } = true;
+    public bool IsComplete { get; set; }
     public DateTime CreatedAt { get; set; }
     public DateTime? UpdatedAt { get; set; }
 

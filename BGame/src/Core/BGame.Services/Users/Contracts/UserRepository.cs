@@ -9,7 +9,7 @@ public interface UserRepository : IRepository
     void Add(User user);
     Task<bool> UsernameExists(string username);
 
-    Task<bool> PhoneNumberExists(string phoneNumber);
+    Task<bool> GamerPhoneNumberExists(string phoneNumber);
     Task<User?> FindById(string userId);
     Task<User?> FindByUsernameWithRoles(string username);
     

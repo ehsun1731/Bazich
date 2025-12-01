@@ -10,11 +10,10 @@ namespace BGame.Entities.Gamers;
 public class Gamer
 {
     public long Id { get; set; }
-    public string UserId { get; set; } = default!;
-    public string NickName { get; set; } = default!;
+    public required string UserId { get; set; }
+    public required string NickName { get; set; }
     public int Rank { get; set; }
     public int CityId { get; set; }
-    public string InviteCode { get; set; } = default!;
     public bool IsActive { get; set; }
     public bool IsDeleted { get; set; }
     public Gender Gender { get; set; }

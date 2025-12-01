@@ -3,6 +3,7 @@ using BGame.Entities.Users;
 using BGame.Entities.Users.Roles;
 using BGame.Services.Common.Interfaces.DateTimes;
 using BGame.Services.Common.Interfaces.identity;
+using BGame.Services.Common.Tools.StringsAndIntegers.RandomGenerator;
 using BGame.Services.Common.Tools.StringsAndIntegers.StringValidator;
 using BGame.Services.Common.Tools.UpdateExtentions;
 using BGame.Services.UnitOfWorks;
@@ -21,10 +22,17 @@ public class UserAppService(
     UserRepository repository,
     RoleRepository roleRepository) : UserService
 {
-    public async Task<string> Add(AddUserDto dto)
+    public async Task<string> AddGamerUser(AddGamerUserDto dto)
     {
+        StopIfEmailIsNotValid(dto.Email);
+        StopIfPhoneNumberIsNotValid(dto.PhoneNumber);
         await StopIfUsernameAlreadyExists(dto.Username);
+        await StopIfGamerEmailAlreadyExistsException(dto.Email);
         await StopIfPhoneNumberAlreadyExists(dto.PhoneNumber);
+        
+        var inviteCode = RandomStringGenerator.InviteCode(
+                dto.PhoneNumber.Substring(dto.PhoneNumber.Length - 2));
+        
         var user = new User
         {
             Username = dto.Username,
@@ -34,7 +42,7 @@ public class UserAppService(
             Email = dto.Email,
             PhoneNumber = dto.PhoneNumber,
             CreatedAt = dateTimeService.Now(),
-            NationalCode = dto.NationalCode
+            InviteCode = inviteCode,
         };
 
 
@@ -143,6 +151,11 @@ public class UserAppService(
         }
     }
 
+    private void StopIfPhoneNumberIsNotValid(string phoneNumber)
+        => _ = !phoneNumber.IsValidIrPhoneNumber()
+            ? throw new InvalidPhoneNumberException()
+            : true;
+
     private async Task StopIfGamerEmailAlreadyExistsException(string email)
         => _ = await repository.GamerEmailExists(email)
             ? throw new EmailAlreadyExistsException()
@@ -150,7 +163,7 @@ public class UserAppService(
 
     private async Task StopIfGamerUserNameAlreadyExists(string username)
         => _ = await repository.GamerUsernameExists(username)
-            ? throw new UserNameAlreadyExistsException()
+            ? throw new UsernameAlreadyExistsException()
             : true;
 
     private void StopIfEmailIsNotValid(string email)
@@ -167,13 +180,13 @@ public class UserAppService(
     private async Task StopIfUsernameAlreadyExists(string username)
     {
         if (await repository.UsernameExists(username))
-            throw new UserNameAlreadyExistsException();
+            throw new UsernameAlreadyExistsException();
     }
     
     
     private async Task StopIfPhoneNumberAlreadyExists(string phoneNumber)
     {
-        if (await repository.PhoneNumberExists(phoneNumber))
+        if (await repository.GamerPhoneNumberExists(phoneNumber))
             throw new PhoneNumberAlreadyExistsException();
     }
 }

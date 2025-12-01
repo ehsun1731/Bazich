@@ -99,28 +99,4 @@ public class DoesGamenetPhoneNumberExistsQueryTests : BusinessIntegrationTest
         //Assert
         result.IsExists.Should().BeTrue();
     }
-
-    private User CreateUser(bool isDeleted, string phoneNumber)
-    {
-        return new User()
-        {
-            Id = Guid.NewGuid().ToString(),
-            PhoneNumber = phoneNumber,
-            IsDeleted = isDeleted,
-            Username = "ehsanPP",
-            Password = "dummy-password",
-            CreatedAt = DateTime.UtcNow
-        };
-    }
-    
-    // will need to create test for condition on RecoveryOpportunity to get false //batman
-    //
-    // private Gamenet CreateGamenet(string userId)
-    // {
-    //     return new Gamenet()
-    //     {
-    //         UserId = userId,
-    //         
-    //     }
-    // }
 }
