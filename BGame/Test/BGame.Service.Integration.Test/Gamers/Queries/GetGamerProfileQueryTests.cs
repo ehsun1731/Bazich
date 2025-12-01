@@ -23,6 +23,7 @@ public class GetGamerProfileQueryTests : BusinessIntegrationTest
     public async Task GetGamerProfileQuery_should_return_gamer_profile_properly(string? avatar)
     {
         var user = new UserBuilder()
+            .WithAvatar(avatar)
             .Build();
         Save(user);
         var platform = new PlatformBuilder()
@@ -30,7 +31,6 @@ public class GetGamerProfileQueryTests : BusinessIntegrationTest
         Save(platform);
         var gamer = new GamerBuilder()
             .WithIsActive(true)
-            .WithAvatar(avatar)
             .WithUserId(user.Id)
             .WithPlatformId(platform.Id)
             .Build();
@@ -38,11 +38,11 @@ public class GetGamerProfileQueryTests : BusinessIntegrationTest
         
         var expected = await _sut.Execute(user.Id);
         
-        expected.Avatar.Should().Be(gamer.Avatar);
-        expected.Nickname.Should().Be(gamer.NickName);
+        expected.Avatar.Should().Be(user.Avatar);
         expected.Username.Should().Be(user.Username);
         expected.CreatedAt.Should().Be(user.CreatedAt);
         expected.TimePlay.Should().Be(0.0);
+        expected.Nickname.Should().Be(gamer.NickName);
         expected.Platform.Id.Should().Be(gamer.Platforms.First().PlatformId);
         expected.Platform.Title.Should().Be(platform.Title);
         expected.Platform.Image.Should().Be(platform.Media);

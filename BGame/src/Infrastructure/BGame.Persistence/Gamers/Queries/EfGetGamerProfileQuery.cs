@@ -1,4 +1,5 @@
 using BGame.Entities.Gamers;
+using BGame.Entities.Gamers.GamerProperties;
 using BGame.Entities.Games;
 using BGame.Entities.Games.Platforms;
 using BGame.Entities.Users;
@@ -20,10 +21,12 @@ public class EfGetGamerProfileQuery(EfDataContext context) : GetGamerProfileQuer
                 where !gamer.IsDeleted
                 join platform in context.Set<Platform>()
                     on gamer.Platforms.First().PlatformId equals platform.Id
+                    join level in context.Set<GamerExperience>()
+                    on gamer.Experience.Id equals level.GamerExperienceId
                 select new GetGamerProfileQueryDto()
                 { 
                     TimePlay = 0.0,
-                    Avatar = gamer.Avatar,
+                    Avatar = user.Avatar,
                     Nickname = gamer.NickName,
                     Username = user.Username,
                     CreatedAt = user.CreatedAt,

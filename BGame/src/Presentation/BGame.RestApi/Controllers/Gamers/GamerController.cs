@@ -9,7 +9,8 @@ namespace BGame.RestApi.Controllers.Gamers;
 
 public class GamerController(
     UpdateGamerProfileHandler updateGamerProfileHandler,
-    GetGamerInfoQuery getGamerInfoQuery ) 
+    GetGamerInfoQuery getGamerInfoQuery,
+    GetGamerProfileQuery getGamerProfileQuery) 
     : BaseApiController
 {
     [HttpPatch("info")]
@@ -21,5 +22,8 @@ public class GamerController(
     [HttpGet]
     public async Task<GetGamerInfoQueryDto?> GetGamerInfoQuery(string gamerId)
         => await getGamerInfoQuery.Execute(gamerId);
+    [HttpGet]
+    public async Task <GetGamerProfileQueryDto?> GetGamerProfileQuery(string gamerId)
+    => await getGamerProfileQuery.Execute(gamerId);
 
 }
