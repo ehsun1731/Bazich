@@ -1,3 +1,5 @@
+using BGame.Application.Gamers.AddGamer.Contracts;
+using BGame.Application.Gamers.AddGamer.Contracts.Commands;
 using BGame.RestApi.Config.BaseAPI;
 using BGame.Services.Users.Contracts;
 using BGame.Services.Users.Contracts.DTOs.Query;
@@ -8,6 +10,7 @@ namespace BGame.RestApi.Controllers.Users;
 
 public class UserController(
     UserService service,
+    AddGamerHandler addGamerHandler,
     DoesGamenetNationalCodeExistsQuery 
         doesGamenetNationalCodeExistsQuery,
     DoesGamenetPhoneNumberExistsQuery
@@ -24,6 +27,13 @@ public class UserController(
         doesGamerUserNameExistsQuery)
     : BaseApiController
 {
+    [HttpPost("gamer")]
+    public async Task<IActionResult> RegisterGamer([FromBody] AddGamerHandlerCommand cmd)
+    {
+        var jwt = await addGamerHandler.Handle(cmd);
+        return Ok(jwt);
+    }
+    
     [HttpGet("gamenet-nationalcode-exists")]
     public async Task<DoesGamenetNationalCodeExistsQueryDto>
         DoesGamenetNationalCodeExists([FromQuery] string phoneNumber)

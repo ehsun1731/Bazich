@@ -77,6 +77,7 @@ public class UserServiceTests : BusinessIntegrationTest
         expectedUser.IsActive.Should().BeTrue();
         expectedUser.CreatedAt.Should().Be(_dateTime);
         expectedUser.UpdatedAt.Should().BeNull();
+        expectedUser.IsComplete.Should().BeFalse();
         expectedUser.RecoveryOpportunities.Should().BeEmpty();
     }
 

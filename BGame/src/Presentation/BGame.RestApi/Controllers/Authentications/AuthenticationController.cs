@@ -19,16 +19,8 @@ public class AuthenticationController(
     UserService service,
     IIdentityService passwordHasher,
     ITokenService tokenService,
-    AddGamerHandler addGamerHandler,
     AddGamenetHandler addGamenetHandler) : BaseApiController
 {
-    [HttpPost("register-gamer")]
-    public async Task<IActionResult> RegisterGamer([FromBody] AddGamerHandlerCommand cmd)
-    {
-        var jwt = await addGamerHandler.Handle(cmd);
-        return Ok(jwt);
-    }
-    
     [HttpPost("register-gamenet")]
     public async Task<IActionResult> RegisterGamenet([FromBody] AddGamenetHandlerCommand cmd)
     {
