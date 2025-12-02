@@ -19,7 +19,7 @@ public class Gamer
     public Gender Gender { get; set; }
     public DateOnly BirthDate { get; set; }
     public GamerExperience Experience { get; set; } = new();
-    public List<GamerPlatform> Platforms { get; set; } = [];
-    public List<GamerGame> Games { get; set; } = [];
-    public List<Participation> Participations { get; set; } = [];
+    public HashSet<GamerPlatform> Platforms { get; set; } = [];
+    public HashSet<GamerGame> Games { get; set; } = [];
+    public HashSet<Participation> Participations { get; set; } = [];
 }

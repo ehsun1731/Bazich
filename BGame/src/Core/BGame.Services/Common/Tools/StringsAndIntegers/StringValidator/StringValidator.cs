@@ -76,4 +76,15 @@ public static class StringValidator
         return (remainder < 2 && checksum == remainder) ||
                (remainder >= 2 && checksum == 11 - remainder);
     }
+    
+    public static bool IsOnlyDigits(this string input)
+    {
+        if (string.IsNullOrWhiteSpace(input))
+            return false;
+
+        input = input.Trim();
+
+        // فقط اعداد ۰ تا ۹
+        return Regex.IsMatch(input, @"^\d+$");
+    }
 }

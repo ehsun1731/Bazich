@@ -18,4 +18,7 @@ public class EfGamerRepository(
         => await _gamers
             .Include(_ => _.Platforms)
             .FirstOrDefaultAsync(gamer => gamer.UserId == userId);
+
+    public async Task<Gamer?> FindByUserId(string userId)
+        => await _gamers.FirstOrDefaultAsync(_ => _.UserId == userId);
 }

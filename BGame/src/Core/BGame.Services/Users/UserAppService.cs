@@ -155,7 +155,7 @@ public class UserAppService(
         var user = await repository.FindById(id);
         StopIfUserNotFound(user);
 
-        user.IsComplete = true;
+        user!.IsComplete = true;
 
         await unitOfWork.Save();
     }
