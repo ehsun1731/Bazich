@@ -150,6 +150,57 @@ public class UserAppService(
         }
     }
 
+    public async Task<string> AddGamenetUser(AddGamenetUserDto dto)
+    {
+        StopIfEmailIsNotValid(dto.Email);
+        StopIfPhoneNumberIsNotValid(dto.PhoneNumber);
+        StopIfNationalCodeIsNotValid(dto.NationalCode);
+        await StopIfUsernameAlreadyExists(dto.Username);
+        await StopIfGamenetPhoneNumberAlreadyExists(dto.PhoneNumber);
+        await StopIfGamenetNationalCodeIsAlreadyExists(dto.NationalCode);
+        await StopIfGamenetEmailAlreadyExists(dto.Email);
+        
+        var inviteCode = RandomStringGenerator.InviteCode(
+            dto.PhoneNumber.Substring(dto.PhoneNumber.Length - 2));
+
+        var gamenetUser = new User()
+        {
+            Username = dto.Username,
+            Password = dto.Password,
+            PhoneNumber = dto.PhoneNumber,
+            InviteCode = inviteCode,
+            NationalCode = dto.NationalCode,
+            Email = dto.Email,
+            FirstName = dto.FirstName,
+            LastName = dto.LastName,
+            CreatedAt = dateTimeService.Now(),
+        };
+
+        repository.Add(user: gamenetUser);
+        await unitOfWork.Save();
+
+        return gamenetUser.Id;
+    }
+    
+    private async Task StopIfGamenetPhoneNumberAlreadyExists(string phoneNumber)
+        => _ = await repository.GamenetPhoneNumberExists(phoneNumber)
+            ? throw new GamenetPhoneNumberAlreadyExistsException()
+            : true;
+    private async Task StopIfGamenetEmailAlreadyExists(string email)
+        => _ = await repository.GamenetEmailExists(email)
+            ? throw new GamenetEmailAlreadyExistsException()
+            : true;
+    private async Task StopIfGamenetNationalCodeIsAlreadyExists(string nationalCode)
+        => _ = await repository.GamenetNationalCodeExists(nationalCode)
+            ? throw new GamenetNationalCodeAlreadyExistsException()
+            : true;
+    
+
+    private void StopIfNationalCodeIsNotValid(string nationalCode)
+        => _ = !nationalCode.IsValidIrNationalId()
+            ? throw new InvalidNationalCodeException()
+            : true;
+
     private void StopIfPhoneNumberIsNotValid(string phoneNumber)
         => _ = !phoneNumber.IsValidIrPhoneNumber()
             ? throw new InvalidPhoneNumberException()
@@ -188,4 +239,5 @@ public class UserAppService(
         if (await repository.GamerPhoneNumberExists(phoneNumber))
             throw new PhoneNumberAlreadyExistsException();
     }
+ 
 }

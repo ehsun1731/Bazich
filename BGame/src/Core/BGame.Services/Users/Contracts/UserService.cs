@@ -12,4 +12,5 @@ public interface UserService : IService
     Task<FindUserResponseDto> FindByUsername(string username);
     Task<BaseUserInformationDto> AddGamenetRole(string userId);
     Task UpdateGamerUser(string userId, UpdateGamerUserDto dto);
+    Task<string> AddGamenetUser(AddGamenetUserDto dto);
 }

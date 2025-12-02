@@ -1,3 +1,4 @@
+using BGame.Entities.Gamenets;
 using BGame.Entities.Gamers;
 using BGame.Entities.Users;
 using BGame.Entities.Users.Roles;
@@ -10,6 +11,7 @@ namespace BGame.Persistence.Users;
 public class EfUserRepository(EfDataContext context) : UserRepository
 {
     private readonly DbSet<User> _users = context.Set<User>();
+    
 
     public void Add(User user)
         => _users.Add(user);
@@ -63,5 +65,28 @@ public class EfUserRepository(EfDataContext context) : UserRepository
                 on user.Id equals gamer.UserId
             where !gamer.IsDeleted
             select user).AnyAsync();
-    
+
+    public async Task<bool> GamenetNationalCodeExists(string nationalCode)
+        => await (from user in _users
+            where user.NationalCode == nationalCode && !user.IsDeleted
+            join gamenet in context.Set<Gamenet>()
+                on user.Id equals gamenet.UserId
+            where !gamenet.IsDeleted
+            select user).AnyAsync();
+
+    public async Task<bool> GamenetPhoneNumberExists(string phoneNumber)
+    =>await (from user in _users
+        where user.PhoneNumber == phoneNumber && !user.IsDeleted
+        join gamenet in context.Set<Gamenet>()
+            on user.Id equals gamenet.UserId
+        where !gamenet.IsDeleted
+        select user).AnyAsync();
+
+    public async Task<bool> GamenetEmailExists(string email)
+        =>await (from user in _users
+            where user.Email == email && !user.IsDeleted
+            join gamenet in context.Set<Gamenet>()
+                on user.Id equals gamenet.UserId
+            where !gamenet.IsDeleted
+            select user).AnyAsync();
 }

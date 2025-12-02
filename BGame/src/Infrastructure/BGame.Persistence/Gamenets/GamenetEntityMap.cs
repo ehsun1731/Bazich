@@ -22,25 +22,26 @@ public class GamenetEntityMap : IEntityTypeConfiguration<Gamenet>
         builder.Property(_ => _.BigPoster).HasMaxLength(255).IsRequired(false);
         builder.Property(_ => _.IsValid).HasDefaultValue(false).IsRequired();
         builder.Property(_ => _.IsDeleted).HasDefaultValue(false).IsRequired();
+        builder.Property(_ => _.DirectionId).IsRequired(false);
 
-        builder.OwnsOne(_ => _.Direction, direction =>
-        {
-            direction.Property(_ => _.Address)
-                .HasColumnName("Direction_Address")
-                .HasMaxLength(255)
-                .IsRequired();
-            direction.Property(_ => _.CityId)
-                .HasColumnName("Direction_CityId")
-                .IsRequired();
-            direction.OwnsOne(_ => _.Coordinate, coordinate =>
-            {
-                coordinate.Property(_ => _.Latitude)
-                    .HasColumnName("Coordinate_Latitude")
-                    .IsRequired();
-                coordinate.Property(_ => _.Longitude)
-                    .HasColumnName("Coordinate_Longitude")
-                    .IsRequired();
-            });
-        });
+        // builder.OwnsOne(_ => _.Direction, direction =>
+        // {
+        //     direction.Property(_ => _.Address)
+        //         .HasColumnName("Direction_Address")
+        //         .HasMaxLength(255)
+        //         .IsRequired();
+        //     direction.Property(_ => _.CityId)
+        //         .HasColumnName("Direction_CityId")
+        //         .IsRequired();
+        //     direction.OwnsOne(_ => _.Coordinate, coordinate =>
+        //     {
+        //         coordinate.Property(_ => _.Latitude)
+        //             .HasColumnName("Coordinate_Latitude")
+        //             .IsRequired();
+        //         coordinate.Property(_ => _.Longitude)
+        //             .HasColumnName("Coordinate_Longitude")
+        //             .IsRequired();
+        //     });
+        // });
     }
 }
