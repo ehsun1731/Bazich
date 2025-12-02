@@ -22,8 +22,8 @@ public class Gamenet
     public bool IsValid { get; set; } 
     public bool IsDeleted { get; set; }
     public GamenetDirection Direction { get; set; } = new();
-    public List<GamenetPlatformCount> Platforms { get; set; } = [];
-    public List<GamenetGame> Games { get; set; } = [];
-    public List<Staff> Staffs { get; set; } = [];
-    public List<Tournament> Tournaments { get; set; } = [];
+    public HashSet<GamenetPlatformCount> Platforms { get; set; } = [];
+    public HashSet<GamenetGame> Games { get; set; } = [];
+    public HashSet<Staff> Staffs { get; set; } = [];
+    public HashSet<Tournament> Tournaments { get; set; } = [];
 }

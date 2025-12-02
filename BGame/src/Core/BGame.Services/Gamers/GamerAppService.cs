@@ -70,14 +70,44 @@ public class GamerAppService(
         if (isUpdated)
             await unitOfWork.Save();
     }
+
+    public async Task CompleteProfile(string userId, CompleteGamerProfileDto dto)
+    {
+        var gamer=await repository.FindByUserId(userId);
+        StopIfGamerNotFound(gamer);
+        await StopIfCityIdNotFound(dto.CityId);
+        var platformIds = dto.PlatformIds.Distinct().ToList();
+        await StopIfSomePlatformIdsNotFound(platformIds);
+        var gameIds = dto.GameIds.Distinct().ToList();
+        await StopIfSomeGamesNotFound(gameIds);
+        
+        gamer!.CityId = dto.CityId;
+        gamer.Platforms = platformIds
+            .Select(_ => new GamerPlatform()
+            {
+                PlatformId = _
+            }).ToHashSet();
+        gamer.Games = gameIds
+            .Select(_ => new GamerGame()
+            {
+                GameId = _
+            }).ToHashSet();
+       
+        await unitOfWork.Save();
+    }
     
+    private async Task StopIfSomePlatformIdsNotFound(List<int> platformIds)
+        => _ = !await platformRepository.AllIdsExists(platformIds)
+            ? throw new SomePlatformsNotFoundException()
+            : true;
+
     private async Task StopIfCityIdNotFound(int cityId)
         => _ = !await cityRepository.ExistsById(cityId)
             ? throw new CityNotFoundException()
             : true;
 
     private async Task StopIfPlatformIdNotFound(int platformId)
-        => _ = !await platformRepository.ExistsById(platformId)
+        => _ = !await platformRepository.IdExists(platformId)
             ? throw new PlatformNotFoundException()
             : true;
 

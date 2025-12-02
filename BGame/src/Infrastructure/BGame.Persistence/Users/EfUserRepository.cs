@@ -11,7 +11,6 @@ namespace BGame.Persistence.Users;
 public class EfUserRepository(EfDataContext context) : UserRepository
 {
     private readonly DbSet<User> _users = context.Set<User>();
-    
 
     public void Add(User user)
         => _users.Add(user);
@@ -30,8 +29,8 @@ public class EfUserRepository(EfDataContext context) : UserRepository
     public async Task<User?> FindByIdWithRoleDetails(string id)
         => await _users
             .Include(u => u.Roles)
-            .ThenInclude(_ => _.Role)
-            .FirstOrDefaultAsync(u => !u.IsDeleted && u.Id == id);
+            .ThenInclude(_=>_.Role)
+            .FirstOrDefaultAsync(u => u.Id == id);
 
     public async Task<User?> FindByUsernameWithRoles(string username)
         => await _users
@@ -40,7 +39,7 @@ public class EfUserRepository(EfDataContext context) : UserRepository
             .FirstOrDefaultAsync(u => u.Username == username);
 
     public async Task<bool> IdExists(string id)
-        => await _users.AnyAsync(_ => !_.IsDeleted && _.Id == id);
+        => await _users.AnyAsync(_ => _.Id == id);
 
     public async Task<User?> FindByIdAsGamer(string id)
         => await (from user in _users
@@ -65,6 +64,9 @@ public class EfUserRepository(EfDataContext context) : UserRepository
                 on user.Id equals gamer.UserId
             where !gamer.IsDeleted
             select user).AnyAsync();
+
+    public async Task<User?> FindById(string id)
+        => await _users.FirstOrDefaultAsync(_ => _.Id == id);
 
     public async Task<bool> GamenetNationalCodeExists(string nationalCode)
         => await (from user in _users

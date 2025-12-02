@@ -32,8 +32,8 @@ public class AddGamerCommandHandler(
             var userId = await userService.AddGamerUser(addUserDto);
             var addGamerDto = new AddGamerDto
             {
-                NickName = cmd.Gamer.NickName,
                 UserId = userId,
+                NickName = cmd.Gamer.NickName,
                 BirthDate = cmd.Gamer.BirthDate,
                 Gender = cmd.Gamer.Gender,
             };

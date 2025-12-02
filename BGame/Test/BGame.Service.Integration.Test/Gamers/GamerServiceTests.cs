@@ -214,4 +214,153 @@ public class GamerServiceTests : BusinessIntegrationTest
         
         await expected.Should().ThrowExactlyAsync<PlatformNotFoundException>();
     }
+
+    [Fact]
+    public async Task
+        CompleteProfile_update_gamer_platformId_cityId_gameIds_properly()
+    {
+        var userId= Guid.NewGuid().ToString();
+        var gamer = new GamerBuilder()
+            .WithUserId(userId)
+            .Build();
+        Save(gamer);
+        var game = new GameBuilder().Build();
+        Save(game);
+        var platform = new PlatformBuilder().Build();
+        Save(platform);
+        var province = new ProvinceBuilder().Build();
+        Save(province);
+        var city = new CityBuilder()
+            .WithProvinceId(province.Id)
+            .Build();
+        Save(city);
+        var dto = new CompleteGamerProfileDto()
+        {
+            CityId = city.Id,
+            GameIds = new List<int>() { game.Id, game.Id },
+            PlatformIds = new List<int>() { platform.Id, platform.Id }
+        };
+
+        await _sut.CompleteProfile(userId, dto);
+
+        var expected = await ReadContext.Set<Gamer>()
+            .Include(_ => _.Platforms)
+            .Include(_ => _.Games)
+            .SingleAsync();
+        expected.UserId.Should().Be(userId);
+        expected.CityId.Should().Be(dto.CityId);
+        expected.Platforms.Should().HaveCount(1);
+        expected.Platforms.All(_ =>
+            dto.PlatformIds.Contains(_.PlatformId)).Should().BeTrue();
+        expected.Games.Should().HaveCount(1);
+        expected.Games.All(_=>
+            dto.GameIds.Contains(_.GameId)).Should().BeTrue();
+    }
+
+    [Theory]
+    [InlineData("fakeId")]
+    public async Task CompleteProfile_throw_GamerNotFoundException_when_gamer_not_found(
+            string userId)
+    {
+        var dto = new CompleteGamerProfileDto()
+        {
+            CityId = 1,
+        };
+
+        var actual = () => _sut.CompleteProfile(userId, dto);
+
+        await actual.Should().ThrowExactlyAsync<GamerNotFoundException>();
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    public async Task CompleteProfile_throw_CityNotFoundException_when_city_not_found(
+        int cityId)
+    {
+        var userId = Guid.NewGuid().ToString();
+        var gamer = new GamerBuilder()
+            .WithUserId(userId)
+            .Build();
+        Save(gamer);
+        var dto = new CompleteGamerProfileDto()
+        {
+            CityId = cityId,
+        };
+
+        var actual = () => _sut.CompleteProfile(userId, dto);
+
+        await actual.Should().ThrowExactlyAsync<CityNotFoundException>();
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    public async Task CompleteProfile_throw_SomePlatformsNotFoundException_when_one_or_more_platform_not_found(
+        int fakePlatformId)
+    {
+        var userId = Guid.NewGuid().ToString();
+        var gamer = new GamerBuilder()
+            .WithUserId(userId)
+            .Build();
+        Save(gamer);
+        var province = new ProvinceBuilder().Build();
+        Save(province);
+        var city = new CityBuilder()
+            .WithProvinceId(province.Id)
+            .Build();
+        Save(city);
+        var platform = new PlatformBuilder().Build();
+        Save(platform);
+        var dto = new CompleteGamerProfileDto()
+        {
+            CityId = city.Id,
+            PlatformIds = new List<int>()
+            {
+                fakePlatformId,
+                platform.Id
+            }
+        };
+
+        var actual = () => _sut.CompleteProfile(userId, dto);
+
+        await actual.Should().ThrowExactlyAsync<SomePlatformsNotFoundException>();
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    public async Task CompleteProfile_throw_SomeGamesNotFoundException_when_one_or_more_Game_not_found(
+        int fakeGameId)
+    {
+        var userId = Guid.NewGuid().ToString();
+        var gamer = new GamerBuilder()
+            .WithUserId(userId)
+            .Build();
+        Save(gamer);
+        var province = new ProvinceBuilder().Build();
+        Save(province);
+        var city = new CityBuilder()
+            .WithProvinceId(province.Id)
+            .Build();
+        Save(city);
+        var platform = new PlatformBuilder().Build();
+        Save(platform);
+        var game = new GameBuilder().Build();
+        Save(game);
+        var dto = new CompleteGamerProfileDto()
+        {
+            CityId = city.Id,
+            PlatformIds = new List<int>()
+            {
+                platform.Id
+            },
+            GameIds = new List<int>()
+            {
+                fakeGameId,
+                game.Id
+            }
+        };
+
+        var actual = () => _sut.CompleteProfile(userId, dto);
+
+        await actual.Should().ThrowExactlyAsync<SomeGamesNotFoundException>();
+    }
 }

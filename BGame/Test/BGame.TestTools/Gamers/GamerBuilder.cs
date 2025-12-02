@@ -45,7 +45,7 @@ public class GamerBuilder
 
     public GamerBuilder WithPlatformId(int platformId)
     {
-        _gamer.Platforms = new List<GamerPlatform>()
+        _gamer.Platforms = new HashSet<GamerPlatform>()
         {
             new GamerPlatform()
             {
@@ -93,7 +93,7 @@ public class GamerBuilder
 
     public GamerBuilder WithGames(List<GamerGame>  games)
     {
-        _gamer.Games = games;
+        _gamer.Games = games.ToHashSet();
         return this;    
     }
 

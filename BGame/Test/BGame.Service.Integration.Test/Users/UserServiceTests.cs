@@ -367,6 +367,31 @@ public class UserServiceTests : BusinessIntegrationTest
 
     [Fact]
     public async Task
+        CompleteProfile_change_isComplete_status_to_true_properly()
+    {
+        var user = new UserBuilder()
+            .WithIsCompleted(true)
+            .Build();
+        Save(user);
+
+        await _sut.CompleteProfile(user.Id);
+
+        var expected = await ReadContext.Set<User>().SingleAsync();
+        expected.IsComplete.Should().BeTrue();
+    }
+
+    [Theory]
+    [InlineData("fake-user-id")]
+    public async Task
+        CompleteProfile_throw_UserNotFoundException_when_userId_not_exists(string fakeUserId)
+    {
+        var expected = () => _sut.CompleteProfile(fakeUserId);
+
+        await expected.Should().ThrowExactlyAsync<UserNotFoundException>();
+    }
+
+    [Fact]
+    public async Task
         AddGamenetUser_should_add_gamenet_user_when_nullables_are_not_null_and_return_userId_properly()
     {
         var dto = new AddGamenetUserDtoBuilder()

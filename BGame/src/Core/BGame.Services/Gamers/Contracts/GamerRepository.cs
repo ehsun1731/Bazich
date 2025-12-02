@@ -7,4 +7,5 @@ public interface GamerRepository : IRepository
 {
     void Add(Gamer gamer);
     Task<Gamer?> FindByUserIdWithPlatforms(string userId);
+    Task<Gamer?> FindByUserId(string userId);
 }
