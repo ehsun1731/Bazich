@@ -7,13 +7,13 @@ public class AddGamenetDtoBuilder
 {
     private readonly AddGamenetDto _dto;
 
-    public AddGamenetDtoBuilder()
+    public  AddGamenetDtoBuilder()
     {
         _dto = new AddGamenetDto()
         {
             UserId = Guid.NewGuid().ToString(),
             Licence = "71899",
-            LandLinePhone = "7136200000",
+            LandLinePhone = "09177393126",
             Name = "base"
         };
     }

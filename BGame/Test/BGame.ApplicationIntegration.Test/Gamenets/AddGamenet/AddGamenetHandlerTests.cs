@@ -58,7 +58,7 @@ public class AddGamenetHandlerTests
                 PhoneNumber = "09000000000",
                 Email = "a@a.com"
             },
-            Gamenete = new AddGamenetCommand
+            Gamenet = new AddGamenetCommand
             {
                 Name = "ProNet",
                 Licence = "LIC-123",
@@ -93,9 +93,9 @@ public class AddGamenetHandlerTests
         _gamenetServiceMock.Setup(x =>
                 x.Add(It.Is<AddGamenetDto>(_ =>
                     _.UserId == userId &&
-                    _.Name == cmd.Gamenete.Name &&
-                    _.Licence == cmd.Gamenete.Licence &&
-                    _.LandLinePhone == cmd.Gamenete.LandLinePhone)))
+                    _.Name == cmd.Gamenet.Name &&
+                    _.Licence == cmd.Gamenet.Licence &&
+                    _.LandLinePhone == cmd.Gamenet.LandLinePhone)))
             .Returns(Task.CompletedTask);
 
         _userServiceMock.Setup(x => x.AddGamenetRole(userId))
@@ -143,7 +143,7 @@ public class AddGamenetHandlerTests
                 PhoneNumber = "09000000000",
                 Email = "a@a.com"
             },
-            Gamenete = new AddGamenetCommand
+            Gamenet = new AddGamenetCommand
             {
                 Name = "ProNet",
                 Licence = "LIC-123",

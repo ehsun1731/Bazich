@@ -17,7 +17,7 @@ public class GamenetEntityMap : IEntityTypeConfiguration<Gamenet>
         builder.Property(_ => _.Xp).HasDefaultValue(0).IsRequired();
         builder.Property(_ => _.Rank).HasDefaultValue(0).IsRequired();
         builder.Property(_ => _.Description).HasMaxLength(2000).IsRequired(false);
-        builder.Property(_ => _.LandLinePhone).HasMaxLength(50).IsRequired(false);
+        builder.Property(_ => _.    LandLinePhone).HasMaxLength(50).IsRequired(false);
         builder.Property(_ => _.BigPoster).HasMaxLength(255).IsRequired(false);
         builder.Property(_ => _.IsValid).HasDefaultValue(false).IsRequired();
         builder.Property(_ => _.IsDeleted).HasDefaultValue(false).IsRequired();

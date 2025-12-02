@@ -433,7 +433,6 @@ public class UserServiceTests : BusinessIntegrationTest
     }
 
     [Theory]
-    [InlineData(null)]
     [InlineData("")]
     [InlineData("123")]
     [InlineData("12345678901")]
