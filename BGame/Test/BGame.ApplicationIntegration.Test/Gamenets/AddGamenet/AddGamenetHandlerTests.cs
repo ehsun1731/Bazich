@@ -11,7 +11,7 @@ using BGame.Services.Users.Contracts.DTOs.Response;
 using FluentAssertions;
 using Moq;
 
-namespace BGame.ApplicationIntegration.Test.AddGamenet;
+namespace BGame.ApplicationIntegration.Test.Gamenets.AddGamenet;
 
 public class AddGamenetHandlerTests
 {
