@@ -25,4 +25,8 @@
       <ProjectReference Include="..\BGame.TestTools\BGame.TestTools.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="Gamenets\" />
+    </ItemGroup>
+
 </Project>

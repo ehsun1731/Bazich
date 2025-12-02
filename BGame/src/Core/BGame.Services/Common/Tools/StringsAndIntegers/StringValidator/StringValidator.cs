@@ -75,8 +75,7 @@ public static class StringValidator
 
         return (remainder < 2 && checksum == remainder) ||
                (remainder >= 2 && checksum == 11 - remainder);
-    }
-    
+    }  
     public static bool IsOnlyDigits(this string input)
     {
         if (string.IsNullOrWhiteSpace(input))

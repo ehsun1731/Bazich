@@ -18,18 +18,9 @@ namespace BGame.RestApi.Controllers.Authentications;
 public class AuthenticationController(
     UserService service,
     IIdentityService passwordHasher,
-    ITokenService tokenService,
-    AddGamenetHandler addGamenetHandler) : BaseApiController
+    ITokenService tokenService
+  ) : BaseApiController
 {
-    [HttpPost("register-gamenet")]
-    public async Task<IActionResult> RegisterGamenet([FromBody] AddGamenetHandlerCommand cmd)
-    {
-        var response = await addGamenetHandler.Handle(cmd);
-        
-        var jwt = tokenService.GenerateToken(response);
-        return Ok(jwt);
-    }
-    
     [HttpPost("login")]
         public async Task<IActionResult> Login(LoginRequestDto dto)
         {

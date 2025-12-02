@@ -4,7 +4,8 @@ namespace BGame.Entities.Gamenets.GamenetProperties;
 
 public class GamenetDirection
 {
-    public string Address { get; set; } = default!;
-    public int CityId { get; set; }
-    public Coordinate Coordinate { get; set; } = default!;
+    public bool IsActive { get; set; }
+    public string? Address { get; set; } 
+    public int? CityId { get; set; }
+    public Coordinate Coordinate { get; set; } = new();
 }

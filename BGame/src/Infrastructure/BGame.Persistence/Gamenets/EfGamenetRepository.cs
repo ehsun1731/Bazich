@@ -13,4 +13,7 @@ public class EfGamenetRepository(
     public  void Add(Gamenet gamenet)
         => _gamenets.Add(gamenet);
 
+    public Task<bool> LicenceExists(string licence)
+        => _gamenets.AnyAsync(gamenet =>
+            !gamenet.IsDeleted && gamenet.Licence == licence);
 }

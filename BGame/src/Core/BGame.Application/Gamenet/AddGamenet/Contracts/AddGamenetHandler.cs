@@ -4,5 +4,5 @@ namespace BGame.Application.Gamenet.AddGamenet.Contracts;
 
 public interface AddGamenetHandler : IService
 {
-    Task<BaseUserInformationDto> Handle(AddGamenetHandlerCommand cmd); 
+    Task<string> Handle(AddGamenetHandlerCommand cmd); 
 }

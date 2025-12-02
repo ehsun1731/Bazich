@@ -98,13 +98,13 @@ public class GamenetBuilder
     
     public GamenetBuilder WithPlatforms(List<GamenetPlatformCount> platforms)
     {
-        _gamenet.Platforms = platforms;
+        _gamenet.Platforms = platforms.ToHashSet();
         return this;
     }
     
     public GamenetBuilder WithGames(List<GamenetGame> games)
     {
-        _gamenet.Games = games;
+        _gamenet.Games = games.ToHashSet();
         return this;
     }
 

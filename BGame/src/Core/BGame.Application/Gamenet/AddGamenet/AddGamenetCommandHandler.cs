@@ -1,56 +1,52 @@
 using BGame.Application.Gamenet.AddGamenet.Contracts.Commands;
 using BGame.Services.Common.Interfaces.identity;
+using BGame.Services.Common.Interfaces.Security;
 using BGame.Services.Gamenets.Contracts;
-using BGame.Services.Gamenets.Contracts.DTOs;
 using BGame.Services.Gamenets.Contracts.DTOs.Request;
+
 
 namespace BGame.Application.Gamenet.AddGamenet;
 
-public class AddGamenetCommandHandler (
+public class AddGamenetCommandHandler(
     UserService userService,
-    UnitOfWork unitOfWork,
     GamenetService gamenetService,
+    ITokenService tokenService,
+    UnitOfWork unitOfWork,
     IIdentityService identityService) : AddGamenetHandler
 {
-    public async Task<BaseUserInformationDto> Handle(AddGamenetHandlerCommand cmd)
+    public async Task<string> Handle(AddGamenetHandlerCommand cmd)
     {
-        
         await unitOfWork.Begin();
 
         try
         {
-            var hashedPassword = identityService.HashPassword(cmd.Password);
-            var userDto = new AddGamerUserDto
+            var hashedPassword = identityService.HashPassword(cmd.User.Password);
+            var userDto = new AddGamenetUserDto()
             {
-                Username = cmd.Username,
+                Username = cmd.User.Username,
                 Password = hashedPassword,
-                PhoneNumber = cmd.PhoneNumber,
-                FirstName = cmd.FirstName,
-                LastName = cmd.LastName,
-                Email = cmd.Email,
+                PhoneNumber = cmd.User.PhoneNumber,
+                NationalCode = cmd.User.NationalCode,
+                Email = cmd.User.Email,
+                FirstName = cmd.User.FirstName,
+                LastName = cmd.User.LastName,
             };
-            var userId = await userService.AddGamerUser(userDto);
+            var userId = await userService.AddGamenetUser(userDto);
 
             var gamenetDto = new AddGamenetDto
             {
                 UserId = userId,
-                Name = cmd.Name,
-                Licence = cmd.Licence,
-                Address = cmd.Address,
-                LandLinePhone = cmd.LandLinePhone,
-                CityId = cmd.CityId,
-                Location = new LocationDto()
-                {
-                    Lat = cmd.Location.Lat,
-                    Long = cmd.Location.Long
-                },
+                Name = cmd.Gamenet.Name,
+                Licence = cmd.Gamenet.Licence,
+                LandLinePhone = cmd.Gamenet.LandLinePhone,
             };
             await gamenetService.Add(gamenetDto);
-            
-            var response = await userService.AddGamenetRole(userId);
-            await unitOfWork.Commit();
-            return response;
 
+            var response = await userService.AddGamenetRole(userId);
+            var jwt = tokenService.GenerateToken(response);
+
+            await unitOfWork.Commit();
+            return jwt;
         }
         catch (Exception e)
         {

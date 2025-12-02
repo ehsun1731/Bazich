@@ -1,3 +1,6 @@
+
+using BGame.Application.Gamenet.AddGamenet.Contracts;
+using BGame.Application.Gamenet.AddGamenet.Contracts.Commands;
 using BGame.Application.Gamers.AddGamer.Contracts;
 using BGame.Application.Gamers.AddGamer.Contracts.Commands;
 using BGame.RestApi.Config.BaseAPI;
@@ -24,7 +27,9 @@ public class UserController(
     DoesGamerEmailExistsQuery 
         doesGamerEmailExistsQuery,
     DoesGamerUserNameExistsQuery 
-        doesGamerUserNameExistsQuery)
+        doesGamerUserNameExistsQuery,
+    AddGamenetHandler
+        addGamenetHandler)
     : BaseApiController
 {
     [HttpPost("gamer")]
@@ -80,5 +85,13 @@ public class UserController(
         [FromQuery] string userName)
     {
         return await doesGamerUserNameExistsQuery.Execute(userName);
+    }
+
+    [HttpPost("gamenet")]
+    public async Task<IActionResult> AddGamenet(
+        [FromBody] AddGamenetHandlerCommand cmd)
+    {
+        var jwt = await addGamenetHandler.Handle(cmd);
+        return Ok(jwt);
     }
 }
