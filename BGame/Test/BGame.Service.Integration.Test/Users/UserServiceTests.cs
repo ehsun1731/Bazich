@@ -364,5 +364,29 @@ public class UserServiceTests : BusinessIntegrationTest
 
         await expected.Should().NotThrowAsync();
     }
-    
+
+    [Fact]
+    public async Task
+        CompleteProfile_change_isComplete_status_to_true_properly()
+    {
+        var user = new UserBuilder()
+            .WithIsCompleted(true)
+            .Build();
+        Save(user);
+
+        await _sut.CompleteProfile(user.Id);
+
+        var expected = await ReadContext.Set<User>().SingleAsync();
+        expected.IsComplete.Should().BeTrue();
+    }
+
+    [Theory]
+    [InlineData("fake-user-id")]
+    public async Task
+        CompleteProfile_throw_UserNotFoundException_when_userId_not_exists(string fakeUserId)
+    {
+        var expected = () => _sut.CompleteProfile(fakeUserId);
+
+        await expected.Should().ThrowExactlyAsync<UserNotFoundException>();
+    }
 }

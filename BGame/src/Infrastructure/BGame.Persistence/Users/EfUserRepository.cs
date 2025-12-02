@@ -63,5 +63,7 @@ public class EfUserRepository(EfDataContext context) : UserRepository
                 on user.Id equals gamer.UserId
             where !gamer.IsDeleted
             select user).AnyAsync();
-    
+
+    public async Task<User?> FindById(string id)
+        => await _users.FirstOrDefaultAsync(_ => _.Id == id);
 }

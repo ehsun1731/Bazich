@@ -17,4 +17,5 @@ public interface UserRepository : IRepository
     Task<User?> FindByIdAsGamer(string id);
     Task<bool> GamerUsernameExists(string username);
     Task<bool> GamerEmailExists(string email);
+    Task<User?> FindById(string id);
 }

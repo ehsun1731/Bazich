@@ -51,9 +51,9 @@ public class UserAppService(
         return user.Id;
     }
 
-    public async Task<BaseUserInformationDto> AddGamerRole(string userId)
+    public async Task<BaseUserInformationDto> AddGamerRole(string id)
     {
-        var user = await repository.FindByIdWithRoleDetails(userId);
+        var user = await repository.FindByIdWithRoleDetails(id);
         var gamerRole = await roleRepository.FindGamerRoleId();
 
         user!.Roles.Add(new UserRole
@@ -95,9 +95,9 @@ public class UserAppService(
         };
     }
 
-    public async Task<BaseUserInformationDto> AddGamenetRole(string userId)
+    public async Task<BaseUserInformationDto> AddGamenetRole(string id)
     {
-        var user = await repository.FindByIdWithRoleDetails(userId);
+        var user = await repository.FindByIdWithRoleDetails(id);
         var gamenetRole = await roleRepository.FindGamenetRole();
 
         user!.Roles.Add(item: new UserRole
@@ -148,6 +148,16 @@ public class UserAppService(
             user.UpdatedAt = dateTimeService.Now();
             await unitOfWork.Save();
         }
+    }
+
+    public async Task CompleteProfile(string id)
+    {
+        var user = await repository.FindById(id);
+        StopIfUserNotFound(user);
+
+        user.IsComplete = true;
+
+        await unitOfWork.Save();
     }
 
     private void StopIfPhoneNumberIsNotValid(string phoneNumber)

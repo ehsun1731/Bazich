@@ -115,4 +115,10 @@ public class UserBuilder
     {
         return _user;
     }
+
+    public UserBuilder WithIsCompleted(bool completed)
+    {
+        _user.IsComplete = completed;
+        return this;
+    }
 }

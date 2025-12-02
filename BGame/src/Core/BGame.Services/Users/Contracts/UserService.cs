@@ -8,8 +8,9 @@ namespace BGame.Services.Users.Contracts;
 public interface UserService : IService
 {
     Task<string> AddGamerUser(AddGamerUserDto dto);
-    Task<BaseUserInformationDto> AddGamerRole(string responseId);
+    Task<BaseUserInformationDto> AddGamerRole(string id);
     Task<FindUserResponseDto> FindByUsername(string username);
-    Task<BaseUserInformationDto> AddGamenetRole(string userId);
+    Task<BaseUserInformationDto> AddGamenetRole(string id);
     Task UpdateGamerUser(string userId, UpdateGamerUserDto dto);
+    Task CompleteProfile(string id);
 }
