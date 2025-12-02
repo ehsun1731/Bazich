@@ -492,7 +492,7 @@ public class UserServiceTests : BusinessIntegrationTest
         var expected = async () => await _sut.AddGamenetUser(dto);
 
         await expected.Should()
-            .ThrowExactlyAsync<GamenetPhoneNumberAlreadyExistsException>();
+            .ThrowExactlyAsync<PhoneNumberAlreadyExistsException>();
     }
     [Theory]
     [InlineData("3380435295")]
@@ -515,12 +515,12 @@ public class UserServiceTests : BusinessIntegrationTest
         var expected = async () => await _sut.AddGamenetUser(dto);
 
         await expected.Should()
-            .ThrowExactlyAsync<GamenetNationalCodeAlreadyExistsException>();
+            .ThrowExactlyAsync<NationalCodeAlreadyExistsException>();
     }
     [Theory]
     [InlineData("ehsans2vt@gmail.com")]
     public async Task
-        AddGamenetUser_throw_GamenetEmailAlreadyExistsException_when_email_already_exists(
+        AddGamenetUser_throw_EmailAlreadyExistsException_when_email_already_exists(
             string sameEmail)
     {
         var user = new UserBuilder()
@@ -538,7 +538,7 @@ public class UserServiceTests : BusinessIntegrationTest
         var expected = async () => await _sut.AddGamenetUser(dto);
 
         await expected.Should()
-            .ThrowExactlyAsync<GamenetEmailAlreadyExistsException>();
+            .ThrowExactlyAsync<EmailAlreadyExistsException>();
     }
     
 }

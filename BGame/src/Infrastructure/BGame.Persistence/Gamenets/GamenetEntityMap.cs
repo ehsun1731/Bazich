@@ -24,6 +24,10 @@ public class GamenetEntityMap : IEntityTypeConfiguration<Gamenet>
 
         builder.OwnsOne(_ => _.Direction, direction =>
         {
+            direction.Property(_ => _.IsActive)
+                .HasColumnName("Direction_IsActive")
+                .HasDefaultValue(false)
+                .IsRequired();
             direction.Property(_ => _.Address)
                 .HasColumnName("Direction_Address")
                 .HasMaxLength(255)

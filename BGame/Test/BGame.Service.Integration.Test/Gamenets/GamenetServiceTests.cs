@@ -110,7 +110,7 @@ public class GamenetServiceTests : BusinessIntegrationTest
     [InlineData("12-3456789")]
     [InlineData("1111111111")]
     [InlineData("1234567890")]
-    public async Task Add_should_throw_LandLicencePhoneIsNotValidException_if_phone_is_not_valid(string phone)
+    public async Task Add_should_throw_InvalidLandLinePhoneException_if_phone_is_not_valid(string phone)
     {
         var user = new UserBuilder().Build();
         Save(user);
@@ -122,7 +122,7 @@ public class GamenetServiceTests : BusinessIntegrationTest
         var result = async () => await _sut.Add(dto);
         
         await result.Should()
-            .ThrowExactlyAsync<LandLinePhoneIsNotValidException>();
+            .ThrowExactlyAsync<InvalidLandLinePhoneException>();
         
     }
 }

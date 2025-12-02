@@ -4,6 +4,6 @@ namespace BGame.Application.Gamenet.AddGamenet.Contracts.Commands;
 
 public class AddGamenetHandlerCommand
 {
-    [Required] public required AddGamenetUserCommand User { get; set; }
-    [Required] public required AddGamenetCommand Gamenet { get; set; }
+    [Required] public AddGamenetUserCommand User { get; set; } = default!;
+    [Required] public AddGamenetCommand Gamenet { get; set; } = default!;
 }

@@ -34,6 +34,7 @@ public class _202510081315_AddedGamenets_GamenetGamersTables : Migration
             .WithColumn("BigPoster").AsString(255).Nullable()
             .WithColumn("IsValid").AsBoolean().WithDefaultValue(false).Nullable()
             .WithColumn("IsDeleted").AsBoolean().WithDefaultValue(false).Nullable()
+            .WithColumn("Direction_IsActive").AsBoolean().WithDefaultValue(false).NotNullable()
             .WithColumn("Direction_Address").AsString(255).Nullable()
             .WithColumn("Direction_CityId").AsInt32().Nullable()
             .WithColumn("Coordinate_Latitude").AsDouble().WithDefaultValue(0.0).NotNullable()

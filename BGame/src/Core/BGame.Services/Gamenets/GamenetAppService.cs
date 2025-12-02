@@ -24,7 +24,6 @@ public class GamenetAppService(
         StopIfLicenceIsNotValid(dto.Licence);
         StopIfLandLinePhoneIsNotValid(dto.LandLinePhone);
         await StopIfLicenceIsAlreadyExists(dto.Licence);
-        
 
         var gamenet = new Gamenet
         {
@@ -40,7 +39,7 @@ public class GamenetAppService(
 
     private void StopIfLandLinePhoneIsNotValid(string LandLinePhone)
         => _ = !LandLinePhone.IsValidIrPhoneNumber()
-            ? throw new LandLinePhoneIsNotValidException()
+            ? throw new InvalidLandLinePhoneException()
             : true;
 
     private  void StopIfLicenceIsNotValid(string licence)                                                   
@@ -54,7 +53,7 @@ public class GamenetAppService(
             : true;
     
     private async Task StopIfLicenceIsAlreadyExists(string licence)
-        => _ = await repository.DoesLicenceExist(licence)
+        => _ = await repository.LicenceExists(licence)
             ? throw new LicenceIsAlreadyExistsException()
             : true;
 }

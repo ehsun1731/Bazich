@@ -4,8 +4,9 @@ namespace BGame.Services.Gamenets.Contracts.DTOs.Request;
 
 public class AddGamenetDto
 {
-     public required string UserId { get; set; }
-     [MaxLength(150)] public required string Name { get; set; } 
-     [MaxLength(100)] public required string Licence { get; set; } 
-     [MaxLength(50)] public required string LandLinePhone { get; set; }
+    public required string UserId { get; set; }
+    [Required, MaxLength(150)] public string Name { get; set; } = default!;
+    [Required, MaxLength(100)] public string Licence { get; set; } = default!;
+
+    [Required, MaxLength(50)] public string LandLinePhone { get; set; } = default!;
 }

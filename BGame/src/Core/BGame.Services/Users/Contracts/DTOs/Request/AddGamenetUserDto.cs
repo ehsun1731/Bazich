@@ -4,11 +4,16 @@ namespace BGame.Services.Users.Contracts.DTOs.Request;
 
 public class AddGamenetUserDto
 {
-    [MaxLength(255)] public required string Username { get; set; }
-    [MaxLength(128)] public required string Password { get; set; }
-    [MaxLength(20)] public required string PhoneNumber { get; set; }
-    [MaxLength(10)] public required string NationalCode { get; set; }
-    [MaxLength(255)] public required string Email { get; set; }
-    [MaxLength(100)] public required string FirstName { get; set; }
-    [MaxLength(100)] public required string LastName { get; set; }
+    [Required, MaxLength(255)] public string Username { get; set; } = default!;
+    [Required, MaxLength(128)] public string Password { get; set; } = default!;
+
+    [Required, MaxLength(20)] public string PhoneNumber { get; set; } = default!;
+
+    [Required, MaxLength(10)] public string NationalCode { get; set; } = default!;
+
+    [Required, MaxLength(255)] public string Email { get; set; } = default!;
+
+    [Required, MaxLength(100)] public string FirstName { get; set; } = default!;
+
+    [Required, MaxLength(100)] public string LastName { get; set; } = default!;
 }

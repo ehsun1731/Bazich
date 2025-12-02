@@ -30,8 +30,8 @@ public class EfUserRepository(EfDataContext context) : UserRepository
     public async Task<User?> FindByIdWithRoleDetails(string id)
         => await _users
             .Include(u => u.Roles)
-            .ThenInclude(_=>_.Role)
-            .FirstOrDefaultAsync(u => u.Id == id);
+            .ThenInclude(_ => _.Role)
+            .FirstOrDefaultAsync(u => !u.IsDeleted && u.Id == id);
 
     public async Task<User?> FindByUsernameWithRoles(string username)
         => await _users
@@ -40,7 +40,7 @@ public class EfUserRepository(EfDataContext context) : UserRepository
             .FirstOrDefaultAsync(u => u.Username == username);
 
     public async Task<bool> IdExists(string id)
-        => await _users.AnyAsync(_ => _.Id == id);
+        => await _users.AnyAsync(_ => !_.IsDeleted && _.Id == id);
 
     public async Task<User?> FindByIdAsGamer(string id)
         => await (from user in _users

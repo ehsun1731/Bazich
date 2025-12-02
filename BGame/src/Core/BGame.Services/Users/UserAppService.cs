@@ -184,15 +184,15 @@ public class UserAppService(
     
     private async Task StopIfGamenetPhoneNumberAlreadyExists(string phoneNumber)
         => _ = await repository.GamenetPhoneNumberExists(phoneNumber)
-            ? throw new GamenetPhoneNumberAlreadyExistsException()
+            ? throw new PhoneNumberAlreadyExistsException()
             : true;
     private async Task StopIfGamenetEmailAlreadyExists(string email)
         => _ = await repository.GamenetEmailExists(email)
-            ? throw new GamenetEmailAlreadyExistsException()
+            ? throw new EmailAlreadyExistsException()
             : true;
     private async Task StopIfGamenetNationalCodeIsAlreadyExists(string nationalCode)
         => _ = await repository.GamenetNationalCodeExists(nationalCode)
-            ? throw new GamenetNationalCodeAlreadyExistsException()
+            ? throw new NationalCodeAlreadyExistsException()
             : true;
     
 

@@ -6,5 +6,5 @@ namespace BGame.Services.Gamenets.Contracts;
 public interface GamenetRepository : IRepository
 {
     void Add(Gamenet gamenet);
-    Task<bool> DoesLicenceExist(string licence);
+    Task<bool> LicenceExists(string licence);
 }
