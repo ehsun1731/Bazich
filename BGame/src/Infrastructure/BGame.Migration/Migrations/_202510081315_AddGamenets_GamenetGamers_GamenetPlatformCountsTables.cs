@@ -36,8 +36,8 @@ public class _202510081315_AddedGamenets_GamenetGamersTables : Migration
             .WithColumn("IsDeleted").AsBoolean().WithDefaultValue(false).Nullable()
             .WithColumn("Direction_Address").AsString(255).Nullable()
             .WithColumn("Direction_CityId").AsInt32().Nullable()
-            .WithColumn("Coordinate_Latitude").AsDouble().WithDefault(0.0).NotNullable()
-            .WithColumn("Coordinate_Longitude").AsDouble().WithDefault(0.0).NotNullable();
+            .WithColumn("Coordinate_Latitude").AsDouble().WithDefaultValue(0.0).NotNullable()
+            .WithColumn("Coordinate_Longitude").AsDouble().WithDefaultValue(0.0).NotNullable();
     }
 
     private void CreateGamenetGamesTable()
