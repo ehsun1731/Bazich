@@ -2,10 +2,14 @@ using Autofac;
 using Autofac.Core;
 using BGame.Application.Gamers.AddGamer.Contracts;
 using BGame.Contracts;
+using BGame.Infrastructure.CurrentUsers;
+using BGame.Infrastructure.DateTimes.Services;
 using BGame.Infrastructure.Identity;
 using BGame.Infrastructure.Security;
 using BGame.Infrastructure.Storage;
 using BGame.Persistence.DataContext;
+using BGame.Services.Common.Interfaces.CurrentUsers;
+using BGame.Services.Common.Interfaces.DateTimes;
 using BGame.Services.Common.Interfaces.identity;
 using BGame.Services.Common.Interfaces.Security;
 using BGame.Services.Common.Interfaces.Storages;
@@ -51,6 +55,19 @@ public class DependencyInjectionModule : Module
         builder.RegisterType<TokenService>()
             .As<ITokenService>()
             .SingleInstance();
+        
+        
+        builder.RegisterType<CurrentUserAppService>()
+            .As<CurrentUserService>()
+            .SingleInstance();
+
+        builder.RegisterType<HttpContextAccessor>()
+            .As<IHttpContextAccessor>()
+            .SingleInstance();
+        
+        builder.RegisterType<DateTimeAppService>()
+            .As<DateTimeService>()
+            .InstancePerLifetimeScope();
         
         builder.RegisterType<JwtSettings>()
             .AsSelf()

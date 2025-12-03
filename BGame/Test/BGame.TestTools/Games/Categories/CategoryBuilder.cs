@@ -20,6 +20,12 @@ public class CategoryBuilder
         return this;
     }
 
+    public CategoryBuilder WithTitle(string title)
+    {
+        _category.Title = title;
+        return this;
+    }
+
     public Category Build()
     {
         return _category;
