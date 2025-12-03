@@ -9,4 +9,5 @@ public interface PlatformRepository : IRepository
     Task<bool> ExistsByTitle(string title);
     Task<bool> IdExists(int platformId);
     Task<bool> AllIdsExists(List<int> platformIds);
+    Task<bool> AllIdsAsGamenetExists(List<int> platformIds);
 }

@@ -69,7 +69,7 @@ public class GamenetAppService(
     }
 
     private async Task StopIfSomePlatformIdsNotFound(List<int> platformIds)
-        => _ = !await platformRepository.AllIdsExists(platformIds)
+        => _ = !await platformRepository.AllIdsAsGamenetExists(platformIds)
             ? throw new SomePlatformsNotFoundException()
             : true;
 

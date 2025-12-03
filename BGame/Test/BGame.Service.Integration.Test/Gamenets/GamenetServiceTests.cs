@@ -231,6 +231,36 @@ public class GamenetServiceTests : BusinessIntegrationTest
 
 
     }
+    [Fact]
+    public async Task 
+        CompleteProfile_throw_SomePlatformsNotFoundException_when_one_or_more_platform_is_not_for_gamenet()
+    {
+        var userId = Guid.NewGuid().ToString();
+        var gamenet = new GamenetBuilder()
+            .WithUserId(userId)
+            .Build();
+        Save(gamenet);
+        var platform = new PlatformBuilder()
+            .WithForGamer(true)
+            .WithForGamenet(false)
+            .Build();
+        Save(platform);
+        var province = new ProvinceBuilder().Build();
+        Save(province);
+        var city = new CityBuilder()
+            .WithProvinceId(province.Id)
+            .Build();
+        Save(city);
+        var dto = CreateCompleteGamenetProfileDto(
+            cityId: city.Id,
+            platform.Id);
+         
+        var result = () => _sut.CompleteProfile(userId, dto);
+
+        await result.Should().ThrowExactlyAsync<SomePlatformsNotFoundException>();
+
+
+    }
     
     private CompleteGamenetProfileDto CreateCompleteGamenetProfileDto(
         int cityId = 1,
