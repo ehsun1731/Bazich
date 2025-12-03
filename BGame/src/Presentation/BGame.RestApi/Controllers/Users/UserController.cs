@@ -7,6 +7,7 @@ using BGame.RestApi.Config.BaseAPI;
 using BGame.Services.Users.Contracts;
 using BGame.Services.Users.Contracts.DTOs.Query;
 using BGame.Services.Users.Contracts.Queries;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BGame.RestApi.Controllers.Users;
@@ -32,10 +33,20 @@ public class UserController(
         addGamenetHandler)
     : BaseApiController
 {
+    [AllowAnonymous]
     [HttpPost("gamer")]
     public async Task<IActionResult> RegisterGamer([FromBody] AddGamerHandlerCommand cmd)
     {
         var jwt = await addGamerHandler.Handle(cmd);
+        return Ok(jwt);
+    }
+
+    [AllowAnonymous]
+    [HttpPost("gamenet")]
+    public async Task<IActionResult> AddGamenet(
+        [FromBody] AddGamenetHandlerCommand cmd)
+    {
+        var jwt = await addGamenetHandler.Handle(cmd);
         return Ok(jwt);
     }
     
@@ -85,13 +96,5 @@ public class UserController(
         [FromQuery] string userName)
     {
         return await doesGamerUserNameExistsQuery.Execute(userName);
-    }
-
-    [HttpPost("gamenet")]
-    public async Task<IActionResult> AddGamenet(
-        [FromBody] AddGamenetHandlerCommand cmd)
-    {
-        var jwt = await addGamenetHandler.Handle(cmd);
-        return Ok(jwt);
     }
 }

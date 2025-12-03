@@ -11,28 +11,34 @@ using Microsoft.AspNetCore.Mvc;
 namespace BGame.RestApi.Controllers.Gamers;
 
 public class GamerController(
-    CurrentUserService  currentUserService,
+    CurrentUserService currentUserService,
     UpdateGamerProfileHandler updateGamerProfileHandler,
     GetGamerInfoQuery getGamerInfoQuery,
-    CompleteGamerProfileHandler  completeGamerProfileHandler) 
+    CompleteGamerProfileHandler completeGamerProfileHandler)
     : BaseApiController
 {
     [HttpPatch("info")]
-    public async Task UpdateGamerProfile(
-        string userId,
+    public async Task UpdateGamerProfile([
+            FromBody]
         UpdateGamerProfileCommand command)
-        => await updateGamerProfileHandler.Handle(userId, command);
+    {
+        var userId = currentUserService.UserId;
+        await updateGamerProfileHandler.Handle(userId!, command);
+    }
 
     [HttpPatch("basic-info")]
-    public async Task CompleteProfile(CompleteGamerProfileHandlerCommand command)
+    public async Task CompleteProfile(
+        CompleteGamerProfileHandlerCommand command)
     {
         var userId = currentUserService.UserId;
         await completeGamerProfileHandler.Handle(userId!, command);
     }
-    
-    
-    [HttpGet]
-    public async Task<GetGamerInfoQueryDto?> GetGamerInfoQuery(string gamerId)
-        => await getGamerInfoQuery.Execute(gamerId);
 
+
+    [HttpGet("info")]
+    public async Task<GetGamerInfoQueryDto?> GetGamerInfoQuery()
+    {
+        var userId = currentUserService.UserId!;
+        return await getGamerInfoQuery.Execute(userId);
+    }
 }

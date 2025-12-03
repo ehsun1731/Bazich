@@ -9,38 +9,39 @@ using BGame.Services.Common.Interfaces.Security;
 using BGame.Services.Users.Contracts;
 using BGame.Services.Users.Contracts.DTOs.Request;
 using BGame.Services.Users.Contracts.DTOs.Response;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BGame.RestApi.Controllers.Authentications;
-
 
 [NoRouteSuffix]
 public class AuthenticationController(
     UserService service,
     IIdentityService passwordHasher,
     ITokenService tokenService
-  ) : BaseApiController
+) : BaseApiController
 {
+    [AllowAnonymous]
     [HttpPost("login")]
-        public async Task<IActionResult> Login(LoginRequestDto dto)
+    public async Task<IActionResult> Login(LoginRequestDto dto)
+    {
+        var user = await service.FindByUsername(dto.Username);
+        if (user.IsExist && passwordHasher.VerifyPassword(user.Password!,
+                dto.Password))
         {
-            var user = await service.FindByUsername(dto.Username);
-            if (user.IsExist && passwordHasher.VerifyPassword(user.Password!,
-                    dto.Password))
+            return Ok(tokenService.GenerateToken(new BaseUserInformationDto
             {
-                return Ok(tokenService.GenerateToken(new BaseUserInformationDto
-                {
-                    Username = dto.Username,
-                    FirstName = user.FirstName,
-                    LastName = user.LastName,
-                    PhoneNumber = user.PhoneNumber!,
-                    Roles = user.Roles,
-                    Id = user.UserId!
-                }));
-            }
-            else
-            {
-                return Unauthorized();
-            }
+                Username = dto.Username,
+                FirstName = user.FirstName,
+                LastName = user.LastName,
+                PhoneNumber = user.PhoneNumber!,
+                Roles = user.Roles,
+                Id = user.UserId!
+            }));
         }
+        else
+        {
+            return Unauthorized();
+        }
+    }
 }

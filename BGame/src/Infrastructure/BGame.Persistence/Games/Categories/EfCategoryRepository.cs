@@ -12,4 +12,11 @@ public class EfCategoryRepository(EfDataContext context) : CategoryRepository
     public async Task<bool> AllIdsExists(List<int> categoryIds)
         => await _categories.Where(_ =>
             categoryIds.Contains(_.Id)).CountAsync() == categoryIds.Count;
+
+    public void Add(Category category)
+        => _categories.Add(category);
+
+    public Task<bool> TitleExists(string title)
+        => _categories.AnyAsync(_ =>
+            _.Title.ToLower().Trim() == title.ToLower().Trim());
 }

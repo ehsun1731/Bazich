@@ -45,7 +45,6 @@ public class AddGamenetHandlerTests
         var hashedPassword = "hashed-pass";
         var userId = "UID123";
         var jwt = "jwt-token";
-
         var cmd = new AddGamenetHandlerCommand
         {
             User = new AddGamenetUserCommand
@@ -65,7 +64,6 @@ public class AddGamenetHandlerTests
                 LandLinePhone = "07132220000"
             }
         };
-
         var baseInfo = new BaseUserInformationDto
         {
             Id = userId,
@@ -76,10 +74,8 @@ public class AddGamenetHandlerTests
             Email = cmd.User.Email,
             Roles = new List<string> { "Gamenet" }
         };
-
         _identityServiceMock.Setup(x => x.HashPassword(cmd.User.Password))
             .Returns(hashedPassword);
-        
         _userServiceMock.Setup(x => x.AddGamenetUser(It.Is<AddGamenetUserDto>(_ =>
                 _.Username == cmd.User.Username &&
                 _.Password == hashedPassword &&
@@ -89,7 +85,6 @@ public class AddGamenetHandlerTests
                 _.PhoneNumber == cmd.User.PhoneNumber &&
                 _.NationalCode == cmd.User.NationalCode)))
             .ReturnsAsync(userId);
-
         _gamenetServiceMock.Setup(x =>
                 x.Add(It.Is<AddGamenetDto>(_ =>
                     _.UserId == userId &&
@@ -97,10 +92,8 @@ public class AddGamenetHandlerTests
                     _.Licence == cmd.Gamenet.Licence &&
                     _.LandLinePhone == cmd.Gamenet.LandLinePhone)))
             .Returns(Task.CompletedTask);
-
         _userServiceMock.Setup(x => x.AddGamenetRole(userId))
             .ReturnsAsync(baseInfo);
-
         _tokenServiceMock.Setup(x =>
                 x.GenerateToken(It.Is<BaseUserInformationDto>(_ =>
                     _.Id == baseInfo.Id &&
@@ -117,12 +110,29 @@ public class AddGamenetHandlerTests
 
         // Assert
         result.Should().Be(jwt);
-
         _unitOfWorkMock.Verify(x => x.Begin(), Times.Once);
         _identityServiceMock.Verify(x => x.HashPassword(cmd.User.Password), Times.Once);
-        _userServiceMock.Verify(x => x.AddGamenetUser(It.IsAny<AddGamenetUserDto>()), Times.Once);
-        _gamenetServiceMock.Verify(x => x.Add(It.IsAny<AddGamenetDto>()), Times.Once);
-        _tokenServiceMock.Verify(x => x.GenerateToken(It.IsAny<BaseUserInformationDto>()), Times.Once);
+        _userServiceMock.Verify(x => x.AddGamenetUser(It.Is<AddGamenetUserDto>(_ =>
+            _.Username == cmd.User.Username &&
+            _.Password == hashedPassword &&
+            _.Email == cmd.User.Email &&
+            _.FirstName == cmd.User.FirstName &&
+            _.LastName == cmd.User.LastName &&
+            _.PhoneNumber == cmd.User.PhoneNumber &&
+            _.NationalCode == cmd.User.NationalCode)), Times.Once);
+        _gamenetServiceMock.Verify(x => x.Add(It.Is<AddGamenetDto>(_ =>
+            _.UserId == userId &&
+            _.Name == cmd.Gamenet.Name &&
+            _.Licence == cmd.Gamenet.Licence &&
+            _.LandLinePhone == cmd.Gamenet.LandLinePhone)), Times.Once);
+        _tokenServiceMock.Verify(x => x.GenerateToken(It.Is<BaseUserInformationDto>(_ =>
+            _.Id == baseInfo.Id &&
+            _.FirstName == baseInfo.FirstName &&
+            _.LastName == baseInfo.LastName &&
+            _.Email == baseInfo.Email &&
+            _.Username == baseInfo.Username &&
+            _.PhoneNumber == baseInfo.PhoneNumber &&
+            _.Roles.All(r => baseInfo.Roles.Contains(r)))), Times.Once);
         _unitOfWorkMock.Verify(x => x.Commit(), Times.Once);
         _unitOfWorkMock.Verify(x => x.Rollback(), Times.Never);
     }
