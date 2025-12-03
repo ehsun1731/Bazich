@@ -4,6 +4,7 @@ using BGame.Entities.Users;
 using BGame.Entities.Users.Roles;
 using BGame.Persistence.DataContext;
 using BGame.Services.Users.Contracts;
+using BGame.Services.Users.Contracts.DTOs.Response;
 using Microsoft.EntityFrameworkCore;
 
 namespace BGame.Persistence.Users;
@@ -91,4 +92,13 @@ public class EfUserRepository(EfDataContext context) : UserRepository
                 on user.Id equals gamenet.UserId
             where !gamenet.IsDeleted
             select user).AnyAsync();
+
+    public async Task<ProfileCompletedDto> ProfileCompleted(string userId)
+    => await context.Set<User>()
+        .Where(_ => _.Id == userId)
+        .Select(user => new ProfileCompletedDto()
+        {
+            Completed = user.IsComplete
+        })
+        .FirstAsync();
 }

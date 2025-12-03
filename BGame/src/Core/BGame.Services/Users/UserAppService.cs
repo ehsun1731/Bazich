@@ -191,7 +191,18 @@ public class UserAppService(
 
         return gamenetUser.Id;
     }
-    
+
+    public async Task<ProfileCompletedDto> ProfileCompleted(string userId)
+    {
+        await StopIfUserIdNotFound(userId);
+       return await repository.ProfileCompleted(userId);
+    }
+
+    private async Task StopIfUserIdNotFound(string userId)
+        => _ = !await repository.IdExists(userId)
+            ? throw new UserNotFoundException()
+            : true;
+
     private async Task StopIfGamenetPhoneNumberAlreadyExists(string phoneNumber)
         => _ = await repository.GamenetPhoneNumberExists(phoneNumber)
             ? throw new PhoneNumberAlreadyExistsException()

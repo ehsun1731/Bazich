@@ -565,5 +565,25 @@ public class UserServiceTests : BusinessIntegrationTest
         await expected.Should()
             .ThrowExactlyAsync<EmailAlreadyExistsException>();
     }
+    [Fact]
+    public async Task Execute_should_return_isComplete_properly()
+    {
+        var user = new UserBuilder()
+            .Build();
+        Save(user);
+
+        var expected = await _sut.ProfileCompleted(user.Id);
+
+        expected.Completed.Should().Be(user.IsComplete);
+    }
+
+    [Theory]
+    [InlineData("fake-user-id")]
+    public async Task Execute_should_throw_UserNotFoundException_if_user_not_found(string fakeUserId)
+    {
+        var result = async () => await _sut.ProfileCompleted(fakeUserId);
+
+        await result.Should().ThrowExactlyAsync<UserNotFoundException>();
+    }
     
 }
