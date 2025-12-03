@@ -1,5 +1,6 @@
 using BGame.Entities.Games;
 using BGame.Persistence.DataContext;
+using BGame.Services.Common.Tools.StringsAndIntegers.StringNormalizer;
 using BGame.Services.Games.Contracts;
 using Microsoft.EntityFrameworkCore;
 
@@ -25,5 +26,11 @@ public class EfGameRepository(EfDataContext context) : GameRepository
 
 
     public Task<bool> ExistsByTitle(string title)
-        => _games.AnyAsync(game => game.Title == title);
+    {
+        title = title.NormalizeForCompare();
+
+        return _games.AnyAsync(game =>
+            game.Title.Trim().ToLower() == title
+        );
+    }
 }
