@@ -1,10 +1,16 @@
 using BGame.Entities.Gamenets;
 using BGame.Services.Gamenets;
 using BGame.Services.Gamenets.Contracts;
+using BGame.Services.Gamenets.Contracts.DTOs.Request;
 using BGame.Services.Gamenets.Exceptions;
+using BGame.Services.Games.Platforms.Exceptions;
+using BGame.Services.Locations.Cities.Exceptions;
 using BGame.Services.Users.Exceptions;
 using BGame.TestTools.Gamenets;
+using BGame.TestTools.Games.Platforms;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
+using BGame.TestTools.Locations.Cities;
+using BGame.TestTools.Locations.Provinces;
 using BGame.TestTools.Users;
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
@@ -125,4 +131,126 @@ public class GamenetServiceTests : BusinessIntegrationTest
             .ThrowExactlyAsync<InvalidLandLinePhoneException>();
         
     }
+
+    [Fact]
+    public async Task CompleteProfile_should_update_gamenet_profile_properly()
+    {
+        var userId = Guid.NewGuid().ToString();
+        var gamenet = new GamenetBuilder()
+            .WithUserId(userId)
+            .Build();
+        Save(gamenet);
+        var dto = CreateCompleteGamenetProfileDto();
+        
+        await _sut.CompleteProfile(userId, dto);
+        
+        var expected = await ReadContext.Set<Gamenet>()
+            .Include(_=>_.Platforms)
+            .SingleAsync();
+
+        expected.Id.Should().Be(gamenet.Id);
+        expected.UserId.Should().Be(userId);
+        expected.Name.Should().Be(gamenet.Name);
+        expected.Licence.Should().Be(gamenet.Licence);
+        expected.Xp.Should().Be(gamenet.Xp);
+        expected.Rank.Should().Be(gamenet.Rank);
+        expected.Description.Should().Be(gamenet.Description);
+        expected.LandLinePhone.Should().Be(gamenet.LandLinePhone);
+        expected.BigPoster.Should().Be(gamenet.BigPoster);
+        expected.IsValid.Should().Be(gamenet.IsValid);
+        expected.IsDeleted.Should().Be(gamenet.IsDeleted);
+        expected.Direction.Address.Should().Be(dto.Address);
+        expected.Direction.CityId.Should().Be(dto.CityId);
+        
+        expected.Platforms.Should().HaveCount(1);
+        var platform = expected.Platforms.Single();
+        platform.PlatformId.Should().Be(dto.PlatformsCount[0].PlatformId);
+        platform.SlotCount.Should().Be(dto.PlatformsCount[0].Count);
+        platform.GamenetId.Should().Be(gamenet.Id);
+   }
+    [Theory]
+    [InlineData("fakeId")]
+    public async Task CompleteProfile_throw_GamenetNotFoundException_when_gamenet_not_found(
+        string userId)
+    {
+        var dto = CreateCompleteGamenetProfileDto();
+
+        var actual = () =>  _sut.CompleteProfile(userId, dto);
+
+        await actual.Should().ThrowExactlyAsync<GamenetNotFoundException>();
+    }
+    [Theory]
+    [InlineData(-1)]
+    public async Task CompleteProfile_throw_CityNotFoundException_when_city_not_found(
+        int cityId)
+    {
+        var userId = Guid.NewGuid().ToString();
+        var gamenet = new GamenetBuilder()
+            .WithUserId(userId)
+            .Build();
+        Save(gamenet);
+        var dto = CreateCompleteGamenetProfileDto(cityId);
+
+        var actual = () => _sut.CompleteProfile(userId, dto);
+
+        await actual.Should().ThrowExactlyAsync<CityNotFoundException>();
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    public async Task CompleteProfile_throw_SomePlatformsNotFoundException_when_one_or_more_platform_not_found(
+        int fakePlatformId)
+    {
+        var userId = Guid.NewGuid().ToString();
+        var gamenet = new GamenetBuilder()
+            .WithUserId(userId)
+            .Build();
+        Save(gamenet);
+        var platform = new PlatformBuilder().Build();
+        Save(platform);
+        var province = new ProvinceBuilder().Build();
+        Save(province);
+        var city = new CityBuilder()
+            .WithProvinceId(province.Id)
+            .Build();
+        Save(city);
+        var dto = CreateCompleteGamenetProfileDto(
+            cityId: city.Id,
+            platform.Id,
+            fakePlatformId);
+         
+        var result = () => _sut.CompleteProfile(userId, dto);
+
+        await result.Should().ThrowExactlyAsync<SomePlatformsNotFoundException>();
+
+
+    }
+    
+    private CompleteGamenetProfileDto CreateCompleteGamenetProfileDto(
+        int cityId = 1,
+        params int[] platformIds)
+    {
+        var platforms = (platformIds != null && platformIds.Any())
+            ? platformIds
+            : new[] { 1 };
+
+        return new CompleteGamenetProfileDto
+        {
+            Address = "golestan town",
+            CityId = cityId,
+            Coordinate = new CompleteGamenetProfileCoordinateDto
+            {
+                Lat = 1,
+                Long = 1
+            },
+            PlatformsCount = platforms.Select(id =>
+                new CompleteGamenetProfilePlatformsCountDto
+                {
+                    PlatformId = id,
+                    Count = 1
+                }).ToList()
+        };
+    }
+    
+    
 }
