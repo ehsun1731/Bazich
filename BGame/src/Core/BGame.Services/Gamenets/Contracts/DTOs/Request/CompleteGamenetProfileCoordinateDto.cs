@@ -1,9 +1,10 @@
+using System.ComponentModel.DataAnnotations;
 using BGame.Entities.Gamenets;
 
 namespace BGame.Services.Gamenets.Contracts.DTOs.Request;
 
 public class CompleteGamenetProfileCoordinateDto
 {
-    public required double Lat { get; set; }
-    public required double Long { get; set; }
+    [Required] public double Lat { get; set; }
+    [Required] public double Long { get; set; }
 }

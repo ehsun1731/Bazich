@@ -18,9 +18,8 @@ public class EfGamenetRepository(
         => _gamenets.AnyAsync(gamenet =>
             !gamenet.IsDeleted && gamenet.Licence == licence);
 
-    public async Task<Gamenet?> FindByUserIdWithPlatforms(string userId)
-    => await _gamenets
-        .Include(_ => _.Platforms)
-        .FirstOrDefaultAsync(_ => _.UserId == userId && !_.IsDeleted);
+    public async Task<Gamenet?> FindByUserId(string userId)
+    => await _gamenets.FirstOrDefaultAsync(_ =>
+        _.UserId == userId && !_.IsDeleted);
     
 }

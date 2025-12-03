@@ -6,9 +6,14 @@ namespace BGame.Services.Gamenets.Contracts.DTOs.Request;
 
 public class CompleteGamenetProfileDto
 {
-    [Required, MaxLength(255)] public required string Address { get; set; }
-    [Required] public required int CityId { get; set; }
-    [Required] public required CompleteGamenetProfileCoordinateDto Coordinate { get; set; }
-    [Required ,MinLength(1)] public required List<CompleteGamenetProfilePlatformsCountDto> PlatformsCount { get; set; } = [];
+    [Required, MaxLength(255)] 
+    public string Address { get; set; } = default!;
+    [Required] 
+    public  int CityId { get; set; }
+
+    [Required]
+    public CompleteGamenetProfileCoordinateDto Coordinate { get; set; } = default!;
+    [Required ,MinLength(1)]
+    public List<CompleteGamenetProfilePlatformsCountDto> PlatformsCount { get; set; } = [];
  
 }

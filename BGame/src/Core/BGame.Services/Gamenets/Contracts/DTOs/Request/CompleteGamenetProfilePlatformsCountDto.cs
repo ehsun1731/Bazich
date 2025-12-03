@@ -1,7 +1,9 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace BGame.Services.Gamenets.Contracts.DTOs.Request;
 
 public class CompleteGamenetProfilePlatformsCountDto
 {
-    public int PlatformId { get; set; }
-    public int Count { get; set; }
+    [Required] public int PlatformId { get; set; }
+    [Required] public int Count { get; set; }
 }

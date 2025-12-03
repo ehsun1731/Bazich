@@ -21,5 +21,6 @@ public class EfPlatformRepository (
 
     public async Task<bool> AllIdsExists(List<int> platformIds)
         => await _platforms.Where(_ =>
-            platformIds.Contains(_.Id)).CountAsync() == platformIds.Count;
+               platformIds.Contains(_.Id) &&
+               _.ForGamer).CountAsync() == platformIds.Count;
 }

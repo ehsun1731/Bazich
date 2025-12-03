@@ -1,5 +1,5 @@
+using System.Reflection.Metadata.Ecma335;
 using BGame.Entities.Gamenets;
-using BGame.Services.Gamenets;
 using BGame.Services.Gamenets.Contracts;
 using BGame.Services.Gamenets.Contracts.DTOs.Request;
 using BGame.Services.Gamenets.Exceptions;
@@ -136,18 +136,25 @@ public class GamenetServiceTests : BusinessIntegrationTest
     public async Task CompleteProfile_should_update_gamenet_profile_properly()
     {
         var userId = Guid.NewGuid().ToString();
+        var platform = new PlatformBuilder().Build();
+        Save(platform);
+        var province = new ProvinceBuilder().Build();
+        Save(province);
+        var city = new CityBuilder()
+            .WithProvinceId(province.Id)
+            .Build();
+        Save(city);
         var gamenet = new GamenetBuilder()
             .WithUserId(userId)
             .Build();
         Save(gamenet);
-        var dto = CreateCompleteGamenetProfileDto();
+        var dto = CreateCompleteGamenetProfileDto(cityId: city.Id,platform.Id);
         
         await _sut.CompleteProfile(userId, dto);
         
         var expected = await ReadContext.Set<Gamenet>()
             .Include(_=>_.Platforms)
             .SingleAsync();
-
         expected.Id.Should().Be(gamenet.Id);
         expected.UserId.Should().Be(userId);
         expected.Name.Should().Be(gamenet.Name);
@@ -161,12 +168,11 @@ public class GamenetServiceTests : BusinessIntegrationTest
         expected.IsDeleted.Should().Be(gamenet.IsDeleted);
         expected.Direction.Address.Should().Be(dto.Address);
         expected.Direction.CityId.Should().Be(dto.CityId);
-        
         expected.Platforms.Should().HaveCount(1);
-        var platform = expected.Platforms.Single();
-        platform.PlatformId.Should().Be(dto.PlatformsCount[0].PlatformId);
-        platform.SlotCount.Should().Be(dto.PlatformsCount[0].Count);
-        platform.GamenetId.Should().Be(gamenet.Id);
+        var expectedPlatform = expected.Platforms.Single();
+        expectedPlatform.PlatformId.Should().Be(dto.PlatformsCount[0].PlatformId);
+        expectedPlatform.SlotCount.Should().Be(dto.PlatformsCount[0].Count);
+        expectedPlatform.GamenetId.Should().Be(gamenet.Id);
    }
     [Theory]
     [InlineData("fakeId")]
@@ -230,11 +236,7 @@ public class GamenetServiceTests : BusinessIntegrationTest
         int cityId = 1,
         params int[] platformIds)
     {
-        var platforms = (platformIds != null && platformIds.Any())
-            ? platformIds
-            : new[] { 1 };
-
-        return new CompleteGamenetProfileDto
+       return new CompleteGamenetProfileDto
         {
             Address = "golestan town",
             CityId = cityId,
@@ -243,7 +245,7 @@ public class GamenetServiceTests : BusinessIntegrationTest
                 Lat = 1,
                 Long = 1
             },
-            PlatformsCount = platforms.Select(id =>
+            PlatformsCount = platformIds.Select(id =>
                 new CompleteGamenetProfilePlatformsCountDto
                 {
                     PlatformId = id,

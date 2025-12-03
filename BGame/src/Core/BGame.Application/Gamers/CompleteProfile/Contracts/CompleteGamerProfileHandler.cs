@@ -5,5 +5,5 @@ namespace BGame.Application.Gamers.CompleteProfile.Contracts;
 
 public interface CompleteGamerProfileHandler : IService
 {
-    Task Handle(string userId, CompleteGamenetProfileHandlerCommand command);
+    Task Handle(string userId, CompleteGamerProfileHandlerCommand command);
 }

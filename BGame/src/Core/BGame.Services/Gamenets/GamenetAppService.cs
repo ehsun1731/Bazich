@@ -45,20 +45,17 @@ public class GamenetAppService(
 
     public async Task CompleteProfile(string userId, CompleteGamenetProfileDto dto)
     {
-        var gamenet = await repository.FindByUserIdWithPlatforms(userId);
+        var gamenet = await repository.FindByUserId(userId);
         StopIfGamenetNotFound(gamenet);
         await StopIfCityIdNotFound(dto.CityId);
+        var platforms = dto.PlatformsCount.Distinct().ToList();
+        await StopIfSomePlatformIdsNotFound(platforms.Select(_=>_.PlatformId).ToList());
         
-        var platformIds = dto.PlatformsCount.Select(_=>_.PlatformId).Distinct().ToList();
-        await StopIfSomePlatformIdsNotFound(platformIds);
-        var platformCount = dto.PlatformsCount.Distinct().ToList();
-        
-
         gamenet!.Direction.Address = dto.Address;
         gamenet.Direction.CityId = dto.CityId;
         gamenet.Direction.Coordinate.Latitude = dto.Coordinate.Lat;
         gamenet.Direction.Coordinate.Longitude = dto.Coordinate.Long;
-        gamenet.Platforms = platformCount
+        gamenet.Platforms = platforms
             .Select(p => new GamenetPlatformCount
             {
                 Gamenet = gamenet,
@@ -83,8 +80,7 @@ public class GamenetAppService(
     
 
     private void StopIfGamenetNotFound(Gamenet? gamenet)
-        => _ = gamenet ??
-               throw new GamenetNotFoundException();
+        => _ = gamenet ?? throw new GamenetNotFoundException();
     
 
     private void StopIfLandLinePhoneIsNotValid(string LandLinePhone)
