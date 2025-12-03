@@ -26,7 +26,7 @@ public class RoleBuilder
         _role.UserRoles = userIds.Select(_ => new UserRole()
         {
             UserId = _
-        }).ToList();
+        }).ToHashSet();
         return this;
     }
 

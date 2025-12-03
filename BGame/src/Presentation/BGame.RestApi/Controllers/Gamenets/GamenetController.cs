@@ -13,7 +13,7 @@ public class GamenetController(
     CurrentUserService  currentUserService)
     : BaseApiController
 {
-    [HttpPatch]
+    [HttpPatch("basic-info")]
     public async Task CompleteGamenetProfile(CompleteGamenetProfileCommand cmd)
     {
         var userId = currentUserService.UserId;

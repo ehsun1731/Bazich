@@ -34,6 +34,7 @@ public class CompleteGamenetProfileCommandHandler(
             };
             await gamenetService.CompleteProfile(userId, dto);
             await userService.CompleteProfile(userId);
+            
             await unitOfWork.Commit();
         }
         catch (Exception e)

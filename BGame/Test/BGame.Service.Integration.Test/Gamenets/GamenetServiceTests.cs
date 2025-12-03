@@ -7,6 +7,7 @@ using BGame.Services.Games.Platforms.Exceptions;
 using BGame.Services.Locations.Cities.Exceptions;
 using BGame.Services.Users.Exceptions;
 using BGame.TestTools.Gamenets;
+using BGame.TestTools.Gamenets.DTOs;
 using BGame.TestTools.Games.Platforms;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
 using BGame.TestTools.Locations.Cities;
@@ -148,7 +149,13 @@ public class GamenetServiceTests : BusinessIntegrationTest
             .WithUserId(userId)
             .Build();
         Save(gamenet);
-        var dto = CreateCompleteGamenetProfileDto(cityId: city.Id,platform.Id);
+        var dto = new CompleteGamenetProfileDtoBuilder()
+            .WithCityId(city.Id)
+            .WithPlatformsAndCounts(new List<int>()
+            {
+                platform.Id
+            })
+            .Build();
         
         await _sut.CompleteProfile(userId, dto);
         
@@ -174,12 +181,44 @@ public class GamenetServiceTests : BusinessIntegrationTest
         expectedPlatform.SlotCount.Should().Be(dto.PlatformsCount[0].Count);
         expectedPlatform.GamenetId.Should().Be(gamenet.Id);
    }
+
+    [Fact]
+    public async Task
+        CompleteProfile_throw_PlatformCountHasConflictingException_when_list_has_tow_same_platform_id()
+    {
+        var dto = new CompleteGamenetProfileDtoBuilder()
+            .WithPlatformsAndCounts(new List<int>() { 1, 1 })
+            .Build();
+        
+        var actual = () =>  _sut.CompleteProfile("userId", dto);
+
+        await actual.Should().ThrowExactlyAsync<PlatformCountHasConflictingException>();
+    }
+
+    [Theory]
+    [InlineData(90.1,180)]
+    [InlineData(90,180.1)]
+    [InlineData(-90.1,-180)]
+    [InlineData(-90,-180.1)]
+    public async Task
+        CompleteProfile_throw_InvalidCoordinateException_when_coordinate_lat_or_long_is_invalid(
+            double lat, double lng)
+    {
+        var dto = new CompleteGamenetProfileDtoBuilder()
+            .WithCoordinate(lat,lng)
+            .Build();
+        
+        var actual = () =>  _sut.CompleteProfile("userId", dto);
+
+        await actual.Should().ThrowExactlyAsync<InvalidCoordinateException>();
+    }
+    
     [Theory]
     [InlineData("fakeId")]
     public async Task CompleteProfile_throw_GamenetNotFoundException_when_gamenet_not_found(
         string userId)
     {
-        var dto = CreateCompleteGamenetProfileDto();
+        var dto = new CompleteGamenetProfileDtoBuilder().Build();
 
         var actual = () =>  _sut.CompleteProfile(userId, dto);
 
@@ -195,7 +234,9 @@ public class GamenetServiceTests : BusinessIntegrationTest
             .WithUserId(userId)
             .Build();
         Save(gamenet);
-        var dto = CreateCompleteGamenetProfileDto(cityId);
+        var dto = new CompleteGamenetProfileDtoBuilder()
+            .WithCityId(cityId)
+            .Build();
 
         var actual = () => _sut.CompleteProfile(userId, dto);
 
@@ -220,10 +261,14 @@ public class GamenetServiceTests : BusinessIntegrationTest
             .WithProvinceId(province.Id)
             .Build();
         Save(city);
-        var dto = CreateCompleteGamenetProfileDto(
-            cityId: city.Id,
-            platform.Id,
-            fakePlatformId);
+        var dto = new CompleteGamenetProfileDtoBuilder()
+            .WithCityId(city.Id)
+            .WithPlatformsAndCounts(new List<int>()
+            {
+                fakePlatformId,
+                platform.Id
+            })
+            .Build();
          
         var result = () => _sut.CompleteProfile(userId, dto);
 
@@ -251,9 +296,13 @@ public class GamenetServiceTests : BusinessIntegrationTest
             .WithProvinceId(province.Id)
             .Build();
         Save(city);
-        var dto = CreateCompleteGamenetProfileDto(
-            cityId: city.Id,
-            platform.Id);
+        var dto = new CompleteGamenetProfileDtoBuilder()
+            .WithCityId(city.Id)
+            .WithPlatformsAndCounts(new List<int>()
+            {
+                platform.Id
+            })
+            .Build();
          
         var result = () => _sut.CompleteProfile(userId, dto);
 
@@ -261,28 +310,4 @@ public class GamenetServiceTests : BusinessIntegrationTest
 
 
     }
-    
-    private CompleteGamenetProfileDto CreateCompleteGamenetProfileDto(
-        int cityId = 1,
-        params int[] platformIds)
-    {
-       return new CompleteGamenetProfileDto
-        {
-            Address = "golestan town",
-            CityId = cityId,
-            Coordinate = new CompleteGamenetProfileCoordinateDto
-            {
-                Lat = 1,
-                Long = 1
-            },
-            PlatformsCount = platformIds.Select(id =>
-                new CompleteGamenetProfilePlatformsCountDto
-                {
-                    PlatformId = id,
-                    Count = 1
-                }).ToList()
-        };
-    }
-    
-    
 }

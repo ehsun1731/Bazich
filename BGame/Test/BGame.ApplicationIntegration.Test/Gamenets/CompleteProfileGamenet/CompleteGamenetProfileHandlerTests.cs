@@ -21,7 +21,6 @@ public class CompleteGamenetProfileHandlerTests
         _unitOfWorkMock = new Mock<UnitOfWork>();
         _gamenetServiceMock = new Mock<GamenetService>();
         _userServiceMock = new Mock<UserService>();
-
         _sut = new CompleteGamenetProfileCommandHandler(
             _unitOfWorkMock.Object,
             _gamenetServiceMock.Object,
@@ -37,20 +36,21 @@ public class CompleteGamenetProfileHandlerTests
         {
             Address = "Test Address",
             CityId = 10,
-            Coordinate = new CompleteGamenetProfileCoordinateCommand { Lat = 1, Long = 2 },
+            Coordinate = new CompleteGamenetProfileCoordinateCommand { Lat = 1.1, Long = 2.2 },
             PlatformsCount = new List<CompleteGamenetProfilePlatformsCountCommand>
             {
                 new() { PlatformId = 1, Count = 2 },
                 new() { PlatformId = 2, Count = 1 }
             }
         };
-
+        
+        
         // Act
         await _sut.Handle(userId, cmd);
 
+        
         // Assert
         _unitOfWorkMock.Verify(x => x.Begin(), Times.Once);
-
         _gamenetServiceMock.Verify(x => x.CompleteProfile(
             userId,
             It.Is<CompleteGamenetProfileDto>(dto =>
@@ -62,9 +62,7 @@ public class CompleteGamenetProfileHandlerTests
                 dto.PlatformsCount.Any(p => p.PlatformId == 1 && p.Count == 2) &&
                 dto.PlatformsCount.Any(p => p.PlatformId == 2 && p.Count == 1)
             )), Times.Once);
-
         _userServiceMock.Verify(x => x.CompleteProfile(userId), Times.Once);
-
         _unitOfWorkMock.Verify(x => x.Commit(), Times.Once);
         _unitOfWorkMock.Verify(x => x.Rollback(), Times.Never);
     }
@@ -84,7 +82,6 @@ public class CompleteGamenetProfileHandlerTests
                 new() { PlatformId = 1, Count = 1 }
             }
         };
-
         _gamenetServiceMock
             .Setup(x => x.CompleteProfile(It.IsAny<string>(), It.IsAny<CompleteGamenetProfileDto>()))
             .ThrowsAsync(new Exception("platform error"));
@@ -95,7 +92,6 @@ public class CompleteGamenetProfileHandlerTests
         // Assert
         await act.Should().ThrowAsync<Exception>()
             .WithMessage("platform error");
-
         _unitOfWorkMock.Verify(x => x.Begin(), Times.Once);
         _gamenetServiceMock.Verify(x => x.CompleteProfile(It.IsAny<string>(), It.IsAny<CompleteGamenetProfileDto>()), Times.Once);
         _userServiceMock.Verify(x => x.CompleteProfile(It.IsAny<string>()), Times.Never);

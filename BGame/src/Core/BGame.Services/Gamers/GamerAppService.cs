@@ -97,7 +97,7 @@ public class GamerAppService(
     }
     
     private async Task StopIfSomePlatformIdsNotFound(List<int> platformIds)
-        => _ = !await platformRepository.AllIdsExists(platformIds)
+        => _ = !await platformRepository.AllIdsForGamerExists(platformIds)
             ? throw new SomePlatformsNotFoundException()
             : true;
 
@@ -107,7 +107,7 @@ public class GamerAppService(
             : true;
 
     private async Task StopIfPlatformIdNotFound(int platformId)
-        => _ = !await platformRepository.IdExists(platformId)
+        => _ = !await platformRepository.IdForGamerExists(platformId)
             ? throw new PlatformNotFoundException()
             : true;
 

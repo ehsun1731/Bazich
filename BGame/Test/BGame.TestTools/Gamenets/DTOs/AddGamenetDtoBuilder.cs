@@ -1,7 +1,6 @@
-using BGame.Entities.Gamenets;
 using BGame.Services.Gamenets.Contracts.DTOs.Request;
 
-namespace BGame.TestTools.Gamenets;
+namespace BGame.TestTools.Gamenets.DTOs;
 
 public class AddGamenetDtoBuilder
 {

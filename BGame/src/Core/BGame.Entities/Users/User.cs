@@ -21,6 +21,6 @@ public class User
     public DateTime CreatedAt { get; set; }
     public DateTime? UpdatedAt { get; set; }
 
-    public List<RecoveryOpportunity> RecoveryOpportunities { get; set; } = [];
-    public List<UserRole> Roles { get; set; } = [];
+    public HashSet<RecoveryOpportunity> RecoveryOpportunities { get; set; } = [];
+    public HashSet<UserRole> Roles { get; set; } = [];
 }

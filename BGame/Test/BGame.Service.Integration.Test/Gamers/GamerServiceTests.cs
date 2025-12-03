@@ -338,6 +338,7 @@ public class GamerServiceTests : BusinessIntegrationTest
             .Build();
         Save(city);
         var platform = new PlatformBuilder()
+            .WithForGamer(false)
             .Build();
         Save(platform);
         var dto = new CompleteGamerProfileDto()

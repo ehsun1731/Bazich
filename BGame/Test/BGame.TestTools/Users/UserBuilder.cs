@@ -89,13 +89,13 @@ public class UserBuilder
 
     public UserBuilder WithRecoveryOpportunities(List<RecoveryOpportunity> recoveryOpportunities)
     {
-        _user.RecoveryOpportunities = recoveryOpportunities;
+        _user.RecoveryOpportunities = recoveryOpportunities.ToHashSet();
         return this;
     }
 
     public UserBuilder WithRoles(List<UserRole> roles)
     {
-        _user.Roles = roles;
+        _user.Roles = roles.ToHashSet();
         return this;
     }
 
