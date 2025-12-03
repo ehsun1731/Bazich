@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BGame.Persistence.Locations.Cities;
 
-public class EfCityRepository (
+public class EfCityRepository(
     EfDataContext context)
     : CityRepository
 {

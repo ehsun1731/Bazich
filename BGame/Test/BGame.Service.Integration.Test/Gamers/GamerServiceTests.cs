@@ -97,6 +97,7 @@ public class GamerServiceTests : BusinessIntegrationTest
             .Build();
         Save(gamer2);
         var platform = new PlatformBuilder()
+            .WithForGamer(true)
             .Build();
         Save(platform);
         var province = new ProvinceBuilder().Build();
@@ -294,8 +295,9 @@ public class GamerServiceTests : BusinessIntegrationTest
 
     [Theory]
     [InlineData(-1)]
-    public async Task CompleteProfile_throw_SomePlatformsNotFoundException_when_one_or_more_platform_not_found(
-        int fakePlatformId)
+    public async Task
+        CompleteProfile_throw_SomePlatformsNotFoundException_when_one_or_more_platform_not_found(
+            int fakePlatformId)
     {
         var userId = Guid.NewGuid().ToString();
         var gamer = new GamerBuilder()
@@ -316,6 +318,34 @@ public class GamerServiceTests : BusinessIntegrationTest
             PlatformIds = new List<int>()
             {
                 fakePlatformId,
+                platform.Id
+            }
+        };
+    }
+
+    [Fact]
+    public async Task CompleteProfile_throw_SomePlatformsNotFoundException_when_one_or_more_platform_is_not_for_gamer()
+    {
+        var userId = Guid.NewGuid().ToString();
+        var gamer = new GamerBuilder()
+            .WithUserId(userId)
+            .Build();
+        Save(gamer);
+        var province = new ProvinceBuilder().Build();
+        Save(province);
+        var city = new CityBuilder()
+            .WithProvinceId(province.Id)
+            .Build();
+        Save(city);
+        var platform = new PlatformBuilder()
+            .WithForGamer(false)
+            .Build();
+        Save(platform);
+        var dto = new CompleteGamerProfileDto()
+        {
+            CityId = city.Id,
+            PlatformIds = new List<int>()
+            {
                 platform.Id
             }
         };

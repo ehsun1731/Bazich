@@ -16,8 +16,18 @@ public class EfPlatformRepository (
     public async Task<bool> ExistsByTitle(string title)
         => await _platforms.AnyAsync(p => p.Title == title);
 
-    public async Task<bool> IdExists(int platformId)
-        => await _platforms.AnyAsync(_ => _.Id == platformId);
+    public async Task<bool> IdForGamerExists(int platformId)
+        => await _platforms.AnyAsync(_ => _.Id == platformId && _.ForGamer);
+
+    public async Task<bool> AllIdsForGamerExists(List<int> platformIds)
+        => await _platforms.Where(_ =>
+               platformIds.Contains(_.Id) &&
+               _.ForGamer).CountAsync() == platformIds.Count;
+
+    public async Task<bool> AllIdsForGamenetExists(List<int> platformIds)
+        => await _platforms.Where(_ =>
+            platformIds.Contains(_.Id) &&
+            _.ForGamenet).CountAsync() == platformIds.Count;
 
     public async Task<bool> AllIdsExists(List<int> platformIds)
         => await _platforms.Where(_ =>

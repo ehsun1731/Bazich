@@ -24,10 +24,14 @@ public static class GamenetServiceFactory
         var unitOfWork = new EfUnitOfWork(context);
         repository ??= new EfGamenetRepository(context);
         var userRepository = new EfUserRepository(context);
+        var cityRepository = new EfCityRepository(context);
+        var PlatformRepository = new EfPlatformRepository(context);
         return new GamenetAppService(
             unitOfWork,
             repository,
-            userRepository
+            userRepository,
+            cityRepository,
+            PlatformRepository
         );
     }
 }

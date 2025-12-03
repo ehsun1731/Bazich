@@ -1,21 +1,24 @@
 using BGame.Entities.Gamenets;
-using BGame.Entities.Gamenets.GamenetProperties;
-using BGame.Entities.Infrastructure.Entities.Coordinates;
 using BGame.Services.Gamenets.Contracts;
-using BGame.Services.Gamenets.Contracts.DTOs;
 using BGame.Services.Gamenets.Contracts.DTOs.Request;
 using BGame.Services.UnitOfWorks;
 using BGame.Services.Users.Contracts;
 using BGame.Services.Users.Exceptions;
 using BGame.Services.Common.Tools.StringsAndIntegers.StringValidator;
 using BGame.Services.Gamenets.Exceptions;
+using BGame.Services.Games.Platforms.Contracts;
+using BGame.Services.Games.Platforms.Exceptions;
+using BGame.Services.Locations.Cities.Contracts;
+using BGame.Services.Locations.Cities.Exceptions;
 
 namespace BGame.Services.Gamenets;
 
 public class GamenetAppService(
     UnitOfWork unitOfWork,
     GamenetRepository repository,
-    UserRepository userRepository)
+    UserRepository userRepository,
+    CityRepository cityRepository,
+    PlatformRepository platformRepository)
     : GamenetService
 {
     public async Task Add(AddGamenetDto dto)
@@ -37,8 +40,66 @@ public class GamenetAppService(
         await unitOfWork.Save();
     }
 
-    private void StopIfLandLinePhoneIsNotValid(string LandLinePhone)
-        => _ = !LandLinePhone.IsValidIrPhoneNumber()
+    public async Task CompleteProfile(string userId, CompleteGamenetProfileDto dto)
+    {
+        StopIfAnyPlatformCountHasConflictingWithAnother(
+            dto.PlatformsCount.Select(_ => _.PlatformId).ToList());
+        StopIfCoordinateIsNotValid(dto.Coordinate.Lat, dto.Coordinate.Long);
+        var gamenet = await repository.FindByUserId(userId);
+        StopIfGamenetNotFound(gamenet);
+        await StopIfCityIdNotFound(dto.CityId);
+        await StopIfSomePlatformIdsNotFound(dto.PlatformsCount.Select(_=>_.PlatformId).ToList());
+        
+        gamenet!.Direction.Address = dto.Address;
+        gamenet.Direction.CityId = dto.CityId;
+        gamenet.Direction.Coordinate.Latitude = dto.Coordinate.Lat;
+        gamenet.Direction.Coordinate.Longitude = dto.Coordinate.Long;
+        gamenet.Platforms = dto.PlatformsCount
+            .Select(p => new GamenetPlatformCount
+            {
+                Gamenet = gamenet,
+                GamenetId = gamenet.Id,
+                PlatformId = p.PlatformId,
+                SlotCount = p.Count
+            })
+            .ToHashSet();
+
+        await unitOfWork.Save();
+    }
+
+    private void StopIfCoordinateIsNotValid(double lat, double lng)
+        => _ = lat is < -90 or > 90
+            ? throw new InvalidCoordinateException()
+            : lng is < -180 or > 180
+                ? throw new InvalidCoordinateException()
+                : true;
+
+    private void StopIfAnyPlatformCountHasConflictingWithAnother(
+        List<int> platformIds)
+        => _ = platformIds.Distinct().Count() != platformIds.Count()
+            ? throw new PlatformCountHasConflictingException()
+            : true;
+    
+
+    private async Task StopIfSomePlatformIdsNotFound(List<int> platformIds)
+        => _ = !await platformRepository.AllIdsForGamenetExists(platformIds)
+            ? throw new SomePlatformsNotFoundException()
+            : true;
+
+    private async Task StopIfCityIdNotFound(int cityId)
+        => _ = !await cityRepository.ExistsById(cityId)
+            ? throw new CityNotFoundException()
+            : true;
+
+
+    private void StopIfGamenetNotFound(Gamenet? gamenet)
+        => _ = gamenet is null
+            ? throw new GamenetNotFoundException()
+            : true;
+    
+
+    private void StopIfLandLinePhoneIsNotValid(string landLinePhone)
+        => _ = !landLinePhone.IsValidIrPhoneNumber()
             ? throw new InvalidLandLinePhoneException()
             : true;
 

@@ -4,5 +4,5 @@ public class Role
 {
     public int Id { get; set; }
     public required string Title{ get; set; }
-    public List<UserRole> UserRoles { get; set; } = [];
+    public HashSet<UserRole> UserRoles { get; set; } = [];
 }
