@@ -22,5 +22,5 @@ public interface UserRepository : IRepository
     Task<bool> GamenetNationalCodeExists(string nationalCode);
     Task<bool> GamenetPhoneNumberExists(string phoneNumber);
     Task<bool> GamenetEmailExists(string phoneNumber);
-    Task<ProfileCompletedDto> ProfileCompleted(string userId);
+    Task<GetProfileCompletedDto> ProfileCompleted(string userId);
 }

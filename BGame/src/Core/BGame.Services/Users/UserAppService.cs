@@ -192,7 +192,7 @@ public class UserAppService(
         return gamenetUser.Id;
     }
 
-    public async Task<ProfileCompletedDto> ProfileCompleted(string userId)
+    public async Task<GetProfileCompletedDto> ProfileCompleted(string userId)
     {
         await StopIfUserIdNotFound(userId);
        return await repository.ProfileCompleted(userId);
