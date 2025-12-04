@@ -26,11 +26,6 @@ public class EfGameRepository(EfDataContext context) : GameRepository
 
 
     public Task<bool> ExistsByTitle(string title)
-    {
-        title = title.NormalizeForCompare();
-
-        return _games.AnyAsync(game =>
-            game.Title.Trim().ToLower() == title
-        );
-    }
+        => _games.AnyAsync(game =>
+            game.Title.ToLower().Trim() == title.ToLower().Trim());
 }

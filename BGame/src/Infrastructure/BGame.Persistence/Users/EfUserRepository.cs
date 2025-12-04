@@ -17,13 +17,9 @@ public class EfUserRepository(EfDataContext context) : UserRepository
         => _users.Add(user);
 
     public async Task<bool> UsernameExists(string username)
-    {
-        username = username.NormalizeForCompare();
-        return await _users.AnyAsync(u =>
-            !u.IsDeleted &&
-            u.Username.Trim().ToLower() == username
-        );
-    }
+        => await _users.AnyAsync(u =>
+            !u.IsDeleted && u.Username.ToLower().Trim() ==
+            username.ToLower().Trim());
 
     public async Task<bool> GamerPhoneNumberExists(string phoneNumber)
         => await (from user in _users
@@ -40,16 +36,13 @@ public class EfUserRepository(EfDataContext context) : UserRepository
             .FirstOrDefaultAsync(u => u.Id == id);
 
     public async Task<User?> FindByUsernameWithRoles(string username)
-    {
-        username = username.NormalizeForCompare();
-
-        return await _users
+        => await _users
             .Include(u => u.Roles)
             .ThenInclude(ur => ur.Role)
-            .FirstOrDefaultAsync(u => 
+            .FirstOrDefaultAsync(u =>
                 u.Username.Trim().ToLower() == username
             );
-    }
+    
 
     public async Task<bool> IdExists(string id)
         => await _users.AnyAsync(_ => _.Id == id);
@@ -63,34 +56,29 @@ public class EfUserRepository(EfDataContext context) : UserRepository
             select user).FirstOrDefaultAsync();
 
     public async Task<bool> GamerUsernameExists(string username)
-    {
-        username = username.NormalizeForCompare();
-
-        return await (
+        => await (
             from user in _users
             where !user.IsDeleted &&
-                  user.Username.Trim().ToLower() == username
+                  user.Username.ToLower().Trim() ==
+                  username.ToLower().Trim()
             join gamer in context.Set<Gamer>()
                 on user.Id equals gamer.UserId
             where !gamer.IsDeleted
             select user
         ).AnyAsync();
-    }
 
     public async Task<bool> GamerEmailExists(string email)
-    {
-        email = email.NormalizeForCompare();
-
-        return await (
+        => await (
             from user in _users
             where !user.IsDeleted &&
-                  user.Email.Trim().ToLower() == email
+                  user.Email.ToLower().Trim() ==
+                  email.ToLower().Trim()
             join gamer in context.Set<Gamer>()
                 on user.Id equals gamer.UserId
             where !gamer.IsDeleted
             select user
         ).AnyAsync();
-    }
+  
 
     public async Task<User?> FindById(string id)
         => await _users.FirstOrDefaultAsync(_ => _.Id == id);
@@ -112,17 +100,15 @@ public class EfUserRepository(EfDataContext context) : UserRepository
         select user).AnyAsync();
 
     public async Task<bool> GamenetEmailExists(string email)
-    {
-        email = email.NormalizeForCompare();
-
-        return await (
+        => await (
             from user in _users
             where !user.IsDeleted &&
-                  user.Email.Trim().ToLower() == email
+                  user.Email.ToLower().Trim() ==
+                  email.ToLower().Trim()
             join gamenet in context.Set<Gamenet>()
                 on user.Id equals gamenet.UserId
             where !gamenet.IsDeleted
             select user
         ).AnyAsync();
-    }
+
 }
