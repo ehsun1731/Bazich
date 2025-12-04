@@ -102,7 +102,7 @@ public class UserController(
         return await doesGamerUserNameExistsQuery.Execute(userName);
     }
 
-    [HttpGet]
+    [HttpGet("profile-completed")]
     public async Task<GetProfileCompletedDto> GetProfileCompleted()
     {
         var userId = currentUserService.UserId;
