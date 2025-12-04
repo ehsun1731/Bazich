@@ -92,13 +92,4 @@ public class EfUserRepository(EfDataContext context) : UserRepository
                 on user.Id equals gamenet.UserId
             where !gamenet.IsDeleted
             select user).AnyAsync();
-
-    public async Task<GetProfileCompletedDto> ProfileCompleted(string userId)
-    => await context.Set<User>()
-        .Where(_ => _.Id == userId)
-        .Select(user => new GetProfileCompletedDto()
-        {
-            Completed = user.IsComplete
-        })
-        .FirstAsync();
 }

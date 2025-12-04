@@ -7,7 +7,6 @@ using BGame.RestApi.Config.BaseAPI;
 using BGame.Services.Common.Interfaces.CurrentUsers;
 using BGame.Services.Users.Contracts;
 using BGame.Services.Users.Contracts.DTOs.Query;
-using BGame.Services.Users.Contracts.DTOs.Response;
 using BGame.Services.Users.Contracts.Queries;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -34,7 +33,9 @@ public class UserController(
     AddGamenetHandler
         addGamenetHandler,
     CurrentUserService
-        currentUserService)
+        currentUserService,
+    GetUserProfileCompletedQuery 
+        getUserProfileCompletedQuery)
     : BaseApiController
 {
     [AllowAnonymous]
@@ -103,9 +104,9 @@ public class UserController(
     }
 
     [HttpGet("profile-completed")]
-    public async Task<GetProfileCompletedDto> GetProfileCompleted()
+    public async Task<GetUserProfileCompletedQueryDto> GetProfileCompleted()
     {
         var userId = currentUserService.UserId;
-        return await service.ProfileCompleted(userId!);
+        return await getUserProfileCompletedQuery.Execute(userId!);
     }
 }

@@ -14,5 +14,4 @@ public interface UserService : IService
     Task UpdateGamerUser(string userId, UpdateGamerUserDto dto);
     Task CompleteProfile(string id);
     Task<string> AddGamenetUser(AddGamenetUserDto dto);
-    Task<GetProfileCompletedDto> ProfileCompleted(string userId);
 }
