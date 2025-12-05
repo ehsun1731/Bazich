@@ -39,8 +39,7 @@ public class EfUserRepository(EfDataContext context) : UserRepository
         => await _users
             .Include(u => u.Roles)
             .ThenInclude(ur => ur.Role)
-            .FirstOrDefaultAsync(u =>
-                u.Username.Trim().ToLower() == username
+            .FirstOrDefaultAsync(u => u.Username == username
             );
     
 
