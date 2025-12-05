@@ -565,5 +565,4 @@ public class UserServiceTests : BusinessIntegrationTest
         await expected.Should()
             .ThrowExactlyAsync<EmailAlreadyExistsException>();
     }
-    
 }

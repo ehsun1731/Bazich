@@ -4,6 +4,7 @@ using BGame.Application.Gamenet.AddGamenet.Contracts.Commands;
 using BGame.Application.Gamers.AddGamer.Contracts;
 using BGame.Application.Gamers.AddGamer.Contracts.Commands;
 using BGame.RestApi.Config.BaseAPI;
+using BGame.Services.Common.Interfaces.CurrentUsers;
 using BGame.Services.Users.Contracts;
 using BGame.Services.Users.Contracts.DTOs.Query;
 using BGame.Services.Users.Contracts.Queries;
@@ -30,7 +31,11 @@ public class UserController(
     DoesGamerUserNameExistsQuery 
         doesGamerUserNameExistsQuery,
     AddGamenetHandler
-        addGamenetHandler)
+        addGamenetHandler,
+    CurrentUserService
+        currentUserService,
+    GetUserProfileCompletedQuery 
+        getUserProfileCompletedQuery)
     : BaseApiController
 {
     [AllowAnonymous]
@@ -96,5 +101,12 @@ public class UserController(
         [FromQuery] string userName)
     {
         return await doesGamerUserNameExistsQuery.Execute(userName);
+    }
+
+    [HttpGet("profile-completed")]
+    public async Task<GetUserProfileCompletedQueryDto> GetProfileCompleted()
+    {
+        var userId = currentUserService.UserId;
+        return await getUserProfileCompletedQuery.Execute(userId!);
     }
 }

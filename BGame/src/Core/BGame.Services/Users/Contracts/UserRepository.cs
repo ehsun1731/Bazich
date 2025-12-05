@@ -1,6 +1,7 @@
 using BGame.Contracts;
 using BGame.Entities.Users;
 using BGame.Entities.Users.Roles;
+using BGame.Services.Users.Contracts.DTOs.Response;
 
 namespace BGame.Services.Users.Contracts;
 
@@ -21,6 +22,4 @@ public interface UserRepository : IRepository
     Task<bool> GamenetNationalCodeExists(string nationalCode);
     Task<bool> GamenetPhoneNumberExists(string phoneNumber);
     Task<bool> GamenetEmailExists(string phoneNumber);
-    
-    
 }
