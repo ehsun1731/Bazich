@@ -14,7 +14,8 @@ public class EfPlatformRepository (
         => _platforms.Add(platform);
 
     public async Task<bool> ExistsByTitle(string title)
-        => await _platforms.AnyAsync(p => p.Title == title);
+        => await _platforms.AnyAsync(p => 
+            p.Title.ToLower().Trim() == title.ToLower().Trim());
 
     public async Task<bool> IdForGamerExists(int platformId)
         => await _platforms.AnyAsync(_ => _.Id == platformId && _.ForGamer);

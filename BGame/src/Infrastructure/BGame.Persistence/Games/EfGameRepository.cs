@@ -9,6 +9,7 @@ namespace BGame.Persistence.Games;
 public class EfGameRepository(EfDataContext context) : GameRepository
 {
     private readonly DbSet<Game> _games = context.Set<Game>();
+
     public async Task<Game?> FindById(int gameId)
         => await _games.FirstOrDefaultAsync(predicate: g => g.Id == gameId);
     
