@@ -3,6 +3,7 @@ using BGame.Entities.Gamers;
 using BGame.Entities.Users;
 using BGame.Entities.Users.Roles;
 using BGame.Persistence.DataContext;
+using BGame.Services.Common.Tools.StringsAndIntegers.StringNormalizer;
 using BGame.Services.Users.Contracts;
 using BGame.Services.Users.Contracts.DTOs.Response;
 using Microsoft.EntityFrameworkCore;
@@ -17,11 +18,14 @@ public class EfUserRepository(EfDataContext context) : UserRepository
         => _users.Add(user);
 
     public async Task<bool> UsernameExists(string username)
-        => await _users.AnyAsync(u => !u.IsDeleted && u.Username == username);
+        => await _users.AnyAsync(u =>
+            !u.IsDeleted && 
+            u.Username.ToLower().Trim() == username.ToLower().Trim());
 
     public async Task<bool> GamerPhoneNumberExists(string phoneNumber)
         => await (from user in _users
-            where user.PhoneNumber == phoneNumber && !user.IsDeleted
+            where user.PhoneNumber == phoneNumber  && 
+                  !user.IsDeleted
             join gamer in context.Set<Gamer>()
                 on user.Id equals gamer.UserId
             where !gamer.IsDeleted
@@ -37,7 +41,9 @@ public class EfUserRepository(EfDataContext context) : UserRepository
         => await _users
             .Include(u => u.Roles)
             .ThenInclude(ur => ur.Role)
-            .FirstOrDefaultAsync(u => u.Username == username);
+            .FirstOrDefaultAsync(u => u.Username == username
+            );
+    
 
     public async Task<bool> IdExists(string id)
         => await _users.AnyAsync(_ => _.Id == id);
@@ -51,27 +57,37 @@ public class EfUserRepository(EfDataContext context) : UserRepository
             select user).FirstOrDefaultAsync();
 
     public async Task<bool> GamerUsernameExists(string username)
-        => await (from user in _users
-            where user.Username == username && !user.IsDeleted
+        => await (
+            from user in _users
+            where !user.IsDeleted &&
+                  user.Username.ToLower().Trim() ==
+                  username.ToLower().Trim()
             join gamer in context.Set<Gamer>()
                 on user.Id equals gamer.UserId
             where !gamer.IsDeleted
-            select user).AnyAsync();
+            select user
+        ).AnyAsync();
 
     public async Task<bool> GamerEmailExists(string email)
-        => await (from user in _users
-            where user.Email == email && !user.IsDeleted
+        => await (
+            from user in _users
+            where !user.IsDeleted &&
+                  user.Email.ToLower().Trim() ==
+                  email.ToLower().Trim()
             join gamer in context.Set<Gamer>()
                 on user.Id equals gamer.UserId
             where !gamer.IsDeleted
-            select user).AnyAsync();
+            select user
+        ).AnyAsync();
+  
 
     public async Task<User?> FindById(string id)
         => await _users.FirstOrDefaultAsync(_ => _.Id == id);
 
     public async Task<bool> GamenetNationalCodeExists(string nationalCode)
         => await (from user in _users
-            where user.NationalCode == nationalCode && !user.IsDeleted
+            where user.NationalCode == nationalCode &&
+                  !user.IsDeleted
             join gamenet in context.Set<Gamenet>()
                 on user.Id equals gamenet.UserId
             where !gamenet.IsDeleted
@@ -79,17 +95,23 @@ public class EfUserRepository(EfDataContext context) : UserRepository
 
     public async Task<bool> GamenetPhoneNumberExists(string phoneNumber)
     =>await (from user in _users
-        where user.PhoneNumber == phoneNumber && !user.IsDeleted
+        where user.PhoneNumber == phoneNumber &&
+              !user.IsDeleted
         join gamenet in context.Set<Gamenet>()
             on user.Id equals gamenet.UserId
         where !gamenet.IsDeleted
         select user).AnyAsync();
 
     public async Task<bool> GamenetEmailExists(string email)
-        =>await (from user in _users
-            where user.Email == email && !user.IsDeleted
+        => await (
+            from user in _users
+            where !user.IsDeleted &&
+                  user.Email.ToLower().Trim() ==
+                  email.ToLower().Trim()
             join gamenet in context.Set<Gamenet>()
                 on user.Id equals gamenet.UserId
             where !gamenet.IsDeleted
-            select user).AnyAsync();
+            select user
+        ).AnyAsync();
+
 }

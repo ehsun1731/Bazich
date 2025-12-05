@@ -68,7 +68,7 @@ public class GameAppService(
 
 
     private async Task StopIfGameTitleIsDuplicated(string title)
-        => _ = await repository.ExistsByTitle(title)
+        => _ = await repository.TitleExists(title)
             ? throw new GameTitleDuplicatedException()
             : true;
 
