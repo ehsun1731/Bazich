@@ -17,7 +17,7 @@ public class EfGamenetRepository(
     public Task<bool> LicenceExists(string licence)
         => _gamenets.AnyAsync(gamenet =>
             !gamenet.IsDeleted && 
-            gamenet.Licence.ToLower().Trim() == licence.ToLower().Trim());
+            gamenet.Licence == licence);
 
     public async Task<Gamenet?> FindByUserId(string userId)
     => await _gamenets.FirstOrDefaultAsync(_ =>

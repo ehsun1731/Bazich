@@ -117,7 +117,7 @@ public class GamerAppService(
             : true;
 
     private async Task StopIfSomeGamesNotFound(List<int> gameIds)
-        => _ = !await gameRepository.DoAllIdsExists(gameIds)
+        => _ = !await gameRepository.AllIdsExists(gameIds)
             ? throw new SomeGamesNotFoundException()
             : true;
 

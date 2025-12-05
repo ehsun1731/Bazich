@@ -23,7 +23,7 @@ public class EfUserRepository(EfDataContext context) : UserRepository
 
     public async Task<bool> GamerPhoneNumberExists(string phoneNumber)
         => await (from user in _users
-            where user.PhoneNumber.ToLower().Trim() == phoneNumber.ToLower().Trim()  && 
+            where user.PhoneNumber == phoneNumber  && 
                   !user.IsDeleted
             join gamer in context.Set<Gamer>()
                 on user.Id equals gamer.UserId
@@ -85,7 +85,7 @@ public class EfUserRepository(EfDataContext context) : UserRepository
 
     public async Task<bool> GamenetNationalCodeExists(string nationalCode)
         => await (from user in _users
-            where user.NationalCode.ToLower().Trim() == nationalCode.ToLower().Trim() &&
+            where user.NationalCode == nationalCode &&
                   !user.IsDeleted
             join gamenet in context.Set<Gamenet>()
                 on user.Id equals gamenet.UserId
@@ -94,7 +94,7 @@ public class EfUserRepository(EfDataContext context) : UserRepository
 
     public async Task<bool> GamenetPhoneNumberExists(string phoneNumber)
     =>await (from user in _users
-        where user.PhoneNumber.ToLower().Trim() == phoneNumber.ToLower().Trim() &&
+        where user.PhoneNumber == phoneNumber &&
               !user.IsDeleted
         join gamenet in context.Set<Gamenet>()
             on user.Id equals gamenet.UserId

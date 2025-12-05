@@ -13,11 +13,11 @@ public class EfGameRepository(EfDataContext context) : GameRepository
         => await _games.FirstOrDefaultAsync(predicate: g => g.Id == gameId);
     
 
-    public async Task<bool> DoesExistById(int gameId)
-    => await _games.AnyAsync(predicate: g => g.Id == gameId);
+    public async Task<bool> IdExists(int gameId)
+    => await _games.AnyAsync(g => g.Id == gameId);
 
 
-    public async Task<bool> DoAllIdsExists(List<int> gameIds)
+    public async Task<bool> AllIdsExists(List<int> gameIds)
         => _ = await _games.Where(predicate: g =>
             gameIds.Contains(g.Id)).CountAsync() == gameIds.Count();
 
@@ -25,7 +25,7 @@ public class EfGameRepository(EfDataContext context) : GameRepository
         => _games.Add(game);
 
 
-    public Task<bool> ExistsByTitle(string title)
+    public Task<bool> TitleExists(string title)
         => _games.AnyAsync(game =>
             game.Title.ToLower().Trim() == title.ToLower().Trim());
 }
