@@ -1,5 +1,4 @@
 using Autofac;
-using Autofac.Core;
 using BGame.Application.Gamers.AddGamer.Contracts;
 using BGame.Contracts;
 using BGame.Infrastructure.CurrentUsers;
@@ -14,9 +13,8 @@ using BGame.Services.Common.Interfaces.identity;
 using BGame.Services.Common.Interfaces.Security;
 using BGame.Services.Common.Interfaces.Storages;
 using BGame.Services.Users.Contracts;
-using Microsoft.EntityFrameworkCore;
 
-namespace BGame.RestApi.Config;
+namespace BGame.RestApi.Config.Di;
 
 public class DependencyInjectionModule : Module
 {

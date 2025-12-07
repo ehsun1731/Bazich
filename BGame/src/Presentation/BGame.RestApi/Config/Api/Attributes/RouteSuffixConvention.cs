@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc.ApplicationModels;
 
-namespace BGame.RestApi.Config.BaseAPI.Attributes;
+namespace BGame.RestApi.Config.Api.Attributes;
 
 internal class RouteSuffixConvention : IApplicationModelConvention
 {

@@ -2,7 +2,7 @@ using BGame.Application.Gamers.CompleteProfile.Contracts;
 using BGame.Application.Gamers.CompleteProfile.Contracts.Command;
 using BGame.Application.Gamers.UpdateGamerProfile.Contracts;
 using BGame.Application.Gamers.UpdateGamerProfile.Contracts.Commands;
-using BGame.RestApi.Config.BaseAPI;
+using BGame.RestApi.Config.Api;
 using BGame.Services.Common.Interfaces.CurrentUsers;
 using BGame.Services.Gamers.Contracts.DTOs.Response;
 using BGame.Services.Gamers.Contracts.Queries;

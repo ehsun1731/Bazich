@@ -1,6 +1,6 @@
 using BGame.Application.Gamenet.CompleteProfile.Contracts;
 using BGame.Application.Gamenet.CompleteProfile.Contracts.Command;
-using BGame.RestApi.Config.BaseAPI;
+using BGame.RestApi.Config.Api;
 using BGame.Services.Common.Interfaces.CurrentUsers;
 using BGame.Services.Gamenets.Contracts;
 using Microsoft.AspNetCore.Mvc;

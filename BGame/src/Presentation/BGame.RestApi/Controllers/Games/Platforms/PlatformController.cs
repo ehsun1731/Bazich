@@ -1,4 +1,4 @@
-using BGame.RestApi.Config.BaseAPI;
+using BGame.RestApi.Config.Api;
 using BGame.Services.Games.Platforms.Contracts;
 using BGame.Services.Games.Platforms.Contracts.DTOs.Query;
 using BGame.Services.Games.Platforms.Contracts.DTOs.Request;

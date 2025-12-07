@@ -1,6 +1,4 @@
-using BGame.RestApi.Config.BaseAPI;
-using BGame.Services.Locations.Provinces.Contracts;
-using BGame.Services.Locations.Provinces.Contracts.DTOs;
+using BGame.RestApi.Config.Api;
 using BGame.Services.Locations.Provinces.Contracts.DTOs.Query;
 using BGame.Services.Locations.Provinces.Contracts.Queries;
 using Microsoft.AspNetCore.Mvc;

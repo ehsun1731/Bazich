@@ -1,4 +1,4 @@
-using BGame.RestApi.Config.BaseAPI;
+using BGame.RestApi.Config.Api;
 using BGame.Services.Games.Categories.Contacts;
 using BGame.Services.Games.Categories.Contacts.DTOs.Response;
 using Microsoft.AspNetCore.Mvc;

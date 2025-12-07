@@ -2,7 +2,7 @@ using BGame.RestApi.Config.Versioning;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace BGame.RestApi.Config.BaseAPI;
+namespace BGame.RestApi.Config.Api;
 
 [Authorize]
 [ApiController]

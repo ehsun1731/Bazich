@@ -1,7 +1,6 @@
-using BGame.RestApi.Config.BaseAPI;
-using BGame.RestApi.Config.BaseAPI.Attributes;
+using BGame.RestApi.Config.Api.Attributes;
 
-namespace BGame.RestApi.Config.Conventions;
+namespace BGame.RestApi.Config.Api;
 
 internal static class ServiceCollectionExtensions
 {
