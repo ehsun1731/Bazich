@@ -12,33 +12,22 @@ using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
-// builder.Services.AddSwaggerGen();
 builder.Services.AddSwaggerGen(option =>
 {
     option.AddJwtSwaggerSecurity();
 });
-// VersionApi
-builder.Services.AddVersionedSwagger(ApiVersionConstants.Current);
-// Base Api name Conventions
-builder.Services.AddControllers().AddCustomConventions(); 
-// DbContext
-builder.Services.AddAppSqlDatabase(builder.Configuration);
-// Jwt & Authentication
-builder.Services.AddJwt(builder.Configuration);
-// Minio
-builder.Services.AddMinioSettings(builder.Configuration);
-// Auth
-builder.Services.AddAppAuthorization();
-// CORS
-builder.Services.AddAppCors();
-// Autofac
-builder.Host.UseAutofacDI();
+builder.Services.AddVersionedSwagger(ApiVersionConstants.Current);// VersionApi
+builder.Services.AddControllers().AddCustomConventions(); // Base Api name Conventions
+builder.Services.AddAppSqlDatabase(builder.Configuration);// DbContext
+builder.Services.AddJwt(builder.Configuration); // Jwt & Authentication
+builder.Services.AddMinioSettings(builder.Configuration); // Minio
+builder.Services.AddAppAuthorization(); // Auth
+builder.Services.AddAppCors(); // CORS
+builder.Host.UseAutofacDI(); // Autofac
 
 var app = builder.Build();
-
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
@@ -46,7 +35,6 @@ if (app.Environment.IsDevelopment())
    app.MapScalarApiReference();
    app.UseDeveloperExceptionPage();
 }
-
 app.UseRouting();
 app.UseCors(CorsExtensions.GetAllowAllPolicyName());
 app.UseAuthentication();
