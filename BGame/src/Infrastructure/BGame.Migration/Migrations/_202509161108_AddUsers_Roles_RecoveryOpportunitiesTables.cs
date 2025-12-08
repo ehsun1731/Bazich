@@ -7,7 +7,7 @@ using Microsoft.Extensions.Logging;
 namespace Clinic.Migrations.Migrations;
 
 [Migration(202509161108)]
-public class _202509161108_AddedUsers_Roles_RecoveryOportunitiesTables: Migration
+public class _202509161108_AddedUsers_Roles_RecoveryOpportunitiesTables: Migration
 {
     public override void Up()
     {

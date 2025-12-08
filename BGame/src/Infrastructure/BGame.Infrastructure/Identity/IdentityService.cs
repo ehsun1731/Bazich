@@ -6,7 +6,7 @@ public class IdentityService : IIdentityService
 {
     public string HashPassword(string password)
     {
-        return BCrypt.Net.BCrypt.HashPassword(password);
+        return BCrypt.Net.BCrypt.HashPassword(password, workFactor: 13);
     }
 
     public bool VerifyPassword(string hashedPassword, string providedPassword)
