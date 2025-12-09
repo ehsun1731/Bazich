@@ -40,7 +40,7 @@ public class AddGamerCommandHandler(
             await gamerService.Add(addGamerDto);
             
             var baseUserInformation = await userService.AddGamerRole(userId);
-            var jwt = tokenService.GenerateToken(baseUserInformation);
+            var jwt = tokenService.OldGenerateToken(baseUserInformation);
             
             await unitOfWork.Commit();
             return jwt;

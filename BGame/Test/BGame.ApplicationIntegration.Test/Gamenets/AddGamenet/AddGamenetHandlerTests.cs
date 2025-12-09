@@ -95,7 +95,7 @@ public class AddGamenetHandlerTests
         _userServiceMock.Setup(x => x.AddGamenetRole(userId))
             .ReturnsAsync(baseInfo);
         _tokenServiceMock.Setup(x =>
-                x.GenerateToken(It.Is<BaseUserInformationDto>(_ =>
+                x.OldGenerateToken(It.Is<BaseUserInformationDto>(_ =>
                     _.Id == baseInfo.Id &&
                     _.FirstName == baseInfo.FirstName &&
                     _.LastName == baseInfo.LastName &&
@@ -125,7 +125,7 @@ public class AddGamenetHandlerTests
             _.Name == cmd.Gamenet.Name &&
             _.Licence == cmd.Gamenet.Licence &&
             _.LandLinePhone == cmd.Gamenet.LandLinePhone)), Times.Once);
-        _tokenServiceMock.Verify(x => x.GenerateToken(It.Is<BaseUserInformationDto>(_ =>
+        _tokenServiceMock.Verify(x => x.OldGenerateToken(It.Is<BaseUserInformationDto>(_ =>
             _.Id == baseInfo.Id &&
             _.FirstName == baseInfo.FirstName &&
             _.LastName == baseInfo.LastName &&
@@ -179,7 +179,7 @@ public class AddGamenetHandlerTests
         _userServiceMock.Verify(x => x.AddGamenetUser(It.IsAny<AddGamenetUserDto>()), Times.Once);
 
         _gamenetServiceMock.Verify(x => x.Add(It.IsAny<AddGamenetDto>()), Times.Never);
-        _tokenServiceMock.Verify(x => x.GenerateToken(It.IsAny<BaseUserInformationDto>()), Times.Never);
+        _tokenServiceMock.Verify(x => x.OldGenerateToken(It.IsAny<BaseUserInformationDto>()), Times.Never);
         _unitOfWorkMock.Verify(x => x.Commit(), Times.Never);
         _unitOfWorkMock.Verify(x => x.Rollback(), Times.Once);
     }

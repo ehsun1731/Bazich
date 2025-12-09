@@ -1,7 +1,7 @@
 using BGame.Contracts;
 using BGame.Entities.Security.RefreshTokens;
 
-namespace BGame.Services.Security.RefreshTokens;
+namespace BGame.Services.Security.RefreshTokens.Contracts;
 
 public interface RefreshTokenRepository : IRepository
 {

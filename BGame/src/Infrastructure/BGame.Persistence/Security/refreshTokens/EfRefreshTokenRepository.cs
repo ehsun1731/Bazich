@@ -1,6 +1,7 @@
 using BGame.Entities.Security.RefreshTokens;
 using BGame.Persistence.DataContext;
 using BGame.Services.Security.RefreshTokens;
+using BGame.Services.Security.RefreshTokens.Contracts;
 using Microsoft.EntityFrameworkCore;
 
 namespace BGame.Persistence.Security.refreshTokens;

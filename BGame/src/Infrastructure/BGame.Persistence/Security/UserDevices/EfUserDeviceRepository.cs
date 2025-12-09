@@ -1,6 +1,7 @@
 using BGame.Entities.Security.UserDevices;
 using BGame.Persistence.DataContext;
 using BGame.Services.Security.UserDevices;
+using BGame.Services.Security.UserDevices.Contracts;
 using Microsoft.EntityFrameworkCore;
 
 namespace BGame.Persistence.Security.UserDevices;

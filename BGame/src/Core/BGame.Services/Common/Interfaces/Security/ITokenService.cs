@@ -4,5 +4,8 @@ namespace BGame.Services.Common.Interfaces.Security;
 
 public interface ITokenService
 {
-    string GenerateToken(BaseUserInformationDto user);
+    string OldGenerateToken(BaseUserInformationDto user);
+    CreateAccessTokenResultDto CreateAccessToken(BaseUserInformationDto user, long deviceId);
+    string CreateRefreshToken();
+    string HashRefreshToken(string refreshToken);
 }

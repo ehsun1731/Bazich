@@ -43,7 +43,7 @@ public class AddGamenetCommandHandler(
             await gamenetService.Add(gamenetDto);
 
             var response = await userService.AddGamenetRole(userId);
-            var jwt = tokenService.GenerateToken(response);
+            var jwt = tokenService.OldGenerateToken(response);
 
             await unitOfWork.Commit();
             return jwt;

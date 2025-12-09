@@ -1,7 +1,7 @@
 using BGame.Contracts;
 using BGame.Entities.Security.UserDevices;
 
-namespace BGame.Services.Security.UserDevices;
+namespace BGame.Services.Security.UserDevices.Contracts;
 
 public interface UserDeviceRepository : IRepository
 {

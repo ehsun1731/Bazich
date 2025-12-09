@@ -1,7 +1,7 @@
 using BGame.Contracts;
 using BGame.Entities.Security.UserSessions;
 
-namespace BGame.Services.Security.UserSessions;
+namespace BGame.Services.Security.UserSessions.Contracts;
 
 public interface UserSessionsRepository : IRepository
 {

@@ -1,6 +1,7 @@
 using BGame.Entities.Security.UserSessions;
 using BGame.Persistence.DataContext;
 using BGame.Services.Security.UserSessions;
+using BGame.Services.Security.UserSessions.Contracts;
 using Microsoft.EntityFrameworkCore;
 
 namespace BGame.Persistence.Security.UserSessions;

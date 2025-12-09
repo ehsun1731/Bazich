@@ -29,7 +29,7 @@ public class AuthenticationController(
         if (user.IsExist && passwordHasher.VerifyPassword(user.Password!,
                 dto.Password))
         {
-            return Ok(tokenService.GenerateToken(new BaseUserInformationDto
+            return Ok(tokenService.OldGenerateToken(new BaseUserInformationDto
             {
                 Username = dto.Username,
                 FirstName = user.FirstName,
