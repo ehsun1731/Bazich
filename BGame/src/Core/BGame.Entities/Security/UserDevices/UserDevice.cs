@@ -14,6 +14,6 @@ public class UserDevice
     public DateTime FirstLoginAt { get; set; } = DateTime.UtcNow;
     public DateTime LastLoginAt { get; set; } = DateTime.UtcNow;
     public bool IsBlocked { get; set; }
-    public ICollection<RefreshToken> RefreshTokens { get; set; } = [];
-    public ICollection<UserSession> Sessions { get; set; } = [];
+    public HashSet<RefreshToken> RefreshTokens { get; set; } = [];
+    public HashSet<UserSession> Sessions { get; set; } = [];
 }

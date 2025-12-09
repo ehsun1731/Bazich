@@ -1,0 +1,12 @@
+using BGame.Contracts;
+using BGame.Entities.Security.UserDevices;
+
+namespace BGame.Services.Security.UserDevices;
+
+public interface UserDeviceRepository : IRepository
+{
+    Task<UserDevice?> FindByDeviceIdAndUserId(string deviceId, string userId);
+    Task<UserDevice?> FindById(long id);
+    void Add(UserDevice device);
+    Task<List<UserDevice>> FindAllUserDevices(string userId);
+}
