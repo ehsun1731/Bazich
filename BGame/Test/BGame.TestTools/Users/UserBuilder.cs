@@ -87,6 +87,12 @@ public class UserBuilder
         return this;
     }
 
+    public UserBuilder WithIsBlocked(bool isBlocked)
+    {
+        _user.IsBlocked = isBlocked;
+        return this;
+    }
+
     public UserBuilder WithRecoveryOpportunities(List<RecoveryOpportunity> recoveryOpportunities)
     {
         _user.RecoveryOpportunities = recoveryOpportunities.ToHashSet();

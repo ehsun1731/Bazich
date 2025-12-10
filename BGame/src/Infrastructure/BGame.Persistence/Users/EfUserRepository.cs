@@ -46,7 +46,7 @@ public class EfUserRepository(EfDataContext context) : UserRepository
     
 
     public async Task<bool> IdExists(string id)
-        => await _users.AnyAsync(_ => _.Id == id);
+        => await _users.AnyAsync(_ => _.Id == id && !_.IsDeleted);
 
     public async Task<User?> FindByIdAsGamer(string id)
         => await (from user in _users
@@ -114,4 +114,7 @@ public class EfUserRepository(EfDataContext context) : UserRepository
             select user
         ).AnyAsync();
 
+    public async Task<bool> IdBlocked(string userId)
+        => await _users.AnyAsync(_ =>
+            _.Id == userId && _.IsBlocked);
 }

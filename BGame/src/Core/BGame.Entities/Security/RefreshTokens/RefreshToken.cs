@@ -5,7 +5,6 @@ namespace BGame.Entities.Security.RefreshTokens;
 public class RefreshToken
 {
     public long Id { get; set; }
-    public string UserId { get; set; } = default!;
     public long DeviceId { get; set; }
     public UserDevice Device { get; set; } = default!;
     public string TokenHashed { get; set; } = default!;

@@ -11,7 +11,6 @@ public class RefreshTokenEntityMap : IEntityTypeConfiguration<RefreshToken>
         builder.ToTable("RefreshTokens");
         builder.HasKey(x => x.Id);
         builder.Property(x => x.Id).ValueGeneratedOnAdd().IsRequired();
-        builder.Property(x => x.UserId).HasMaxLength(255).IsRequired();
         builder.Property(x => x.TokenHashed).HasMaxLength(200).IsRequired();
         builder.Property(x => x.CreatedByIp).HasMaxLength(50).IsRequired();
         builder.Property(x => x.ExpiresAt).IsRequired();

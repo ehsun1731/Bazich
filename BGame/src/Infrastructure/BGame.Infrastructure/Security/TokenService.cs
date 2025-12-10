@@ -98,10 +98,4 @@ public class TokenService(
             + Guid.NewGuid();
         return token;
     }
-
-    
-    public string HashRefreshToken(string refreshToken)
-    {
-        return BCrypt.Net.BCrypt.HashPassword(refreshToken);
-    }
 }

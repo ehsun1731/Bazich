@@ -26,8 +26,9 @@ public class AuthenticationController(
     public async Task<IActionResult> Login(LoginRequestDto dto)
     {
         var user = await service.FindByUsername(dto.Username);
-        if (user.IsExist && passwordHasher.VerifyPassword(user.Password!,
-                dto.Password))
+        if (user.IsExist && passwordHasher.VerifyPassword(
+                dto.Password,
+                user.Password!))
         {
             return Ok(tokenService.OldGenerateToken(new BaseUserInformationDto
             {

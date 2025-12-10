@@ -43,6 +43,7 @@ public class _202509161108_AddedUsers_Roles_RecoveryOpportunitiesTables: Migrati
             .WithColumn("UpdatedAt").AsDateTime().Nullable()
             .WithColumn("IsDeleted").AsBoolean().WithDefaultValue(false).NotNullable()
             .WithColumn("IsActive").AsBoolean().WithDefaultValue(true).NotNullable()
+            .WithColumn("IsBlocked").AsBoolean().WithDefaultValue(false).NotNullable()
             .WithColumn("IsComplete").AsBoolean().WithDefaultValue(false).NotNullable();
     }
 

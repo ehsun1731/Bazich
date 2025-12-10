@@ -29,8 +29,8 @@ public class _202512081414_AddUserDevices_UserSessions_RefreshTokensTables : Mig
             .WithColumn("DeviceName").AsString(100).NotNullable()
             .WithColumn("OsVersion").AsString(50).NotNullable()
             .WithColumn("AppVersion").AsString(20).NotNullable()
-            .WithColumn("FirstLoginAt").AsDateTime().NotNullable()
-            .WithColumn("LastLoginAt").AsDateTime().NotNullable()
+            .WithColumn("FirstLoginAt").AsDateTime2().NotNullable()
+            .WithColumn("LastLoginAt").AsDateTime2().NotNullable()
             .WithColumn("IsBlocked").AsBoolean().WithDefaultValue(false).NotNullable();
 
         Create.UniqueConstraint("UQ_UserDevices_UserId_DeviceId")
@@ -42,13 +42,12 @@ public class _202512081414_AddUserDevices_UserSessions_RefreshTokensTables : Mig
     {
         Create.Table("RefreshTokens")
             .WithColumn("Id").AsInt64().PrimaryKey().Identity()
-            .WithColumn("UserId").AsString(255).NotNullable()
             .WithColumn("DeviceId").AsInt64().NotNullable()
             .WithColumn("TokenHashed").AsString(200).NotNullable()
-            .WithColumn("ExpiresAt").AsDateTime().NotNullable()
-            .WithColumn("CreatedAt").AsDateTime().NotNullable()
+            .WithColumn("ExpiresAt").AsDateTime2().NotNullable()
+            .WithColumn("CreatedAt").AsDateTime2().NotNullable()
             .WithColumn("CreatedByIp").AsString(50).NotNullable()
-            .WithColumn("RevokedAt").AsDateTime().Nullable()
+            .WithColumn("RevokedAt").AsDateTime2().Nullable()
             .WithColumn("RevokedByIp").AsString(50).Nullable()
             .WithColumn("RevokedReason").AsString(200).Nullable();
 
@@ -66,13 +65,12 @@ public class _202512081414_AddUserDevices_UserSessions_RefreshTokensTables : Mig
     {
         Create.Table("UserSessions")
             .WithColumn("Id").AsInt64().PrimaryKey().Identity()
-            .WithColumn("UserId").AsString(255).NotNullable()
             .WithColumn("DeviceId").AsInt64().NotNullable()
             .WithColumn("AccessTokenJti").AsString(100).NotNullable()
-            .WithColumn("CreatedAt").AsDateTime().NotNullable()
-            .WithColumn("ExpiresAt").AsDateTime().NotNullable()
+            .WithColumn("CreatedAt").AsDateTime2().NotNullable()
+            .WithColumn("ExpiresAt").AsDateTime2().NotNullable()
             .WithColumn("IsRevoked").AsBoolean().NotNullable()
-            .WithColumn("RevokedAt").AsDateTime().Nullable()
+            .WithColumn("RevokedAt").AsDateTime2().Nullable()
             .WithColumn("RevokedReason").AsString(200).Nullable();
 
         Create.ForeignKey("FK_UserSessions_DeviceId_UserDevices_Id")

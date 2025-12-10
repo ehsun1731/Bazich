@@ -6,7 +6,6 @@ namespace BGame.Entities.Security.UserSessions;
 public class UserSession
 {
     public long Id { get; set; }
-    public string UserId { get; set; } = default!;
     public long DeviceId { get; set; }
     public UserDevice Device { get; set; } = default!;
     public string AccessTokenJti { get; set; } = default!;

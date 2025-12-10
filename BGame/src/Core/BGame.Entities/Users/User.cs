@@ -18,6 +18,7 @@ public class User
     public bool IsDeleted { get; set; }
     public bool IsActive { get; set; } = true;
     public bool IsComplete { get; set; }
+    public bool IsBlocked { get; set; }
     public DateTime CreatedAt { get; set; }
     public DateTime? UpdatedAt { get; set; }
 

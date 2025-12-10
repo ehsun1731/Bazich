@@ -11,7 +11,6 @@ public class UserSessionEntityMap : IEntityTypeConfiguration<UserSession>
         builder.ToTable("UserSessions");
         builder.HasKey(x => x.Id);
         builder.Property(x => x.Id).ValueGeneratedNever().IsRequired();
-        builder.Property(x => x.UserId).HasMaxLength(255).IsRequired();
         builder.Property(x => x.DeviceId).IsRequired();
         builder.Property(x => x.AccessTokenJti).HasMaxLength(100).IsRequired();
         builder.Property(x => x.CreatedAt).IsRequired();

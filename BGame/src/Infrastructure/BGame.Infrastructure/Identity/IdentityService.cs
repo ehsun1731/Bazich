@@ -9,7 +9,7 @@ public class IdentityService : IIdentityService
         return BCrypt.Net.BCrypt.HashPassword(password, workFactor: 13);
     }
 
-    public bool VerifyPassword(string hashedPassword, string providedPassword)
+    public bool VerifyPassword(string providedPassword, string hashedPassword)
     {
         return BCrypt.Net.BCrypt.Verify(providedPassword, hashedPassword);
     }
