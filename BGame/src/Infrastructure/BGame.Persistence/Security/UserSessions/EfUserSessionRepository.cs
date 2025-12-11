@@ -23,6 +23,10 @@ public class EfUserSessionRepository (
     public async Task<UserSession?> FindById(long id)
         => await _userSessions.FirstOrDefaultAsync(_ => _.Id == id);
 
-    public async Task<List<UserSession>> FindAllSessionsForDevice(long deviceId)
-    => await _userSessions.Where(x => x.DeviceId == deviceId).ToListAsync();
+    public async Task<List<UserSession>> FindAllActiveSessionsWithDeviceId(
+        long deviceId)
+        => await _userSessions.Where(x =>
+                x.DeviceId == deviceId &&
+                !x.IsRevoked)
+            .ToListAsync();
 }

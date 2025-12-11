@@ -8,5 +8,5 @@ public interface UserSessionsRepository : IRepository
     void Add(UserSession session);
     Task<UserSession?> FindByJti(string jti);
     Task<UserSession?> FindById(long id);
-    Task<List<UserSession>> FindAllSessionsForDevice(long deviceId);
+    Task<List<UserSession>> FindAllActiveSessionsWithDeviceId(long deviceId);
 }

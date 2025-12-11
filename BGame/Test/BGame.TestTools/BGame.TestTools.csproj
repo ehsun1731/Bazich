@@ -30,4 +30,8 @@
       <ProjectReference Include="..\..\src\Infrastructure\BGame.Persistence\BGame.Persistence.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="Security\UserSessions\DTOs\" />
+    </ItemGroup>
+
 </Project>

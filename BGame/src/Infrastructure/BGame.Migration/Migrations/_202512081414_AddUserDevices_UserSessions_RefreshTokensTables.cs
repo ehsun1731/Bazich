@@ -69,7 +69,7 @@ public class _202512081414_AddUserDevices_UserSessions_RefreshTokensTables : Mig
             .WithColumn("AccessTokenJti").AsString(100).NotNullable()
             .WithColumn("CreatedAt").AsDateTime2().NotNullable()
             .WithColumn("ExpiresAt").AsDateTime2().NotNullable()
-            .WithColumn("IsRevoked").AsBoolean().NotNullable()
+            .WithColumn("IsRevoked").AsBoolean().WithDefaultValue(false).NotNullable()
             .WithColumn("RevokedAt").AsDateTime2().Nullable()
             .WithColumn("RevokedReason").AsString(200).Nullable();
 

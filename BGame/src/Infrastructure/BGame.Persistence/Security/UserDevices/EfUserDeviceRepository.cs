@@ -25,4 +25,7 @@ public class EfUserDeviceRepository (
 
     public async Task<List<UserDevice>> FindAllUserDevices(string userId)
         => await _userDevice.Where(x => x.UserId == userId).ToListAsync();
+
+    public async Task<bool> ActiveIdExists(long id)
+        => await _userDevice.AnyAsync(x => x.Id == id && !x.IsBlocked);
 }

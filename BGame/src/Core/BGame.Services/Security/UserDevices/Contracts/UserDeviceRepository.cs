@@ -9,4 +9,5 @@ public interface UserDeviceRepository : IRepository
     Task<UserDevice?> FindById(long id);
     void Add(UserDevice device);
     Task<List<UserDevice>> FindAllUserDevices(string userId);
+    Task<bool> ActiveIdExists(long id);
 }
