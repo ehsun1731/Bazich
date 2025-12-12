@@ -4,12 +4,12 @@ namespace BGame.Infrastructure.Identity;
 
 public class IdentityService : IIdentityService
 {
-    public string HashPassword(string password)
+    public string HashString(string password)
     {
         return BCrypt.Net.BCrypt.HashPassword(password, workFactor: 13);
     }
 
-    public bool VerifyPassword(string providedPassword, string hashedPassword)
+    public bool VerifyString(string providedPassword, string hashedPassword)
     {
         return BCrypt.Net.BCrypt.Verify(providedPassword, hashedPassword);
     }

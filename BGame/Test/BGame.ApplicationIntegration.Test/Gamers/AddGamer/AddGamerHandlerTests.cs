@@ -73,7 +73,7 @@ public class AddGamerHandlerTests
             Username = cmd.User.Username,
             Roles = new List<string>() { "Gamer" }
         };
-        _identityServiceMock.Setup(_ => _.HashPassword(cmd.User.Password))
+        _identityServiceMock.Setup(_ => _.HashString(cmd.User.Password))
             .Returns(hashedPassword);
         _userServiceMock.Setup(_ => _.AddGamerUser(It.Is<AddGamerUserDto>(_ =>
                 _.Password == hashedPassword &&
@@ -101,7 +101,7 @@ public class AddGamerHandlerTests
         
         result.Should().Be(jwt);
         _unitOfWorkMock.Verify(x => x.Begin(), Times.Once);
-        _identityServiceMock.Verify(_ => _.HashPassword(cmd.User.Password),
+        _identityServiceMock.Verify(_ => _.HashString(cmd.User.Password),
             Times.Once);
         _userServiceMock.Verify(x =>
                 x.AddGamerUser(It.Is<AddGamerUserDto>(_ =>
@@ -154,7 +154,7 @@ public class AddGamerHandlerTests
         };
         var hashedPassword = "hashedPassword";
         _identityServiceMock
-            .Setup(_ => _.HashPassword(cmd.User.Password))
+            .Setup(_ => _.HashString(cmd.User.Password))
             .Returns(hashedPassword);
         _userServiceMock
             .Setup(_ => _.AddGamerUser(It.IsAny<AddGamerUserDto>()))
@@ -167,7 +167,7 @@ public class AddGamerHandlerTests
         await act.Should().ThrowAsync<Exception>()
             .WithMessage("User create failed");
         _unitOfWorkMock.Verify(x => x.Begin(), Times.Once);
-        _identityServiceMock.Verify(_ => _.HashPassword(cmd.User.Password),
+        _identityServiceMock.Verify(_ => _.HashString(cmd.User.Password),
             Times.Once);
         _userServiceMock.Verify(_ => _.AddGamerUser(It.IsAny<AddGamerUserDto>()),
             Times.Once);

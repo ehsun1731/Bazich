@@ -1,0 +1,196 @@
+using BGame.Entities.Security.RefreshTokens;
+using BGame.Services.Common.Interfaces.DateTimes;
+using BGame.Services.Common.Interfaces.identity;
+using BGame.Services.Security.RefreshTokens.Contracts;
+using BGame.Services.Security.RefreshTokens.Contracts.DTOs.Request;
+using BGame.Services.Security.RefreshTokens.Exceptions;
+using BGame.Services.Security.UserSessions.Exceptions;
+using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
+using BGame.TestTools.Security.RefreshTokens;
+using BGame.TestTools.Security.RefreshTokens.DTOs;
+using BGame.TestTools.Security.UserDevices;
+using FluentAssertions;
+using Microsoft.EntityFrameworkCore;
+using Moq;
+
+namespace BGame.Service.Integration.Test.Security.RefreshTokens;
+
+public class RefreshTokenServiceTests : BusinessIntegrationTest
+{
+    private readonly RefreshTokenService _sut;
+    private readonly Mock<IIdentityService> _identityServiceMock;
+    private readonly DateTime _dateTimeNow =DateTime.UtcNow;
+    private readonly string _tokenHashed =
+        "HashedToken_like_this_bu434liu32g4liu23";
+
+    public RefreshTokenServiceTests()
+    {
+        var dateTimeServiceMock = new Mock<DateTimeService>();
+        _identityServiceMock = new Mock<IIdentityService>();
+
+        _sut = RefreshTokenServiceFactory.Generate(
+            SetupContext,
+            dateTimeServiceMock.Object,
+            _identityServiceMock.Object);
+
+        dateTimeServiceMock.Setup(_ => _.Now()).Returns(_dateTimeNow);
+        _identityServiceMock.Setup(_ => _.HashString(It.IsAny<string>()))
+            .Returns(_tokenHashed);
+    }
+
+    [Fact]
+    public async Task Add_create_and_add_new_refresh_token_properly()
+    {
+        var userDevice = new UserDeviceBuilder().Build();
+        Save(userDevice);
+        var dto = new AddRefreshTokenDtoBuilder().Build();
+
+        await _sut.Add(userDevice.Id, dto);
+
+        var expected = await ReadContext.Set<RefreshToken>().SingleAsync();
+        expected.DeviceId.Should().Be(userDevice.Id);
+        expected.TokenHashed.Should().Be(_tokenHashed);
+        expected.ExpiresAt.Should().Be(dto.ExpiresAt);
+        expected.CreatedAt.Should().Be(_dateTimeNow);
+        expected.CreatedByIp.Should().Be(dto.CreatedByIp);
+        expected.RevokedAt.Should().BeNull();
+        expected.RevokedByIp.Should().BeNull();
+        expected.RevokedReason.Should().BeNull();
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    public async Task
+        Add_throw_UserDeviceNotFoundException_when_user_device_not_found(
+            long userDeviceId)
+    {
+        var dto = new AddRefreshTokenDtoBuilder().Build();
+
+        var expected = async () => await _sut.Add(userDeviceId, dto);
+
+        await expected.Should()
+            .ThrowExactlyAsync<ActiveUserDeviceNotFoundException>();
+    }
+
+    [Fact]
+    public async Task Validate_validate_and_returns_refreshToken_id_properly()
+    {
+        var userDevice = new UserDeviceBuilder().Build();
+        Save(userDevice);
+        var refreshToken = new RefreshTokenBuilder(userDevice.Id)
+            .WithTokenHashed(_tokenHashed)
+            .Build();
+        Save(refreshToken);
+        var plainToken = "plain-token";
+        
+        var result=await _sut.Validate(plainToken,userDevice.Id);
+
+        var expected = await ReadContext.Set<RefreshToken>()
+            .SingleAsync();
+        expected.Should().BeEquivalentTo(refreshToken,_=>_.Excluding(_=>_.Device));
+        expected.Id.Should().Be(result);
+    }
+
+    [Fact]
+    public async Task Validate_throw_RefreshTokenNotFoundException_when_refresh_token_not_found()
+    {
+        _identityServiceMock.Setup(_ => _.HashString(It.IsAny<string>()))
+            .Returns("something-fake-that-not-exists");
+        var deviceId = 2;
+        var plainToken = "plain-token";
+
+        var expected = async () => await _sut.Validate(plainToken, deviceId);
+
+        await expected.Should()
+            .ThrowExactlyAsync<RefreshTokenNotFoundException>();
+    }
+
+    [Fact]
+    public async Task
+        Validate_throw_RefreshTokenExpiredException_when_refresh_token_expired()
+    {
+        var userDevice = new UserDeviceBuilder().Build();
+        Save(userDevice);
+        var refreshToken = new RefreshTokenBuilder(userDevice.Id)
+            .WithTokenHashed(_tokenHashed)
+            .WithExpiresAt(_dateTimeNow.AddMinutes(-1))
+            .Build();
+        Save(refreshToken);
+        var plainToken = "plain-token";
+
+        var expected = async () => await _sut.Validate(plainToken, userDevice.Id);
+
+        await expected.Should()
+            .ThrowExactlyAsync<RefreshTokenExpiredException>();
+    }
+
+    [Fact]
+    public async Task
+        Validate_throw_RefreshTokenRevokedException_when_refresh_token_revoked()
+    {
+        var userDevice = new UserDeviceBuilder().Build();
+        Save(userDevice);
+        var refreshToken = new RefreshTokenBuilder(userDevice.Id)
+            .WithTokenHashed(_tokenHashed)
+            .WithRevokedAt(_dateTimeNow.AddMinutes(-1))
+            .Build();
+        Save(refreshToken);
+        var plainToken = "plain-token";
+
+        var expected = async () => await _sut.Validate(plainToken, userDevice.Id);
+
+        await expected.Should()
+            .ThrowExactlyAsync<RefreshTokenRevokedException>();
+    }
+
+    [Fact]
+    public async Task
+        Validate_throw_RefreshTokenInvalidDeviceException_when_input_userDevice_id_is_not_match_wit_refreshToken_deviceId()
+    {
+        var userDevice = new UserDeviceBuilder().Build();
+        Save(userDevice);
+        var refreshToken = new RefreshTokenBuilder(userDevice.Id)
+            .WithTokenHashed(_tokenHashed)
+            .Build();
+        Save(refreshToken);
+        var anotherUserDevice = new UserDeviceBuilder()
+            .WithUserId("another-user-id")
+            .Build();
+        Save(anotherUserDevice);
+        var plainToken = "plain-token";
+
+        var expected = async () =>
+            await _sut.Validate(plainToken, anotherUserDevice.Id);
+
+        await expected.Should()
+            .ThrowExactlyAsync<RefreshTokenInvalidDeviceException>();
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("notNull")]
+    public async Task Revoke_revoke_refreshToken_properly(string? reason)
+    {
+        var userDevice = new UserDeviceBuilder().Build();
+        Save(userDevice);
+        var refreshToken = new RefreshTokenBuilder(userDevice.Id).Build();
+        Save(refreshToken);
+        var dto = new RevokeRefreshTokenDto()
+        {
+            RevokedByIp = "192.168.1.1",
+            Reason = reason
+        };
+
+        await _sut.Revoke(refreshToken.Id, dto);
+
+        var expected = await ReadContext.Set<RefreshToken>().SingleAsync();
+        expected.Should().BeEquivalentTo(refreshToken, _ => _
+            .Excluding(_ => _.Device)
+            .Excluding(_ => _.RevokedAt)
+            .Excluding(_ => _.RevokedReason)
+            .Excluding(_ => _.RevokedByIp));
+        expected.RevokedByIp.Should().Be(dto.RevokedByIp);
+        expected.RevokedReason.Should().Be(dto.Reason);
+        expected.RevokedAt.Should().Be(_dateTimeNow);
+    }
+}

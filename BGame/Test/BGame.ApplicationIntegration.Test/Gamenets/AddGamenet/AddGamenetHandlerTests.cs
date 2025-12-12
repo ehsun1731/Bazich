@@ -74,7 +74,7 @@ public class AddGamenetHandlerTests
             Email = cmd.User.Email,
             Roles = new List<string> { "Gamenet" }
         };
-        _identityServiceMock.Setup(x => x.HashPassword(cmd.User.Password))
+        _identityServiceMock.Setup(x => x.HashString(cmd.User.Password))
             .Returns(hashedPassword);
         _userServiceMock.Setup(x => x.AddGamenetUser(It.Is<AddGamenetUserDto>(_ =>
                 _.Username == cmd.User.Username &&
@@ -111,7 +111,7 @@ public class AddGamenetHandlerTests
         // Assert
         result.Should().Be(jwt);
         _unitOfWorkMock.Verify(x => x.Begin(), Times.Once);
-        _identityServiceMock.Verify(x => x.HashPassword(cmd.User.Password), Times.Once);
+        _identityServiceMock.Verify(x => x.HashString(cmd.User.Password), Times.Once);
         _userServiceMock.Verify(x => x.AddGamenetUser(It.Is<AddGamenetUserDto>(_ =>
             _.Username == cmd.User.Username &&
             _.Password == hashedPassword &&
@@ -163,7 +163,7 @@ public class AddGamenetHandlerTests
 
         var hashedPassword = "hashed-pass";
 
-        _identityServiceMock.Setup(x => x.HashPassword(cmd.User.Password))
+        _identityServiceMock.Setup(x => x.HashString(cmd.User.Password))
             .Returns(hashedPassword);
 
         _userServiceMock.Setup(x => x.AddGamenetUser(It.IsAny<AddGamenetUserDto>()))
@@ -175,7 +175,7 @@ public class AddGamenetHandlerTests
             .WithMessage("User create failed");
 
         _unitOfWorkMock.Verify(x => x.Begin(), Times.Once);
-        _identityServiceMock.Verify(x => x.HashPassword(cmd.User.Password), Times.Once);
+        _identityServiceMock.Verify(x => x.HashString(cmd.User.Password), Times.Once);
         _userServiceMock.Verify(x => x.AddGamenetUser(It.IsAny<AddGamenetUserDto>()), Times.Once);
 
         _gamenetServiceMock.Verify(x => x.Add(It.IsAny<AddGamenetDto>()), Times.Never);
