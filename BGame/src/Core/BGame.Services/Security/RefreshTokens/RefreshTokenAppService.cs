@@ -52,6 +52,8 @@ public class RefreshTokenAppService (
     public async Task Revoke(long id, RevokeRefreshTokenDto dto)
     {
         var refreshToken = await repository.FindById(id);
+        StopIfRefreshTokenNotFound(refreshToken);
+        StopIfRefreshTokenRevoked(refreshToken!.RevokedAt);
 
         refreshToken.RevokedAt = dateTimeService.Now();
         refreshToken.RevokedByIp = dto.RevokedByIp;
@@ -59,6 +61,29 @@ public class RefreshTokenAppService (
 
         await unitOfWork.Save();
     }
+
+    public async Task RevokeAllForDevice(long userDeviceId,
+        RevokeAllForDeviceDto dto)
+    {
+        await StopIfActiveUserDeviceNotFound(userDeviceId);
+        var tokens = await repository.FindAllForDevice(userDeviceId);
+        StopIfAllRefreshTokensAlreadyRevoked(tokens);
+
+        tokens.ForEach(_ =>
+        {
+            _.RevokedAt = dateTimeService.Now();
+            _.RevokedByIp = dto.RevokedByIp;
+            _.RevokedReason = dto.Reason;
+        });
+
+        await unitOfWork.Save();
+    }
+
+    private void StopIfAllRefreshTokensAlreadyRevoked(
+        List<RefreshToken> tokens)
+        => _ = !tokens.Any()
+            ? throw new AllRefreshTokensAlreadyRevokedException()
+            : true;
 
     private void StopIfRefreshTokenIsNotMatchWitDeviceId(
         long refreshTokenDeviceId, long userDeviceId)

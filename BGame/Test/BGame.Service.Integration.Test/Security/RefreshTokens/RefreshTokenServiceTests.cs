@@ -167,9 +167,10 @@ public class RefreshTokenServiceTests : BusinessIntegrationTest
     }
 
     [Theory]
-    [InlineData(null)]
-    [InlineData("notNull")]
-    public async Task Revoke_revoke_refreshToken_properly(string? reason)
+    [InlineData(null, null)]
+    [InlineData("notNull", "192.168.1.1")]
+    public async Task Revoke_revoke_refreshToken_properly(string? reason,
+        string? revokedByIp)
     {
         var userDevice = new UserDeviceBuilder().Build();
         Save(userDevice);
@@ -177,7 +178,7 @@ public class RefreshTokenServiceTests : BusinessIntegrationTest
         Save(refreshToken);
         var dto = new RevokeRefreshTokenDto()
         {
-            RevokedByIp = "192.168.1.1",
+            RevokedByIp = revokedByIp,
             Reason = reason
         };
 
@@ -192,5 +193,120 @@ public class RefreshTokenServiceTests : BusinessIntegrationTest
         expected.RevokedByIp.Should().Be(dto.RevokedByIp);
         expected.RevokedReason.Should().Be(dto.Reason);
         expected.RevokedAt.Should().Be(_dateTimeNow);
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    public async Task Revoke_throw_RefreshTokenNotFoundException_when_refreshToken_not_found(long refreshTokenId)
+    {
+        var dto = new RevokeRefreshTokenDto()
+        {
+            RevokedByIp = "192.168.1.1",
+            Reason = "reason"
+        };
+
+        var expected = async () => await _sut.Revoke(refreshTokenId, dto);
+
+        await expected.Should()
+            .ThrowExactlyAsync<RefreshTokenNotFoundException>();
+    }
+
+    [Fact]
+    public async Task
+        Revoke_throw_RefreshTokenRevokedException_when_refreshToken_already_revoked()
+    {
+        var device = new UserDeviceBuilder().Build();
+        Save(device);
+        var refreshToken = new RefreshTokenBuilder(device.Id)
+            .WithRevokedAt(_dateTimeNow.AddMinutes(-1))
+            .Build();
+        Save(refreshToken);
+        var dto = new RevokeRefreshTokenDto()
+        {
+            RevokedByIp = "192.168.1.1",
+            Reason = "reason"
+        };
+
+        var expected = async () => await _sut.Revoke(refreshToken.Id, dto);
+
+        await expected.Should()
+            .ThrowExactlyAsync<RefreshTokenRevokedException>();
+    }
+
+    [Theory]
+    [InlineData(null, null)]
+    [InlineData("notNull", "192.168.1.1")]
+    public async Task
+        RevokeAllForDevice_revoke_all_refreshTokens_by_userDevice_id_properly(
+            string? reason,
+            string? revokedByIp)
+    {
+        var userDevice = new UserDeviceBuilder().Build();
+        Save(userDevice);
+        var firstRefreshToken = new RefreshTokenBuilder(userDevice.Id).Build();
+        Save(firstRefreshToken);
+        var secondRefreshToken = new RefreshTokenBuilder(userDevice.Id)
+            .WithTokenHashed("secondHashed")
+            .Build();
+        Save(secondRefreshToken);
+        var dto = new RevokeAllForDeviceDto()
+        {
+            RevokedByIp = revokedByIp,
+            Reason = reason
+        };
+
+        await _sut.RevokeAllForDevice(userDevice.Id, dto);
+
+        var expected = await ReadContext.Set<RefreshToken>().ToListAsync();
+        expected.Should().HaveCount(2);
+        expected.All(_ => _.RevokedAt == _dateTimeNow).Should().BeTrue();
+        expected.All(_ => _.RevokedByIp == dto.RevokedByIp).Should().BeTrue();
+        expected.All(_ => _.RevokedReason == dto.Reason).Should().BeTrue();
+        expected.First(_ => _.Id == firstRefreshToken.Id).Should()
+            .BeEquivalentTo(firstRefreshToken, _ => _
+                .Excluding(_ => _.Device)
+                .Excluding(_ => _.RevokedAt)
+                .Excluding(_ => _.RevokedReason)
+                .Excluding(_ => _.RevokedByIp));
+        expected.First(_ => _.Id == secondRefreshToken.Id).Should()
+            .BeEquivalentTo(secondRefreshToken, _ => _
+                .Excluding(_ => _.Device)
+                .Excluding(_ => _.RevokedAt)
+                .Excluding(_ => _.RevokedReason)
+                .Excluding(_ => _.RevokedByIp));
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    public async Task
+        RevokeAllForDevice_throw_UserDeviceNotFoundException_when_userDevice_not_found(
+            long userDeviceId)
+    {
+        var dto = new RevokeAllForDeviceDto();
+
+        var expected = async () =>
+            await _sut.RevokeAllForDevice(userDeviceId, dto);
+
+        await expected.Should()
+            .ThrowExactlyAsync<ActiveUserDeviceNotFoundException>();
+    }
+
+    [Fact]
+    public async Task
+        RevokeAllForDevice_throw_AllRefreshTokensAlreadyRevokedException_when_all_refreshTokens_already_revoked()
+    {
+        var userDevice = new UserDeviceBuilder().Build();
+        Save(userDevice);
+        var refreshToken = new RefreshTokenBuilder(userDevice.Id)
+            .WithRevokedAt(DateTime.UtcNow)
+            .Build();
+        Save(refreshToken);
+        var dto = new RevokeAllForDeviceDto();
+        
+        var expected = async () =>
+            await _sut.RevokeAllForDevice(userDevice.Id, dto);
+
+        await expected.Should()
+            .ThrowExactlyAsync<AllRefreshTokensAlreadyRevokedException>();
     }
 }
