@@ -29,4 +29,14 @@ public class EfUserSessionRepository (
                 x.DeviceId == deviceId &&
                 !x.IsRevoked)
             .ToListAsync();
+
+    public async Task<List<UserSession>> FindExpiredOrRevoked(DateTime now)
+        => await _userSessions
+            .Where(x =>
+                x.ExpiresAt <= now ||
+                (x.IsRevoked && x.RevokedAt <= now.AddDays(-7)))
+            .ToListAsync();
+    
+    public void RemoveRange(List<UserSession> sessions)
+        => _userSessions.RemoveRange(sessions);
 }

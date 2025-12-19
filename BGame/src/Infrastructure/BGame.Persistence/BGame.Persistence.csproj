@@ -19,6 +19,7 @@
     <ItemGroup>
       <ProjectReference Include="..\..\Core\BGame.Entities\BGame.Entities.csproj" />
       <ProjectReference Include="..\..\Core\BGame.Services\BGame.Services.csproj" />
+      <ProjectReference Include="..\BGame.Infrastructure\BGame.Infrastructure.csproj" />
     </ItemGroup>
     
     <ItemGroup>

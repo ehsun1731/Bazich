@@ -9,4 +9,6 @@ public interface UserSessionsRepository : IRepository
     Task<UserSession?> FindByJti(string jti);
     Task<UserSession?> FindById(long id);
     Task<List<UserSession>> FindAllActiveSessionsWithDeviceId(long deviceId);
+    Task<List<UserSession>> FindExpiredOrRevoked(DateTime now);
+    void RemoveRange(List<UserSession> sessions);
 }

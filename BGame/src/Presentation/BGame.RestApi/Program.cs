@@ -1,3 +1,5 @@
+using BGame.Infrastructure.Messaging.Consumers;
+using BGame.RestApi.BackgroundJobs;
 using BGame.RestApi.Config.Api;
 using BGame.RestApi.Config.Auth;
 using BGame.RestApi.Config.Cors;
@@ -8,6 +10,7 @@ using BGame.RestApi.Config.Pipeline;
 using BGame.RestApi.Config.Storage;
 using BGame.RestApi.Config.Swagger;
 using BGame.RestApi.Config.Versioning;
+using MassTransit;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -26,6 +29,24 @@ builder.Services.AddMinioSettings(builder.Configuration); // Minio
 builder.Services.AddAppAuthorization(); // Auth
 builder.Services.AddAppCors(); // CORS
 builder.Host.UseAutofacDI(); // Autofac
+builder.Services.AddMassTransit(x =>
+{
+    x.AddConsumer<AuthCleanupConsumer>();
+    x.UsingRabbitMq((context, cfg) =>
+    {
+        cfg.Host("localhost", "/", h =>
+        {
+            h.Username("guest");
+            h.Password("guest");
+        });
+        cfg.ReceiveEndpoint("auth-cleanup-queue", e =>
+        {
+            e.ConfigureConsumer<AuthCleanupConsumer>(context);
+        });
+    });
+});
+
+builder.Services.AddHostedService<AuthCleanupScheduler>();
 
 var app = builder.Build();
 // Configure the HTTP request pipeline.
