@@ -56,8 +56,16 @@ public class GetAllCitiesByProvinceIdQueryTest : BusinessIntegrationTest
         var actual = await _sut.Execute(province1.Id);
 
         actual.Should().HaveCount(2);
-        actual.Should().ContainSingle(c => c.Name == city1.Name && c.Id == city1.Id);
-        actual.Should().ContainSingle(c => c.Name == city2.Name && c.Id == city2.Id);
+        actual.Should().ContainSingle(c => 
+            c.Name == city1.Name && 
+            c.Id == city1.Id &&
+            c.Coordinate.Lat == city1.CenterCoordinate.Latitude &&
+            c.Coordinate.Long == city1.CenterCoordinate.Longitude);
+        actual.Should().ContainSingle(c =>
+            c.Name == city2.Name && 
+            c.Id == city2.Id &&
+            c.Coordinate.Lat == city2.CenterCoordinate.Latitude &&
+            c.Coordinate.Long == city2.CenterCoordinate.Longitude);
     }
 
     [Fact]
