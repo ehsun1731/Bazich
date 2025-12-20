@@ -1,4 +1,5 @@
 using System.Data;
+using BGame.Migration;
 using FluentMigrator;
 
 namespace Clinic.Migrations.Migrations;
@@ -11,10 +12,13 @@ public class _202510081315_AddedGamenets_GamenetGamersTables : Migration
         CreateGamenetsTable();
         CreateGamenetGamesTable();
         CreateGamenetPlatformCountsTable();
+        CreatFacilitiesTable();
+        this.Safe().Script("Seeds/InsertFacilities.sql");
     }
 
     public override void Down()
     {
+        Delete.Table("Facilities");
         Delete.Table("GamenetPlatformCounts");
         Delete.Table("GamenetGames");
         Delete.Table("Gamenets");
@@ -68,5 +72,12 @@ public class _202510081315_AddedGamenets_GamenetGamersTables : Migration
             .ToTable("Gamenets").PrimaryColumn("Id")
             .OnDelete(Rule.Cascade);
 
+    }
+
+    private void CreatFacilitiesTable()
+    {
+        Create.Table("Facilities")
+            .WithColumn("Id").AsInt64().Identity().PrimaryKey().NotNullable()
+            .WithColumn("Title").AsString(200).NotNullable();
     }
 }
