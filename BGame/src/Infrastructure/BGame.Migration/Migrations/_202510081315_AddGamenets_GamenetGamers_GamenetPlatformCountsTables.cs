@@ -13,11 +13,13 @@ public class _202510081315_AddedGamenets_GamenetGamersTables : Migration
         CreateGamenetGamesTable();
         CreateGamenetPlatformCountsTable();
         CreatFacilitiesTable();
+        CreateGamenetFacilitiesTable();
         this.Safe().Script("Seeds/InsertFacilities.sql");
     }
 
     public override void Down()
     {
+        Delete.Table("GamenetFacilities");
         Delete.Table("Facilities");
         Delete.Table("GamenetPlatformCounts");
         Delete.Table("GamenetGames");
@@ -77,7 +79,20 @@ public class _202510081315_AddedGamenets_GamenetGamersTables : Migration
     private void CreatFacilitiesTable()
     {
         Create.Table("Facilities")
-            .WithColumn("Id").AsInt64().Identity().PrimaryKey().NotNullable()
+            .WithColumn("Id").AsInt32().Identity().PrimaryKey().NotNullable()
             .WithColumn("Title").AsString(200).NotNullable();
+    }
+
+    private void CreateGamenetFacilitiesTable()
+    {
+        Create.Table("GamenetFacilities")
+            .WithColumn("Id").AsInt64().Identity().PrimaryKey().NotNullable()
+            .WithColumn("FacilityId").AsInt64().NotNullable()
+            .WithColumn("GamenetId").AsInt64().NotNullable();
+        
+        Create.ForeignKey("FK_GamenetFacilities_GamenetId_Gamenets_Id")
+            .FromTable("GamenetFacilities").ForeignColumn("GamenetId")
+            .ToTable("Gamenets").PrimaryColumn("Id")
+            .OnDelete(Rule.Cascade);
     }
 }
