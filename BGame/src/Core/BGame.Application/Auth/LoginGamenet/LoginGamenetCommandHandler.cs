@@ -23,7 +23,6 @@ public class LoginGamenetCommandHandler(
     public async Task<GamenetLoginResultCommand> Handle(
         GamenetLoginRequestCommand dto, string ip)
     {
-
         var userBasicInfo =
             await userService.CreateGamenetBasicInfoWithHashedPassword(
                 dto.Username, dto.Password);
@@ -62,6 +61,13 @@ public class LoginGamenetCommandHandler(
 
         return new GamenetLoginResultCommand()
         {
+            Id = userBasicInfo.Id!,
+            Username = userBasicInfo.Username!,
+            FirstName = userBasicInfo.FirstName,
+            LastName = userBasicInfo.LastName,
+            PhoneNumber = userBasicInfo.PhoneNumber,
+            Email = userBasicInfo.Email,
+            Roles = userBasicInfo.Roles,
             AccessToken = accessTokenResult.AccessToken,
             RefreshToken = refreshTokenPlain
         };

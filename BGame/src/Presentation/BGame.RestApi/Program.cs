@@ -1,5 +1,6 @@
 using BGame.RestApi.Config.Api;
 using BGame.RestApi.Config.Auth;
+using BGame.RestApi.Config.ClientIp.Middlewares;
 using BGame.RestApi.Config.Cors;
 using BGame.RestApi.Config.Database;
 using BGame.RestApi.Config.Di;
@@ -37,6 +38,8 @@ if (app.Environment.IsDevelopment())
 }
 app.UseRouting();
 app.UseCors(CorsExtensions.GetAllowAllPolicyName());
+app.UseForwardedHeaders(); // برای IP واقعی پشت پروکسی
+app.UseMiddleware<RequireClientIpMiddleware>();
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseStaticFiles();

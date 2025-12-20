@@ -113,6 +113,13 @@ public class LoginGamenetHandlerTests : BusinessIntegrationTest
         result.Should().NotBeNull();
         result.AccessToken.Should().Be(accessToken);
         result.RefreshToken.Should().Be(refreshToken);
+        result.Id.Should().Be(userInfo.Id);
+        result.Username.Should().Be(userInfo.Username);
+        result.PhoneNumber.Should().Be(userInfo.PhoneNumber);
+        result.FirstName.Should().Be(userInfo.FirstName);
+        result.LastName.Should().Be(userInfo.LastName);
+        result.Email.Should().Be(userInfo.Email);
+        result.Roles.Should().BeEquivalentTo(userInfo.Roles);
         _userServiceMock.Verify(s => s.CreateGamenetBasicInfoWithHashedPassword(dto.Username, dto.Password), Times.Once);
         _identityServiceMock.Verify(s => s.VerifyPassword(hashedPassword, dto.Password), Times.Once);
         _userDeviceServiceMock.Verify(s => s.RegisterOrUpdate(userId, It.IsAny<RegisterUserDeviceDto>()), Times.Once);

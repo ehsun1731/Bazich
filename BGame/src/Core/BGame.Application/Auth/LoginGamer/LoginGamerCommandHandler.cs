@@ -61,6 +61,13 @@ public class LoginGamerCommandHandler(
 
         return new GamerLoginResultCommand()
         {
+            Id = userBasicInfo.Id!,
+            Username = userBasicInfo.Username!,
+            FirstName = userBasicInfo.FirstName,
+            LastName = userBasicInfo.LastName,
+            PhoneNumber = userBasicInfo.PhoneNumber,
+            Email = userBasicInfo.Email,
+            Roles = userBasicInfo.Roles,
             AccessToken = accessTokenResult.AccessToken,
             RefreshToken = refreshTokenPlain
         };
