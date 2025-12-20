@@ -9,4 +9,5 @@ public class GamenetPlatformCount
     public int PlatformId { get; set; }
     public long GamenetId { get; set; }
     public required Gamenet Gamenet { get; set; }
+    public HashSet<GamenetPlatformsPrice> PlatformsPrices { get; set; } = [];
 }
