@@ -1,4 +1,5 @@
 using System.Reflection.Metadata.Ecma335;
+using BGame.Entities.Gamenets.GamenetFacilities;
 using BGame.Entities.Gamenets.GamenetProperties;
 using BGame.Entities.Gamenets.Staffs;
 using BGame.Entities.Games;
@@ -26,4 +27,5 @@ public class Gamenet
     public HashSet<GamenetGame> Games { get; set; } = [];
     public HashSet<Staff> Staffs { get; set; } = [];
     public HashSet<Tournament> Tournaments { get; set; } = [];
+    public HashSet<GamenetFacility> Facilities { get; set; } = [];
 }

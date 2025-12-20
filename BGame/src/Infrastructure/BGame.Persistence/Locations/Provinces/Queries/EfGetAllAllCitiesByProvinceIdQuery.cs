@@ -16,6 +16,11 @@ public class EfGetAllAllCitiesByProvinceIdQuery(EfDataContext context) : GetAllC
             {
                 Id = c.Id,
                 Name = c.Name,
+                Coordinate = new GetCoordinateDto()
+                {
+                    Lat = c.CenterCoordinate.Latitude,
+                    Long = c.CenterCoordinate.Longitude
+                }
             }).ToListAsync();
     }
 }
