@@ -15,7 +15,7 @@ public class CompleteGamerProfileHandlerTests : BusinessIntegrationTest
     private readonly Mock<UnitOfWork> _unitOfWorkMock;
     private readonly Mock<GamerService> _gamerServiceMock;
     private readonly Mock<UserService> _userServiceMock;
-    private readonly CompleteGamerProfileCommandHandler _sut;
+    private readonly CompleteGamerProfileHandler _sut;
 
     public CompleteGamerProfileHandlerTests()
     {

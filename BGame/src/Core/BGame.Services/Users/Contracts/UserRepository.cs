@@ -23,4 +23,6 @@ public interface UserRepository : IRepository
     Task<bool> GamenetPhoneNumberExists(string phoneNumber);
     Task<bool> GamenetEmailExists(string phoneNumber);
     Task<bool> IdBlocked(string userId);
+    Task<User?> FindGamerByUsernameWithRoles(string username);
+    Task<User?> FindGamenetByUsernameWithRoles(string username);
 }

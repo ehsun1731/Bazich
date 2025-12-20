@@ -1,4 +1,5 @@
 using BGame.Application.Gamenet.AddGamenet;
+using BGame.Application.Gamenet.AddGamenet.Contracts;
 using BGame.Application.Gamenet.AddGamenet.Contracts.Commands;
 using BGame.Services.Common.Interfaces.identity;
 using BGame.Services.Common.Interfaces.Security;
@@ -15,7 +16,7 @@ namespace BGame.ApplicationIntegration.Test.Gamenets.AddGamenet;
 
 public class AddGamenetHandlerTests
 {
-    private readonly AddGamenetCommandHandler _sut;
+    private readonly AddGamenetHandler _sut;
     private readonly Mock<UserService> _userServiceMock;
     private readonly Mock<GamenetService> _gamenetServiceMock;
     private readonly Mock<UnitOfWork> _unitOfWorkMock;

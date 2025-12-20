@@ -93,9 +93,8 @@ public class TokenService(
     public string CreateRefreshToken()
     {
 
-        var token =
-            Convert.ToBase64String(RandomNumberGenerator.GetBytes(64))
-            + Guid.NewGuid();
+        var token = Convert.ToBase64String(
+            RandomNumberGenerator.GetBytes(64)) + Guid.NewGuid();
         return token;
     }
 }

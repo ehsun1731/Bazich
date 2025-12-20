@@ -1,4 +1,5 @@
 using BGame.Services.Common.Interfaces.identity;
+using BGame.Services.Common.Interfaces.identity.Exceptions;
 
 namespace BGame.Infrastructure.Identity;
 
@@ -13,4 +14,15 @@ public class IdentityService : IIdentityService
     {
         return BCrypt.Net.BCrypt.Verify(providedPassword, hashedPassword);
     }
+
+    public void VerifyPassword(string hashedPassword, string password)
+    {
+        var verified = BCrypt.Net.BCrypt.Verify(password, hashedPassword);
+        StopIfPasswordIsNotMatch(verified);
+    }
+
+    private void StopIfPasswordIsNotMatch(bool verified)
+        => _ = verified
+            ? throw new InvalidUsernameOrPasswordException()
+            : true;
 }
