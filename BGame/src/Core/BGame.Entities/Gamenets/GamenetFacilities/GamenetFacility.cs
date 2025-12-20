@@ -5,5 +5,5 @@ public class GamenetFacility
     public long Id { get; set; }
     public int FacilityId { get; set; }
     public long GamenetId { get; set; }
-    public required Gamenet Gamenet { get; set; }
+    public Gamenet Gamenet { get; set; } = default!;
 }

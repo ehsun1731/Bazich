@@ -8,6 +8,6 @@ public class GamenetPlatformsPrice
     public decimal PricePerHour { get; set; }
     public bool IsVip { get; set; }
     public long GamenetPlatformCountId { get; set; }
-    public required GamenetPlatformCount GamenetPlatformCount { get; set; }
+    public GamenetPlatformCount GamenetPlatformCount { get; set; } = default!;
 
 }

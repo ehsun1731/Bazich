@@ -11,7 +11,7 @@ public class FacilityEntityMap : IEntityTypeConfiguration<Facility>
         builder.ToTable(name: "Facilities");
         
         builder.HasKey(f => f.Id);
-        builder.Property( f => f.Id).ValueGeneratedOnAdd();
+        builder.Property(f => f.Id).ValueGeneratedOnAdd().IsRequired();
         builder.Property( f => f.Title).IsRequired().HasMaxLength(200);
     }
 }
