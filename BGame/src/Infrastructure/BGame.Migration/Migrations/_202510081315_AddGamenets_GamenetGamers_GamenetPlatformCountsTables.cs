@@ -90,7 +90,7 @@ public class _202510081315_AddedGamenets_GamenetGamersTables : Migration
     {
         Create.Table("GamenetFacilities")
             .WithColumn("Id").AsInt64().Identity().PrimaryKey().NotNullable()
-            .WithColumn("FacilityId").AsInt64().NotNullable()
+            .WithColumn("FacilityId").AsInt32().NotNullable()
             .WithColumn("GamenetId").AsInt64().NotNullable();
         
         Create.ForeignKey("FK_GamenetFacilities_GamenetId_Gamenets_Id")
@@ -105,8 +105,8 @@ public class _202510081315_AddedGamenets_GamenetGamersTables : Migration
             .WithColumn("Id").AsInt64().Identity().PrimaryKey().NotNullable()
             .WithColumn("Title").AsString(200).NotNullable()
             .WithColumn("Count").AsInt32().NotNullable()
-            .WithColumn("PricePerHour").AsDecimal().NotNullable()
-            .WithColumn("IsVip").AsBoolean().NotNullable()
+            .WithColumn("PricePerHour").AsDecimal(18, 2).NotNullable()
+            .WithColumn("IsVip").AsBoolean().WithDefaultValue(false).NotNullable()
             .WithColumn("GamenetPlatformCountId").AsInt64().NotNullable();
             
         Create.ForeignKey("FK_GamenetPlatformsPrices_GamenetPlatformCountId_GamenetPlatformCounts_Id")

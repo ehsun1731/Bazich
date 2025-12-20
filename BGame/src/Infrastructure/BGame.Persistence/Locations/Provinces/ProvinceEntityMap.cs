@@ -11,7 +11,7 @@ public class ProvinceEntityMap : IEntityTypeConfiguration<Province>
         builder.ToTable(name: "Provinces");
         
         builder.HasKey(keyExpression: x => x.Id);
-        builder.Property(propertyExpression: x => x.Id).ValueGeneratedOnAdd();
+        builder.Property(propertyExpression: x => x.Id).ValueGeneratedOnAdd().IsRequired();
         builder.Property(propertyExpression: x => x.Name).IsRequired().HasMaxLength(maxLength: 168);
     }
 }

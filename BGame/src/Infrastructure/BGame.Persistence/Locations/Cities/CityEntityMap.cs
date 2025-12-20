@@ -11,7 +11,7 @@ public class CityEntityMap : IEntityTypeConfiguration<City>
         builder.ToTable(name: "Cities");
 
         builder.HasKey(keyExpression: x => x.Id);
-        builder.Property(propertyExpression: x => x.Id).ValueGeneratedOnAdd();
+        builder.Property(propertyExpression: x => x.Id).ValueGeneratedOnAdd().IsRequired();
         builder.Property(propertyExpression: x => x.Name).IsRequired().HasMaxLength(maxLength: 168);
 
         builder.OwnsOne(navigationExpression: _ => _.CenterCoordinate, buildAction: coordinate =>
