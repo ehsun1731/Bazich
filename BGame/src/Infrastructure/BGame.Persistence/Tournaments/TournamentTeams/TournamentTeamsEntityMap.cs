@@ -12,7 +12,7 @@ public class TournamentTeamsEntityMap : IEntityTypeConfiguration<TournamentTeam>
         
         builder.HasKey(keyExpression: x => x.Id);
         
-        builder.Property(propertyExpression: x => x.Id).ValueGeneratedOnAdd();
+        builder.Property(propertyExpression: x => x.Id).ValueGeneratedOnAdd().IsRequired();
         builder.Property(propertyExpression: x => x.Place).IsRequired(required: false);
         builder.Property(propertyExpression: x => x.Title).IsRequired().HasMaxLength(maxLength: 100);
         builder.Property(propertyExpression: x => x.GamerId).IsRequired();

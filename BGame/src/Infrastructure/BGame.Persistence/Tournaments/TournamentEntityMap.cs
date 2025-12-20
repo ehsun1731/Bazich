@@ -11,7 +11,7 @@ public class TournamentEntityMap : IEntityTypeConfiguration<Tournament>
         builder.ToTable(name: "Tournaments");
         builder.HasKey(keyExpression: x => x.Id);
         
-        builder.Property(propertyExpression: x => x.Id).ValueGeneratedOnAdd();
+        builder.Property(propertyExpression: x => x.Id).ValueGeneratedOnAdd().IsRequired();
         builder.Property(propertyExpression: x => x.GameId).IsRequired();
         builder.Property(propertyExpression: x => x.Capacity).IsRequired();
         builder.Property(propertyExpression: x => x.Title).IsRequired().HasMaxLength(maxLength: 150);

@@ -12,7 +12,7 @@ public class StaffEntityMap : IEntityTypeConfiguration<Staff>
         
         builder.HasKey(keyExpression: x => x.Id);
         
-        builder.Property(propertyExpression: x => x.Id).ValueGeneratedOnAdd();
+        builder.Property(propertyExpression: x => x.Id).ValueGeneratedOnAdd().IsRequired();
         builder.Property(propertyExpression: x => x.StaffRole).IsRequired();
         builder.Property(propertyExpression: x => x.UserId).IsRequired().HasMaxLength(maxLength: 255);
 
