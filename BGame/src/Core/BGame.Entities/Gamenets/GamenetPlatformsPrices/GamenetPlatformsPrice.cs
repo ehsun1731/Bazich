@@ -1,4 +1,4 @@
-namespace BGame.Entities.Gamenets;
+namespace BGame.Entities.Gamenets.GamenetPlatformsPrices;
 
 public class GamenetPlatformsPrice
 {
