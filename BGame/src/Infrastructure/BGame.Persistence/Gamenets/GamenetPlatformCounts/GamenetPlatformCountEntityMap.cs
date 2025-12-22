@@ -1,4 +1,5 @@
 using BGame.Entities.Gamenets;
+using BGame.Entities.Gamenets.GamenetPlatformCounts;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

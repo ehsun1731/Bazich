@@ -1,4 +1,5 @@
 using BGame.Entities.Gamenets;
+using BGame.Entities.Gamenets.GamenetPlatformCounts;
 
 namespace BGame.TestTools.Gamenets.GamenetPlatformCounts;
 

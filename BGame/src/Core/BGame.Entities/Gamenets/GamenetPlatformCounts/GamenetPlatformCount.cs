@@ -1,7 +1,6 @@
 using BGame.Entities.Gamenets.GamenetPlatformsPrices;
-using BGame.Entities.Games.Platforms;
 
-namespace BGame.Entities.Gamenets;
+namespace BGame.Entities.Gamenets.GamenetPlatformCounts;
 
 public class GamenetPlatformCount
 {
