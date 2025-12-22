@@ -15,7 +15,6 @@ public class GamenetPlatformPricesBuilder
             Title = " test GamenetPlatformPrices",
             Count = 1,
             PricePerHour = 1,
-            IsVip = false,
             GamenetPlatformCountId = 1
         };
     }

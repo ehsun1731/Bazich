@@ -1,6 +1,7 @@
 using BGame.Entities.Users;
 using BGame.Persistence.Gamenets.GamenetPlatformsPrices.Queries;
 using BGame.Services.Gamenets.Contracts.Queries;
+using BGame.Services.Gamenets.GamenetPlatformsPrices.Contracts.Queries;
 using BGame.TestTools.Gamenets;
 using BGame.TestTools.Gamenets.GamenetPlatformCounts;
 using BGame.TestTools.Gamenets.GamenetPlatformsPrices;
@@ -40,7 +41,6 @@ public class GetPlatformsPriceQueryTests : BusinessIntegrationTest
             .WithTitle("platformPrice1")
             .WithCount(1)
             .WithPricePerHour(1)
-            .WithIsVip(false)
             .Build();
         Save(platformPrice);
         var platformPrice2 = new GamenetPlatformPricesBuilder()
@@ -67,6 +67,14 @@ public class GetPlatformsPriceQueryTests : BusinessIntegrationTest
             _.PricePerHour == platformPrice2.PricePerHour &&
             _.IsVip == platformPrice2.IsVip &&
             _.Media == platform.Media);
+    }
+
+    [Fact]
+    public async Task Execute_should_return_empty_list_with_GetPlatformsPriceQueryDto_type_properly()
+    {
+        Assert.Empty(
+            Assert.IsType<List<GetPlatformsPriceQueryDto>>(
+                await _sut.Execute("userId")));
     }
     
 }
