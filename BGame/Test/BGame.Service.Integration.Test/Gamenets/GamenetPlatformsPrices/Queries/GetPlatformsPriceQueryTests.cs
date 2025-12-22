@@ -1,8 +1,15 @@
+using BGame.Entities.Users;
 using BGame.Persistence.Gamenets.GamenetPlatformsPrices.Queries;
 using BGame.Services.Gamenets.Contracts.Queries;
+using BGame.TestTools.Gamenets;
+using BGame.TestTools.Gamenets.GamenetPlatformCounts;
+using BGame.TestTools.Gamenets.GamenetPlatformsPrices;
+using BGame.TestTools.Games.Platforms;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
+using FluentAssertions;
 
-namespace BGame.Service.Integration.Test.Gamenets.GamenetPlatformsPrices.Queries;
+namespace BGame.Service.Integration.Test.Gamenets.GamenetPlatformsPrices.
+    Queries;
 
 public class GetPlatformsPriceQueryTests : BusinessIntegrationTest
 {
@@ -11,6 +18,55 @@ public class GetPlatformsPriceQueryTests : BusinessIntegrationTest
     public GetPlatformsPriceQueryTests()
     {
         _sut = new EfGetPlatformsPriceQuery(SetupContext);
+    }
+
+    [Fact]
+    public async Task Execute_should_return_gamenet_platformsPrice_properly()
+    {
+        var gamenet = new GamenetBuilder()
+            .Build();
+        Save(gamenet);
+        var platform = new PlatformBuilder()
+            .Build();
+        Save(platform);
+        var platformCount = new GamenetPlatformCountsBuilder()
+            .WithPlatformId(platform.Id)
+            .WithGamenet(gamenet)
+            .WithGamenetId(gamenet.Id)
+            .Build();
+        Save(platformCount);
+        var platformPrice = new GamenetPlatformPricesBuilder()
+            .WithGamenetPlatformCountId(platformCount.Id)
+            .WithTitle("platformPrice1")
+            .WithCount(1)
+            .WithPricePerHour(1)
+            .WithIsVip(false)
+            .Build();
+        Save(platformPrice);
+        var platformPrice2 = new GamenetPlatformPricesBuilder()
+            .WithGamenetPlatformCountId(platformCount.Id)
+            .WithTitle("platformPrice2")
+            .WithCount(2)
+            .WithPricePerHour(2)
+            .WithIsVip(true)
+            .Build();
+        Save(platformPrice2);
+
+        var result = await _sut.Execute(gamenet.UserId);
+
+        result.Should().HaveCount(2);
+        result.Should().Contain(_ =>
+            _.Id == platformPrice.Id &&
+            _.Title == platformPrice.Title &&
+            _.PricePerHour == platformPrice.PricePerHour &&
+            _.IsVip == platformPrice.IsVip &&
+            _.Media == platform.Media);
+        result.Should().Contain(_ =>
+            _.Id == platformPrice2.Id &&
+            _.Title == platformPrice2.Title &&
+            _.PricePerHour == platformPrice2.PricePerHour &&
+            _.IsVip == platformPrice2.IsVip &&
+            _.Media == platform.Media);
     }
     
 }

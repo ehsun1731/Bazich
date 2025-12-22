@@ -3,7 +3,8 @@ using BGame.Application.Gamenet.CompleteProfile.Contracts.Command;
 using BGame.RestApi.Config.Api;
 using BGame.Services.Common.Interfaces.CurrentUsers;
 using BGame.Services.Gamenets.Contracts;
-using BGame.Services.Gamenets.Contracts.DTOs.Query;
+using BGame.Services.Gamenets.Contracts.Queries;
+using BGame.Services.Gamenets.GamenetPlatformsPrices.Contracts.Queries;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BGame.RestApi.Controllers.Gamenets;
@@ -11,6 +12,7 @@ namespace BGame.RestApi.Controllers.Gamenets;
 public class GamenetController(
     CompleteGamenetProfileHandler completeGamenetProfileHandler,
     GamenetService gamenetService,
+    GetPlatformsPriceQuery getPlatformsPriceQuery,
     CurrentUserService  currentUserService)
     : BaseApiController
 {
@@ -21,11 +23,11 @@ public class GamenetController(
         await completeGamenetProfileHandler.Handle(userId!, cmd);
     }
 
-    // [HttpGet("platforms-price")]
-    // public async Task <List<GetPlatformsPriceQueryDto>> GetPlatformsPrice()
-    // {
-    //     var userId = currentUserService.UserId;
-    //    
-    // }
+    [HttpGet("platforms-price")]
+    public async Task<List<GetPlatformsPriceQueryDto>> GetPlatformsPrice()
+    {
+        var gamenetUserId = currentUserService.UserId;
+        return await getPlatformsPriceQuery.Execute(gamenetUserId!);
+    }
     
 }

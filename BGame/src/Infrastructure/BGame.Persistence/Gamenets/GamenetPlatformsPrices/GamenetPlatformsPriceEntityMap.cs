@@ -15,7 +15,7 @@ public class GamenetPlatformsPriceEntityMap : IEntityTypeConfiguration<GamenetPl
         builder.Property(_=>_.Title).HasMaxLength(200).IsRequired();
         builder.Property(_=>_.Count).IsRequired();
         builder.Property(_=>_.PricePerHour).IsRequired();
-        builder.Property(_=>_.IsVip).HasDefaultValue(false).IsRequired();
+        builder.Property(_=>_.IsVip).IsRequired();
         builder.Property(_=>_.GamenetPlatformCountId).IsRequired();
         
         builder.HasOne(_ => _.GamenetPlatformCount)
