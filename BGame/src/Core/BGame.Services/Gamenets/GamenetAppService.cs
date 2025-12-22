@@ -1,4 +1,5 @@
 using BGame.Entities.Gamenets;
+using BGame.Entities.Gamenets.GamenetPlatformCounts;
 using BGame.Services.Gamenets.Contracts;
 using BGame.Services.Gamenets.Contracts.DTOs.Request;
 using BGame.Services.UnitOfWorks;

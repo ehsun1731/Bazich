@@ -1,7 +1,7 @@
-using BGame.Services.ExtendedServices.Contracts;
+using BGame.Services.ExtendedServiceTokens.Contracts;
 using BGame.Services.UnitOfWorks;
 
-namespace BGame.Services.ExtendedServices;
+namespace BGame.Services.ExtendedServiceTokens;
 
 public class ExtendedServiceTokenAppService (
     ExtendedServiceTokenService service,
