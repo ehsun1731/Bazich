@@ -3,7 +3,7 @@ using BGame.Entities.Gamenets.GamenetPlatformCounts;
 using BGame.Entities.Gamenets.GamenetPlatformsPrices;
 using BGame.Entities.Games.Platforms;
 using BGame.Persistence.DataContext;
-using BGame.Services.Gamenets.Contracts.Queries;
+using BGame.Services.Gamenets.GamenetPlatformsPrices.Contracts.DTOs;
 using BGame.Services.Gamenets.GamenetPlatformsPrices.Contracts.Queries;
 using Microsoft.EntityFrameworkCore;
 
