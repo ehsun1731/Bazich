@@ -10,7 +10,7 @@ public interface UserService : IService
     Task<string> AddGamerUser(AddGamerUserDto dto);
     Task<BaseUserInformationDto> AddGamerRole(string id);
     Task<FindUserResponseDto> FindByUsername(string username);
-    Task<BaseUserInformationDto> AddGamenetRole(string id);
+    Task<BaseUserInformationDto> AddGamenetRole(string id, long gamenetId); 
     Task UpdateGamerUser(string userId, UpdateGamerUserDto dto);
     Task CompleteProfile(string id);
     Task<string> AddGamenetUser(AddGamenetUserDto dto);

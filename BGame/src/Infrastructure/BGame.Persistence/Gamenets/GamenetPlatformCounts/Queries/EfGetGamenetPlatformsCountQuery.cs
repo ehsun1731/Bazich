@@ -17,18 +17,19 @@ public class EfGetGamenetPlatformsCountQuery(
         var query = (
             from platform in context.Set<Platform>()
             join platformCount in context.Set<GamenetPlatformCount>()
+                    .Where(_=>_.Gamenet.UserId == gamenetUserId)
                 on platform.Id equals platformCount.PlatformId
                 into platformCounts
             from platformCount in platformCounts.DefaultIfEmpty()
-            where (platformCount == null ||
-                  platformCount.Gamenet.UserId == gamenetUserId)
             select new GetGamenetPlatformsCountQueryDto()
             {
                 Id = platform.Id,
                 Title = platform.Title,
                 Description = platform.Description,
                 Media = platform.Media,
-                Count = platformCount != null ? platformCount.SlotCount : 0
+                Count = platformCount is not null 
+                    ? platformCount.SlotCount - platformCount.PlatformsPrices.Sum(_=>_.Count) 
+                    : 0
             }
         ).ToListAsync();
         return query;
