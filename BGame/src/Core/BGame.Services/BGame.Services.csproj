@@ -17,8 +17,6 @@
       <Folder Include="Gamenets\GamenetFacilities\Facilities\Contracts\DTOs\" />
       <Folder Include="Gamenets\GamenetFacilities\Facilities\Contracts\Queries\" />
       <Folder Include="Gamenets\GamenetFacilities\Facilities\Exceptions\" />
-      <Folder Include="Gamenets\GamenetPlatformCounts\Contracts\DTOs\" />
-      <Folder Include="Gamenets\GamenetPlatformCounts\Contracts\Queries\" />
       <Folder Include="Gamenets\GamenetPlatformCounts\Exceptions\" />
       <Folder Include="Gamenets\GamenetPlatformsPrices\Contracts\DTOs\" />
       <Folder Include="Gamenets\GamenetPlatformsPrices\Exceptions\" />

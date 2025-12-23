@@ -4,6 +4,8 @@ using BGame.RestApi.Config.Api;
 using BGame.Services.Common.Interfaces.CurrentUsers;
 using BGame.Services.Gamenets.Contracts;
 using BGame.Services.Gamenets.Contracts.Queries;
+using BGame.Services.Gamenets.GamenetPlatformCounts.Contracts.DTOs.Queries;
+using BGame.Services.Gamenets.GamenetPlatformCounts.Contracts.Queries;
 using BGame.Services.Gamenets.GamenetPlatformsPrices.Contracts.Queries;
 using Microsoft.AspNetCore.Mvc;
 
@@ -13,6 +15,7 @@ public class GamenetController(
     CompleteGamenetProfileHandler completeGamenetProfileHandler,
     GamenetService gamenetService,
     GetPlatformsPriceQuery getPlatformsPriceQuery,
+    GetGamenetPlatformsCountQuery getGamenetPlatformsCountQuery,
     CurrentUserService  currentUserService)
     : BaseApiController
 {
@@ -29,5 +32,12 @@ public class GamenetController(
         var gamenetUserId = currentUserService.UserId;
         return await getPlatformsPriceQuery.Execute(gamenetUserId!);
     }
-    
+
+    [HttpGet("platforms-count")]
+    public async Task<List<GetGamenetPlatformsCountQueryDto>>
+        GetGamenetPlatformsCount()
+    {
+        var gamenetUserId = currentUserService.UserId;
+        return await getGamenetPlatformsCountQuery.Execute(gamenetUserId!);
+    }
 }
