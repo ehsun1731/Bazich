@@ -1,7 +1,7 @@
 using BGame.Contracts;
-using BGame.Services.Gamenets.GamenetPlatformsPrices.Contracts.Queries;
+using BGame.Services.Gamenets.GamenetPlatformsPrices.Contracts.DTOs;
 
-namespace BGame.Services.Gamenets.Contracts.Queries;
+namespace BGame.Services.Gamenets.GamenetPlatformsPrices.Contracts.Queries;
 
 public interface GetPlatformsPriceQuery : IQuery
 {

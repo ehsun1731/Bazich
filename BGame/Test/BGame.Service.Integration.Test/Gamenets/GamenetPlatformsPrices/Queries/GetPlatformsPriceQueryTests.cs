@@ -1,6 +1,6 @@
 using BGame.Entities.Users;
 using BGame.Persistence.Gamenets.GamenetPlatformsPrices.Queries;
-using BGame.Services.Gamenets.Contracts.Queries;
+using BGame.Services.Gamenets.GamenetPlatformsPrices.Contracts.DTOs;
 using BGame.Services.Gamenets.GamenetPlatformsPrices.Contracts.Queries;
 using BGame.TestTools.Gamenets;
 using BGame.TestTools.Gamenets.GamenetPlatformCounts;
