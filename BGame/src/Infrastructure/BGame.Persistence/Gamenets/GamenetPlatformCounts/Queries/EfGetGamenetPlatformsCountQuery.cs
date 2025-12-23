@@ -29,7 +29,6 @@ public class EfGetGamenetPlatformsCountQuery(
                 Media = platform.Media,
                 Count = platformCount != null
                     ? platformCount.SlotCount
-                      - platformCount.PlatformsPrices.Sum(_ => _.Count)
                     : 0
             }
         ).ToListAsync();
