@@ -16,19 +16,19 @@ public class EfGetGamenetFacilitiesQuery(
         string gamenetUserId)
     {
         var query = (
-            from gamenetFacility in context.Set<GamenetFacility>()
-            where gamenetFacility.Gamenet.UserId == gamenetUserId
-            join facility in context.Set<Facility>()
-                on gamenetFacility.FacilityId equals facility.Id
-                into facilityGroup
-            from facility in facilityGroup.DefaultIfEmpty()
+            from facility in context.Set<Facility>()
+            join gamenetFacility in context.Set<GamenetFacility>()
+                on facility.Id equals gamenetFacility.FacilityId
+                into gamenetFacilities
+            from gamenetFacility in gamenetFacilities.DefaultIfEmpty()
+            where gamenetFacility == null || gamenetFacility.Gamenet.UserId == gamenetUserId
             select new GetGamenetFacilitiesQueryDto
             {
-                Id = gamenetFacility.Id,
-                Title = facility?.Title ?? string.Empty,
-                IsActive = facility != null
+                Id = facility.Id,
+                Title = facility.Title,
+                IsActive = gamenetFacility != null ? true : false,
             }
-            ).ToListAsync();
+        ).ToListAsync();
         return query;
     }
 }
