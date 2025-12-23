@@ -1,5 +1,6 @@
 using BGame.Entities.Gamenets.GamenetFacilities;
 using BGame.Entities.Gamenets.GamenetFacilities.Facilities;
+using BGame.Entities.Users;
 using BGame.Persistence.DataContext;
 using BGame.Services.Gamenets.GamenetFacilities.Contracts.DTOs;
 using BGame.Services.Gamenets.GamenetFacilities.Contracts.Queries;
@@ -17,16 +18,16 @@ public class EfGetGamenetFacilitiesQuery(
     {
         var query = (
             from facility in context.Set<Facility>()
-            join gamenetFacility in context.Set<GamenetFacility>()
-                on facility.Id equals gamenetFacility.FacilityId
+            join gFacility in context.Set<GamenetFacility>()
+                    .Where(_ => _.Gamenet.UserId == gamenetUserId)
+                on facility.Id equals gFacility.FacilityId
                 into gamenetFacilities
             from gamenetFacility in gamenetFacilities.DefaultIfEmpty()
-            where gamenetFacility == null || gamenetFacility.Gamenet.UserId == gamenetUserId
             select new GetGamenetFacilitiesQueryDto
             {
                 Id = facility.Id,
                 Title = facility.Title,
-                IsActive = gamenetFacility != null ? true : false,
+                IsActive = gamenetFacility != null,
             }
         ).ToListAsync();
         return query;
