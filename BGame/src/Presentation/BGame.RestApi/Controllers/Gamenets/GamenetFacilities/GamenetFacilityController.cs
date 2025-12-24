@@ -9,7 +9,7 @@ public class GamenetFacilityController(
     GetGamenetFacilitiesQuery getGamenetFacilitiesQuery
     ) : BaseApiController
 {
-    [HttpGet("facilities")]//gamenet
+    [HttpGet()]//gamenet
     public async Task<List<GetGamenetFacilitiesQueryDto>>
         GetGamenetFacilities( long gamenetId )
     {

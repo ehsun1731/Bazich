@@ -10,7 +10,7 @@ public class GamenetPlatformsPriceController(
     : BaseApiController
 
 {
-    [HttpGet("platforms-price")]//gamenet
+    [HttpGet()]//gamenet
     public async Task<List<GetPlatformsPriceQueryDto>> GetPlatformsPrice( long gamenetId )
     {
      

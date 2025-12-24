@@ -11,7 +11,7 @@ public class GamenetPlatformCountController(
 {
     
 
-    [HttpGet("platforms-count")]//gamenet
+    [HttpGet()]//gamenet
     public async Task<List<GetGamenetPlatformsCountQueryDto>>
         GetGamenetPlatformsCount( long gamenetId )
     {
