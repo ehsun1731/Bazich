@@ -35,7 +35,7 @@ public class GetGamenetFacilitiesQueryTests : BusinessIntegrationTest
             .Build();
         Save(gamenetFacility);
 
-        var result = await _sut.Execute(gamenet.UserId);
+        var result = await _sut.Execute(gamenet.Id);
 
         result.Should().HaveCount(2);
         result.Should().Contain(dto =>
@@ -47,12 +47,13 @@ public class GetGamenetFacilitiesQueryTests : BusinessIntegrationTest
             dto.Title == facility2.Title &&
             dto.IsActive == false);
     }
-    [Fact]
-    public async Task Execute_should_return_empty_list_with_GetPlatformsPriceQueryDto_type_properly()
+    [Theory]
+    [InlineData(-1)]
+    public async Task Execute_should_return_empty_list_with_GetPlatformsPriceQueryDto_type_properly(long gamenetId)
     {
-        var fakeGamenetUserId = Guid.NewGuid().ToString();;
+        
         Assert.Empty(
             Assert.IsType<List<GetGamenetFacilitiesQueryDto>>(
-                await _sut.Execute(fakeGamenetUserId)));
+                await _sut.Execute(gamenetId)));
     }
 }

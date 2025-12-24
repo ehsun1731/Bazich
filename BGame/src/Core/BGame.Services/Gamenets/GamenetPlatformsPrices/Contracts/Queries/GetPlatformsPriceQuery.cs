@@ -5,5 +5,5 @@ namespace BGame.Services.Gamenets.GamenetPlatformsPrices.Contracts.Queries;
 
 public interface GetPlatformsPriceQuery : IQuery
 {
-    Task<List<GetPlatformsPriceQueryDto>> Execute(string gamenetUserId);
+    Task<List<GetPlatformsPriceQueryDto>> Execute(long gamenetId);
 }

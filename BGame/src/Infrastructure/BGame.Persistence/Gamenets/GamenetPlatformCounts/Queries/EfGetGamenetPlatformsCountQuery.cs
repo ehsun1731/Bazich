@@ -12,16 +12,16 @@ public class EfGetGamenetPlatformsCountQuery(
     : GetGamenetPlatformsCountQuery
 {
     public Task<List<GetGamenetPlatformsCountQueryDto>> Execute(
-        string gamenetUserId)
+        long gamenetId)
     {
         var query = (
             from platform in context.Set<Platform>()
             join platformCount in context.Set<GamenetPlatformCount>()
+                    .Where(_ => _.Gamenet.Id == gamenetId)
                 on platform.Id equals platformCount.PlatformId
                 into platformCounts
             from platformCount in platformCounts.DefaultIfEmpty()
-            where (platformCount == null ||
-                  platformCount.Gamenet.UserId == gamenetUserId)
+            
             select new GetGamenetPlatformsCountQueryDto()
             {
                 Id = platform.Id,

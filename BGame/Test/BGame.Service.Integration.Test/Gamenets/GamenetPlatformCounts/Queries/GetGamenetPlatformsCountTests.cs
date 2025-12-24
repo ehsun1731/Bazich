@@ -43,7 +43,7 @@ public class GetGamenetPlatformsCountTests : BusinessIntegrationTest
             .Build();
         Save(platformCount);
 
-        var result = await _sut.Execute(gamenet.UserId);
+        var result = await _sut.Execute(gamenet.Id);
 
         result.Should().HaveCount(2);
         result.Should().Contain(dto =>
@@ -60,12 +60,13 @@ public class GetGamenetPlatformsCountTests : BusinessIntegrationTest
             dto.Media == platform2.Media &&
             dto.Count == 0);
     }
-    [Fact]
+    [Theory]
+    [InlineData(-1)]
     public async Task
-        Execute_should_return_empty_list_with_GetGamenetPlatformsCountQueryDto_type_properly()
+        Execute_should_return_empty_list_with_GetGamenetPlatformsCountQueryDto_type_properly(long gamenetId)
     {
         Assert.Empty(
             Assert.IsType<List<GetGamenetPlatformsCountQueryDto>>(
-                await _sut.Execute("userId")));
+                await _sut.Execute(gamenetId)));
     }
 }

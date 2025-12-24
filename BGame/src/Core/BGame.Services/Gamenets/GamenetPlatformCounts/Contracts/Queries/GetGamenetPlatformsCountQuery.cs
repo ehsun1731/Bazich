@@ -5,5 +5,5 @@ namespace BGame.Services.Gamenets.GamenetPlatformCounts.Contracts.Queries;
 
 public interface GetGamenetPlatformsCountQuery : IQuery
 {
-    Task<List <GetGamenetPlatformsCountQueryDto>> Execute(string gamenetUserId);
+    Task<List <GetGamenetPlatformsCountQueryDto>> Execute(long gamenetId);
 }
