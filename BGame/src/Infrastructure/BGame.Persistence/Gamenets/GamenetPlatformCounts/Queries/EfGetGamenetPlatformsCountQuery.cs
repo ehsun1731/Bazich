@@ -21,14 +21,15 @@ public class EfGetGamenetPlatformsCountQuery(
                 on platform.Id equals platformCount.PlatformId
                 into platformCounts
             from platformCount in platformCounts.DefaultIfEmpty()
-            
             select new GetGamenetPlatformsCountQueryDto()
             {
                 Id = platform.Id,
                 Title = platform.Title,
                 Description = platform.Description,
                 Media = platform.Media,
-                Count = platformCount != null ? platformCount.SlotCount : 0
+                Count = platformCount != null
+                    ? platformCount.SlotCount
+                    : 0
             }
         ).ToListAsync();
         return query;
