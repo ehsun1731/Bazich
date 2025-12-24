@@ -95,7 +95,7 @@ public class UserAppService(
         };
     }
 
-    public async Task<BaseUserInformationDto> AddGamenetRole(string id)
+    public async Task<BaseUserInformationDto> AddGamenetRole(string id, long gamenetId)
     {
         var user = await repository.FindByIdWithRoleDetails(id);
         var gamenetRole = await roleRepository.FindGamenetRole();
@@ -111,6 +111,7 @@ public class UserAppService(
         return new BaseUserInformationDto
         {
             Id = user.Id,
+            GamenetId = gamenetId.ToString(),
             Username = user.Username,
             Email = user.Email,
             PhoneNumber = user.PhoneNumber,

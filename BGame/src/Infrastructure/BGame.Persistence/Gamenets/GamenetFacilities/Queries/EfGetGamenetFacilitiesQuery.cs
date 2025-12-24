@@ -14,12 +14,12 @@ public class EfGetGamenetFacilitiesQuery(
     : GetGamenetFacilitiesQuery
 {
     public Task<List<GetGamenetFacilitiesQueryDto>> Execute(
-        string gamenetUserId)
+        long gameneId)
     {
         var query = (
             from facility in context.Set<Facility>()
             join gFacility in context.Set<GamenetFacility>()
-                    .Where(_ => _.Gamenet.UserId == gamenetUserId)
+                    .Where(_ => _.Gamenet.Id == gameneId)
                 on facility.Id equals gFacility.FacilityId
                 into gamenetFacilities
             from gamenetFacility in gamenetFacilities.DefaultIfEmpty()

@@ -40,9 +40,9 @@ public class AddGamenetCommandHandler(
                 Licence = cmd.Gamenet.Licence,
                 LandLinePhone = cmd.Gamenet.LandLinePhone,
             };
-            await gamenetService.Add(gamenetDto);
+            var gamenetId = await gamenetService.Add(gamenetDto);
 
-            var response = await userService.AddGamenetRole(userId);
+            var response = await userService.AddGamenetRole(userId,gamenetId);
             var jwt = tokenService.GenerateToken(response);
 
             await unitOfWork.Commit();

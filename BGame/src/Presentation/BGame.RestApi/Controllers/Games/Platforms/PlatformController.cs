@@ -22,13 +22,13 @@ public class PlatformController (
     }
     
     
-    [HttpGet("gamer-platforms")]
+    [HttpGet("for-gamer")]
     public async Task<List<GetGamerPlatformsQueryDto>> GetGamerPlatforms()
     {
         return await getGamerPlatformsQuery.Execute();
     }
 
-    [HttpGet("gamenet-platforms")]
+    [HttpGet("for-gamenet")]
     public async Task<List<GetGameNetPlatformsQueryDto>> GetGamenetPlatforms()
     {
         return await getGamenetPlatformsQuery.Execute();
