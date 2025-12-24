@@ -37,7 +37,7 @@ public class GamenetController(
     public async Task<List<GetGamenetFacilitiesQueryDto>>
         GetGamenetFacilities()
     {
-        var gamenetUserId = currentUserService.UserId;
+        var gamenetUserId = currentUserService
         return await getGamenetFacilitiesQuery.Execute(gamenetUserId!);
     }
     
