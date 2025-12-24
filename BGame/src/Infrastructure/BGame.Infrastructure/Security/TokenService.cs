@@ -3,6 +3,7 @@ using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
 using BGame.Services.Common.Interfaces.Security;
+using BGame.Services.Common.Interfaces.Security.DTOs;
 using BGame.Services.Users.Contracts.DTOs.Response;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;

@@ -3,6 +3,7 @@ using BGame.Application.Auth.LoginGamer.Contracts;
 using BGame.Application.Auth.LoginGamer.Contracts.Commands;
 using BGame.Services.Common.Interfaces.identity;
 using BGame.Services.Common.Interfaces.Security;
+using BGame.Services.Common.Interfaces.Security.DTOs;
 using BGame.Services.Security.RefreshTokens.Contracts;
 using BGame.Services.Security.RefreshTokens.Contracts.DTOs.Request;
 using BGame.Services.Security.UserDevices.Contracts;

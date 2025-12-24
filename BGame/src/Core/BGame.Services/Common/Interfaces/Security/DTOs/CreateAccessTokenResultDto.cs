@@ -1,4 +1,4 @@
-namespace BGame.Services.Common.Interfaces.Security;
+namespace BGame.Services.Common.Interfaces.Security.DTOs;
 
 public class CreateAccessTokenResultDto
 {

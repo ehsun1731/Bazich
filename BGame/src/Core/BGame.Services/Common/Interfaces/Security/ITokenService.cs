@@ -1,3 +1,4 @@
+using BGame.Services.Common.Interfaces.Security.DTOs;
 using BGame.Services.Users.Contracts.DTOs.Response;
 
 namespace BGame.Services.Common.Interfaces.Security;
