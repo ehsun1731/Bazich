@@ -15,12 +15,10 @@ public class EfGetPlatformsPriceQuery(EfDataContext context)
     public async Task<List<GetPlatformsPriceQueryDto>> Execute(long gamenetId)
     {
         var query = await (
-            from platformCount in context.Set<GamenetPlatformCount>()
-            where platformCount.Gamenet.Id == gamenetId
+            from platformPrice in context.Set<GamenetPlatformsPrice>()
+            where platformPrice.GamenetPlatformCount.GamenetId == gamenetId
             join platform in context.Set<Platform>()
-                on platformCount.PlatformId equals platform.Id
-            join platformPrice in context.Set<GamenetPlatformsPrice>()
-                on platformCount.Id equals platformPrice.GamenetPlatformCountId
+                on platformPrice.GamenetPlatformCount.PlatformId equals platform.Id
             select new GetPlatformsPriceQueryDto()
             {
                 Id = platformPrice.Id,
