@@ -30,15 +30,13 @@
     <ItemGroup>
       <Folder Include="ExtendedServices\Queries\" />
       <Folder Include="Gamenets\GamenetFacilities\Facilities\Queries\" />
-      <Folder Include="Gamenets\GamenetFacilities\Queries\" />
-<<<<<<< HEAD
+
       <Folder Include="Gamenets\GamenetFacilities\Queries\" />
       <Folder Include="Gamenets\GamenetPlatformCounts\Queries\" />
-=======
+
       <Folder Include="Gamenets\GamenetPlatformCounts\Queries\" />
       <Folder Include="Gamenets\GamenetFacilities\Queries\" />
->>>>>>> 5ea1701728fefb6db084e5b1c07fc296cd290851
-      <Folder Include="Gamenets\GamenetFacilities\Queries\" />
+
     </ItemGroup>
 
 </Project>
