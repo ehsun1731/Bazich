@@ -1,3 +1,4 @@
+using BGame.Persistence.Gamenets;
 using BGame.Persistence.Gamenets.GamenetFacilities.Facilities;
 using BGame.Persistence.UnitOfWorks;
 using BGame.Services.Gamenets.Contracts;
@@ -10,15 +11,17 @@ public static class FacilityServiceFactory
 {
     public static FacilityService Generate(
         EfDataContext context,
-        FacilityRepository? repository = null
+        FacilityRepository? repository = null,
+        GamenetRepository? gamenetRepository = null
     )
     {
         var unitOfWork = new EfUnitOfWork(context);
-        repository ??= new EfFacilityRepository();
+        repository ??= new EfFacilityRepository(context);
+        gamenetRepository ??= new EfGamenetRepository(context);
         return new FacilityAppService(
             unitOfWork,
-            repository
+            repository,
+            gamenetRepository
         );
-
     }
 }

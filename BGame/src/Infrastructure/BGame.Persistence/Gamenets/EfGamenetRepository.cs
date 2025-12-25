@@ -1,4 +1,5 @@
 using BGame.Entities.Gamenets;
+using BGame.Entities.Gamenets.GamenetFacilities;
 using BGame.Entities.Users;
 using BGame.Persistence.DataContext;
 using BGame.Services.Gamenets.Contracts;
@@ -22,5 +23,14 @@ public class EfGamenetRepository(
     public async Task<Gamenet?> FindByUserId(string userId)
     => await _gamenets.FirstOrDefaultAsync(_ =>
         _.UserId == userId && !_.IsDeleted);
-    
+
+    public async Task<Gamenet> FindGamenetWithFacilitiesById(
+        long gamenetId)
+        => await _gamenets
+            .Include(_ => _.Facilities)
+            .FirstOrDefaultAsync(gamenet => gamenet.Id == gamenetId);
+
+
+
+
 }
