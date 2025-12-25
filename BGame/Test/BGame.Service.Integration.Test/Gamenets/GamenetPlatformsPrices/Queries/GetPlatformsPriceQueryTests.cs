@@ -52,7 +52,7 @@ public class GetPlatformsPriceQueryTests : BusinessIntegrationTest
             .Build();
         Save(platformPrice2);
 
-        var result = await _sut.Execute(gamenet.UserId);
+        var result = await _sut.Execute(gamenet.Id);
 
         result.Should().HaveCount(2);
         result.Should().Contain(_ =>
@@ -69,12 +69,13 @@ public class GetPlatformsPriceQueryTests : BusinessIntegrationTest
             _.Media == platform.Media);
     }
 
-    [Fact]
-    public async Task Execute_should_return_empty_list_with_GetPlatformsPriceQueryDto_type_properly()
+    [Theory]
+    [InlineData(-1)]
+    public async Task Execute_should_return_empty_list_with_GetPlatformsPriceQueryDto_type_properly(long gamenetId)
     {
         Assert.Empty(
             Assert.IsType<List<GetPlatformsPriceQueryDto>>(
-                await _sut.Execute("userId")));
+                await _sut.Execute(gamenetId)));
     }
     
 }

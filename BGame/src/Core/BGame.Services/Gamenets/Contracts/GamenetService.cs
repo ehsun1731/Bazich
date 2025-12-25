@@ -6,6 +6,6 @@ namespace BGame.Services.Gamenets.Contracts;
 
 public interface GamenetService : IService
 {
-    Task Add(AddGamenetDto dto);
+    Task<long> Add(AddGamenetDto dto);
     Task CompleteProfile(string userId, CompleteGamenetProfileDto dto);
 }

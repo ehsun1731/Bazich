@@ -14,8 +14,6 @@ namespace BGame.RestApi.Controllers.Gamenets;
 public class GamenetController(
     CompleteGamenetProfileHandler completeGamenetProfileHandler,
     GamenetService gamenetService,
-    GetPlatformsPriceQuery getPlatformsPriceQuery,
-    GetGamenetFacilitiesQuery getGamenetFacilitiesQuery,
     CurrentUserService  currentUserService)
     : BaseApiController
 {
@@ -25,20 +23,5 @@ public class GamenetController(
         var userId = currentUserService.UserId;
         await completeGamenetProfileHandler.Handle(userId!, cmd);
     }
-
-    [HttpGet("platforms-price")]
-    public async Task<List<GetPlatformsPriceQueryDto>> GetPlatformsPrice()
-    {
-        var gamenetUserId = currentUserService.UserId;
-        return await getPlatformsPriceQuery.Execute(gamenetUserId!);
-    }
-
-    [HttpGet("facilities")]
-    public async Task<List<GetGamenetFacilitiesQueryDto>>
-        GetGamenetFacilities()
-    {
-        var gamenetUserId = currentUserService
-        return await getGamenetFacilitiesQuery.Execute(gamenetUserId!);
-    }
-    
+   
 }
