@@ -1,4 +1,4 @@
-namespace BGame.Services.Gamenets.GamenetPlatformsPrices.Contracts.DTOs;
+namespace BGame.Services.Gamenets.GamenetPlatformsPrices.Contracts.DTOs.Queries;
 
 public class GetPlatformsPriceQueryDto
 {

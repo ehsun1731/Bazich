@@ -1,6 +1,7 @@
 using BGame.RestApi.Config.Api;
 using BGame.Services.Common.Interfaces.CurrentUsers;
 using BGame.Services.Gamenets.GamenetPlatformsPrices.Contracts.DTOs;
+using BGame.Services.Gamenets.GamenetPlatformsPrices.Contracts.DTOs.Queries;
 using BGame.Services.Gamenets.GamenetPlatformsPrices.Contracts.Queries;
 using Microsoft.AspNetCore.Mvc;
 
