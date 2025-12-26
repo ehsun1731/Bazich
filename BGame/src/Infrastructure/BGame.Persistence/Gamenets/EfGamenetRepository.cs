@@ -24,7 +24,7 @@ public class EfGamenetRepository(
     => await _gamenets.FirstOrDefaultAsync(_ =>
         _.UserId == userId && !_.IsDeleted);
 
-    public async Task<Gamenet> FindGamenetWithFacilitiesById(
+    public async Task<Gamenet?> FindGamenetWithFacilitiesById(
         long gamenetId)
         => await _gamenets
             .Include(_ => _.Facilities)

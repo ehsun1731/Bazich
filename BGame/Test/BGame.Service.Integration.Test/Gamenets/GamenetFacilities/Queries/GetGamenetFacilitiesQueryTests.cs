@@ -1,5 +1,6 @@
 using BGame.Persistence.Gamenets.GamenetFacilities.Queries;
 using BGame.Services.Gamenets.GamenetFacilities.Contracts.DTOs;
+using BGame.Services.Gamenets.GamenetFacilities.Contracts.DTOs.Queries;
 using BGame.Services.Gamenets.GamenetFacilities.Contracts.Queries;
 using BGame.TestTools.Gamenets;
 using BGame.TestTools.Gamenets.GamenetFacilities;

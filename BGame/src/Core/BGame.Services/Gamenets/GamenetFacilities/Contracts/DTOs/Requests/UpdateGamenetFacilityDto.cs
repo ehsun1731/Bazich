@@ -1,8 +1,8 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace BGame.Services.Gamenets.GamenetFacilities.Facilities.Contracts.DTOs.Requests;
+namespace BGame.Services.Gamenets.GamenetFacilities.Contracts.DTOs.Requests;
 
-public class UpdateFacilityDto
+public class UpdateGamenetFacilityDto
 {
     [Required]
     public List<UpdateFacilityItemDto> Facilities { get; set; } = [];

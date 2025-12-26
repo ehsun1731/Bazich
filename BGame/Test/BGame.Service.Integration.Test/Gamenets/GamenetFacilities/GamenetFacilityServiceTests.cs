@@ -1,8 +1,78 @@
+using BGame.Entities.Gamenets;
+using BGame.Services.Gamenets.GamenetFacilities.Contracts;
+using BGame.Services.Gamenets.GamenetFacilities.Contracts.DTOs.Requests;
+using BGame.TestTools.Gamenets;
+using BGame.TestTools.Gamenets.GamenetFacilities;
+using BGame.TestTools.Gamenets.GamenetFacilities.Facilities;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
+using FluentAssertions;
+using Microsoft.EntityFrameworkCore;
 
 namespace BGame.Service.Integration.Test.Gamenets.GamenetFacilities;
 
 public class GamenetFacilityServiceTests : BusinessIntegrationTest
 {
-    
+    private readonly GamenetFacilityService _sut;
+
+    public GamenetFacilityServiceTests()
+    {
+        _sut=GamenetFacilityServiceFactory.Generate(SetupContext);
+    }
+
+    [Fact]
+    public async Task Update_should_update_facilities_properly()
+    {
+        var gamenet = new GamenetBuilder().Build();
+        Save(gamenet);
+        var facility1 = new FacilityBuilder().Build();
+        Save(facility1);
+        var facility2 = new FacilityBuilder().Build();
+        Save(facility2);
+        var facility3 = new FacilityBuilder().Build();
+        Save(facility3);
+        var gamenetFacility = new GamenetFacilityBuilder()
+            .WithGamenetId(gamenet.Id)
+            .WithFacilityId(facility1.Id)
+            .Build();
+        Save(gamenetFacility);
+        var gamenetFacility2 = new GamenetFacilityBuilder()
+            .WithGamenetId(gamenet.Id)
+            .WithFacilityId(facility2.Id)
+            .Build();
+        Save(gamenetFacility2);
+        var dto = new UpdateGamenetFacilityDto()
+        {
+            Facilities =
+            [
+                new UpdateGamenetFacilityDto.UpdateFacilityItemDto
+                {
+                    Id = facility1.Id,
+                    IsActive = false
+                },
+                new UpdateGamenetFacilityDto.UpdateFacilityItemDto
+                {
+                    Id = facility2.Id,
+                    IsActive = true
+                },
+                new UpdateGamenetFacilityDto.UpdateFacilityItemDto
+                {
+                    Id = facility3.Id,
+                    IsActive = true
+                }
+            ]
+        };
+
+        await _sut.Update(dto, gamenet.Id);
+
+        var result = await ReadContext.Set<Gamenet>()
+            .Include(_ => _.Facilities)
+            .SingleOrDefaultAsync();
+        result!.Facilities.Should().HaveCount(2);
+        result.Facilities.Should().ContainSingle(x =>
+            x.FacilityId == facility2.Id);
+        result.Facilities.Should().ContainSingle(x =>
+            x.FacilityId == facility3.Id);
+        result.Facilities.Should().NotContain(x =>
+            x.FacilityId == facility1.Id);
+    }
 }

@@ -12,6 +12,7 @@
       <Folder Include="ExtendedServiceTokens\Contracts\Queries\" />
       <Folder Include="Gamenets\Contracts\DTOs\Response\" />
       <Folder Include="Gamenets\GamenetFacilities\Exceptions\" />
+      <Folder Include="Gamenets\GamenetFacilities\Facilities\Contracts\DTOs\" />
       <Folder Include="Gamenets\GamenetFacilities\Facilities\Contracts\Queries\" />
       <Folder Include="Gamenets\GamenetFacilities\Facilities\Exceptions\" />
       <Folder Include="Gamenets\GamenetPlatformCounts\Exceptions\" />
