@@ -1,6 +1,8 @@
 using BGame.Entities.Gamenets;
+using BGame.Services.Gamenets.Exceptions;
 using BGame.Services.Gamenets.GamenetFacilities.Contracts;
 using BGame.Services.Gamenets.GamenetFacilities.Contracts.DTOs.Requests;
+using BGame.Services.Gamenets.GamenetFacilities.Exceptions;
 using BGame.TestTools.Gamenets;
 using BGame.TestTools.Gamenets.GamenetFacilities;
 using BGame.TestTools.Gamenets.GamenetFacilities.Facilities;
@@ -121,5 +123,54 @@ public class GamenetFacilityServiceTests : BusinessIntegrationTest
         result!.Facilities.Should().HaveCount(1);
         result.Facilities.Should().ContainSingle(x =>
             x.FacilityId == facility1.Id);
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    public async Task
+        Update_should_throw_GamenetNotFoundException_when_gamenet_not_found(long gamenetId)
+    {
+        var facility = new FacilityBuilder().Build();
+        Save(facility);
+        var dto = new UpdateGamenetFacilityDto()
+        {
+            Facilities =
+            [
+                new UpdateGamenetFacilityDto.UpdateFacilityItemDto
+                {
+                    Id = facility.Id,
+                    IsActive = false
+                }
+            ]
+        };
+
+        Func<Task> act = () => _sut.Update(dto, gamenetId);
+
+        await act.Should()
+            .ThrowExactlyAsync<GamenetNotFoundException>();
+    }
+    [Theory]
+    [InlineData(-1)]
+    public async Task
+        Update_should_throw_Gam54enetNotFoundException_when_gamenet_not_found(int fakeFacilityId)
+    {
+        var gamenet = new GamenetBuilder().Build();
+        Save(gamenet);
+        var dto = new UpdateGamenetFacilityDto()
+        {
+            Facilities =
+            [
+                new UpdateGamenetFacilityDto.UpdateFacilityItemDto
+                {
+                    Id = fakeFacilityId,
+                    IsActive = false
+                }
+            ]
+        };
+
+        Func<Task> act = () => _sut.Update(dto, gamenet.Id);
+
+        await act.Should()
+            .ThrowExactlyAsync<SomeFacilitiesNotFoundException>();
     }
 }

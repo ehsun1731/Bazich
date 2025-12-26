@@ -1,9 +1,12 @@
 
+using BGame.Entities.Gamenets;
 using BGame.Entities.Gamenets.GamenetFacilities;
 using BGame.Services.Common.Tools.UpdateExtentions;
 using BGame.Services.Gamenets.Contracts;
+using BGame.Services.Gamenets.Exceptions;
 using BGame.Services.Gamenets.GamenetFacilities.Contracts;
 using BGame.Services.Gamenets.GamenetFacilities.Contracts.DTOs.Requests;
+using BGame.Services.Gamenets.GamenetFacilities.Exceptions;
 using BGame.Services.Gamenets.GamenetFacilities.Facilities.Contracts;
 using BGame.Services.UnitOfWorks;
 
@@ -18,10 +21,13 @@ public class GamenetFacilityAppService(
 {
     public async Task Update(UpdateGamenetFacilityDto dto, long gamenetId)
     {
-        //facilityIdsExists
+        await StopIfSomeFacilitiesNotFound(
+            dto.Facilities
+                .Select(_ => _.Id)
+                .ToList());
         var gamenet = await gamenetRepository.FindGamenetWithFacilitiesById(
             gamenetId);
-        //gamenetExists
+        StopIfGamenetNotFound(gamenet);
         
         var facilityTitle = "VIP";
         var vipFacilityId = await facilityRepository.FindIdByTitle(facilityTitle);
@@ -45,4 +51,12 @@ public class GamenetFacilityAppService(
 
         await unitOfWork.Save();
     }
+    private void StopIfGamenetNotFound(Gamenet? gamenet)
+        => _ = gamenet is null
+            ? throw new GamenetNotFoundException()
+            : true;
+    private async Task StopIfSomeFacilitiesNotFound(List<int> gameIds)
+        => _ = !await facilityRepository.AllIdsExists(gameIds)
+            ? throw new SomeFacilitiesNotFoundException()
+            : true;
 }

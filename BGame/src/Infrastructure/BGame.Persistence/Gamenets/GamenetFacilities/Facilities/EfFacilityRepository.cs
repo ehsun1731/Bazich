@@ -9,7 +9,11 @@ public class EfFacilityRepository(EfDataContext context) : FacilityRepository
 {
     private readonly DbSet<Facility> _facilities = context.Set<Facility>();
 
-    public async Task<int> FindIdByTitle(string facilitytitle)
-        => await _facilities.Where(_ => _.Title.Contains(facilitytitle))
+    public async Task<int> FindIdByTitle(string facilityTitle)
+        => await _facilities.Where(_ => _.Title.Contains(facilityTitle))
             .Select(_ => _.Id).FirstOrDefaultAsync();
+
+    public async Task<bool> AllIdsExists(List<int> facilityIds)
+        => _ = await _facilities.Where( g =>
+            facilityIds.Contains(g.Id)).CountAsync() == facilityIds.Count();
 }
