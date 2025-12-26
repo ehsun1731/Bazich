@@ -4,6 +4,8 @@ using BGame.Services.Gamenets.GamenetFacilities.Contracts.DTOs.Requests;
 using BGame.TestTools.Gamenets;
 using BGame.TestTools.Gamenets.GamenetFacilities;
 using BGame.TestTools.Gamenets.GamenetFacilities.Facilities;
+using BGame.TestTools.Gamenets.GamenetPlatformCounts;
+using BGame.TestTools.Gamenets.GamenetPlatformsPrices;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
@@ -73,6 +75,51 @@ public class GamenetFacilityServiceTests : BusinessIntegrationTest
         result.Facilities.Should().ContainSingle(x =>
             x.FacilityId == facility3.Id);
         result.Facilities.Should().NotContain(x =>
+            x.FacilityId == facility1.Id);
+    }
+
+    [Fact]
+    public async Task Update_can_not_deActive_vipFacility_when_some_stupid_gamenetPlatformsPrice_used_this_mother_flower_isVip()
+    {
+        var gamenet = new GamenetBuilder().Build();
+        Save(gamenet);
+        var facility1 = new FacilityBuilder()
+            .WithTitle("اتاق VIP")
+            .Build();
+        Save(facility1);
+        var gamenetFacility = new GamenetFacilityBuilder()
+            .WithGamenetId(gamenet.Id)
+            .WithFacilityId(facility1.Id)
+            .Build();
+        Save(gamenetFacility);
+        var platformCount = new GamenetPlatformCountsBuilder()
+            .WithGamenetId(gamenet.Id)
+            .Build();
+        Save(platformCount);
+        var platformsPrice = new GamenetPlatformPricesBuilder()
+            .WithGamenetPlatformCountId(platformCount.Id)
+            .WithIsVip()
+            .Build();
+        Save(platformsPrice);
+        var dto = new UpdateGamenetFacilityDto()
+        {
+            Facilities =
+            [
+                new UpdateGamenetFacilityDto.UpdateFacilityItemDto
+                {
+                    Id = facility1.Id,
+                    IsActive = false
+                }
+            ]
+        };
+
+        await _sut.Update(dto, gamenet.Id);
+
+        var result = await ReadContext.Set<Gamenet>()
+            .Include(_ => _.Facilities)
+            .SingleOrDefaultAsync();
+        result!.Facilities.Should().HaveCount(1);
+        result.Facilities.Should().ContainSingle(x =>
             x.FacilityId == facility1.Id);
     }
 }

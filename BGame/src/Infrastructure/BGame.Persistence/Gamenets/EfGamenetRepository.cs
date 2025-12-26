@@ -30,7 +30,10 @@ public class EfGamenetRepository(
             .Include(_ => _.Facilities)
             .FirstOrDefaultAsync(gamenet => gamenet.Id == gamenetId);
 
-
-
-
+    public async Task<bool> VipGamenetPlatformsPriceExists(long gamenetId)
+        => await _gamenets.AnyAsync(_ =>
+            _.Id == gamenetId &&
+            _.Platforms.Any(_ =>
+                _.PlatformsPrices.Any(_ =>
+                    _.IsVip)));
 }

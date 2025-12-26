@@ -4,21 +4,30 @@ using BGame.Services.Common.Tools.UpdateExtentions;
 using BGame.Services.Gamenets.Contracts;
 using BGame.Services.Gamenets.GamenetFacilities.Contracts;
 using BGame.Services.Gamenets.GamenetFacilities.Contracts.DTOs.Requests;
+using BGame.Services.Gamenets.GamenetFacilities.Facilities.Contracts;
 using BGame.Services.UnitOfWorks;
 
 namespace BGame.Services.Gamenets.GamenetFacilities;
 
 public class GamenetFacilityAppService(
     UnitOfWork unitOfWork,
-    GamenetFacilityRepository facilityRepository,
-    GamenetRepository gamenetRepository
+    GamenetFacilityRepository gamenetFacilityRepository,
+    GamenetRepository gamenetRepository,
+    FacilityRepository facilityRepository
     ) : GamenetFacilityService
 {
     public async Task Update(UpdateGamenetFacilityDto dto, long gamenetId)
     {
+        //facilityIdsExists
         var gamenet = await gamenetRepository.FindGamenetWithFacilitiesById(
             gamenetId);
+        //gamenetExists
         
+        var facilityTitle = "VIP";
+        var vipFacilityId = await facilityRepository.FindIdByTitle(facilityTitle);
+        if (await gamenetRepository.VipGamenetPlatformsPriceExists(gamenetId))
+            dto.Facilities.First(_ => _.Id == vipFacilityId).IsActive = true;
+
         var activeFacilityIds = dto.Facilities
             .Where(x => x.IsActive)
             .Select(x => x.Id)
@@ -33,7 +42,7 @@ public class GamenetFacilityAppService(
                 GamenetId = gamenetId,
                 FacilityId = facilityId
             });
-        
+
         await unitOfWork.Save();
     }
 }

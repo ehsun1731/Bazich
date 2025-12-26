@@ -1,5 +1,6 @@
 using BGame.Persistence.Gamenets;
 using BGame.Persistence.Gamenets.GamenetFacilities;
+using BGame.Persistence.Gamenets.GamenetFacilities.Facilities;
 using BGame.Persistence.UnitOfWorks;
 using BGame.Services.Gamenets.Contracts;
 using BGame.Services.Gamenets.GamenetFacilities;
@@ -18,10 +19,12 @@ public static class GamenetFacilityServiceFactory
         var unitOfWork = new EfUnitOfWork(context);
         repository ??= new EfGamenetFacilityRepository(context);
         gamenetRepository ??= new EfGamenetRepository(context);
+        var facilityRepository = new EfFacilityRepository(context);
         return new GamenetFacilityAppService(
             unitOfWork,
             repository,
-            gamenetRepository
+            gamenetRepository,
+            facilityRepository
         );
     }
 }
