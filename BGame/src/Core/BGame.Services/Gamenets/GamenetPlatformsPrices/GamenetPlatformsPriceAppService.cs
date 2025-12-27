@@ -24,6 +24,7 @@ public class GamenetPlatformsPriceAppService(
     {
         await StopIfGamenetIdNotExists(gamenetId);
         await StopIfPlatformIdNotExists(dto.PlatformId);
+        await StopIfGamenetPlatformPriceTitleExists(dto.Title);
         var platformCount = await countRepository
             .FindByGamenetIdAndPlatformId(dto.PlatformId, gamenetId);
         StopIfPlatformCountNotFound(platformCount);
@@ -43,6 +44,11 @@ public class GamenetPlatformsPriceAppService(
 
 
     }
+
+    private async Task StopIfGamenetPlatformPriceTitleExists(string title)
+        => _ = await repository.TitleExists(title)
+            ? throw new GamenetPlatformPriceTitleExistsException()
+            : true;
 
     private void StopIfPlatformCountNotFound(
         GamenetPlatformCount? platformCount)

@@ -13,7 +13,7 @@ namespace BGame.Services.Gamenets.GamenetFacilities;
 
 public class GamenetFacilityAppService(
     UnitOfWork unitOfWork,
-    GamenetFacilityRepository gamenetFacilityRepository,
+    GamenetFacilityRepository repository,
     GamenetRepository gamenetRepository,
     FacilityRepository facilityRepository
 ) : GamenetFacilityService
@@ -54,6 +54,33 @@ public class GamenetFacilityAppService(
 
         await unitOfWork.Save();
     }
+
+    public async Task X(XDto dto, long gamenetId)
+    {
+        await StopIfGamenetIdNotExists(gamenetId);
+        var facilityTitle = "VIP";
+        var vipFacilityId =
+            await facilityRepository.FindIdByTitle(facilityTitle);
+        if (
+            !await gamenetRepository.VipPlatformsPriceExists(gamenetId) &&
+            !await repository.VipFacilityExists(vipFacilityId,gamenetId) &&
+            dto.IsVip
+            )
+        {
+            var gamenetFacility = new GamenetFacility()
+            {
+                GamenetId = gamenetId,
+                FacilityId = vipFacilityId
+            };
+            await repository.Add(gamenetFacility);
+            await unitOfWork.Save();
+        }
+    }
+
+    private async Task StopIfGamenetIdNotExists(long gamenetId)
+    => _ = !await gamenetRepository.IdExists(gamenetId)
+        ? throw new GamenetNotFoundException()
+        : true;
 
     private void StopIfGamenetNotFound(Gamenet? gamenet)
         => _ = gamenet is null

@@ -108,4 +108,38 @@ public class GamenetPlatformsPriceServiceTests : BusinessIntegrationTest
         await result.Should()
             .ThrowAsync<GamenetPlatformCountNotFoundException>();
     }
+    [Theory]
+    [InlineData("same title")]
+   
+    public async Task
+        Add_should_throw_GamenetPlatformPriceTitleExistsException_when_title_already_exists(string title)
+    {
+        
+        var gamenet = new GamenetBuilder()
+            .Build();
+        Save(gamenet);
+        var platform = new PlatformBuilder()
+            .Build();
+        Save(platform);
+        var platformCount = new GamenetPlatformCountsBuilder()
+            .WithGamenetId(gamenet.Id)
+            .WithPlatformId(platform.Id)
+            .Build();
+        Save(platformCount);
+        var platformPrice = new GamenetPlatformPricesBuilder()
+            .WithTitle(title)
+            .WithGamenetPlatformCountId(platformCount.Id)
+            .Build();
+        Save(platformPrice);
+        var dto = new AddGamenetPlatformsPriceDtoBuilder()
+            .WithPlatformId(platform.Id)
+            .WithTitle(title)
+            .Build();
+
+        var result = async () => await _sut.Add(dto, gamenet.Id);
+
+        await result.Should()
+            .ThrowAsync<GamenetPlatformPriceTitleExistsException>();
+    }
+    
 }

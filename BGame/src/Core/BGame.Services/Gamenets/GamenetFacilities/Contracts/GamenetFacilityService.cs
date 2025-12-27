@@ -6,4 +6,5 @@ namespace BGame.Services.Gamenets.GamenetFacilities.Contracts;
 public interface GamenetFacilityService : IService
 {
     public Task Update(UpdateGamenetFacilityDto dto, long gamenetId);
+    Task X(XDto dto, long gamenetId);
 }
