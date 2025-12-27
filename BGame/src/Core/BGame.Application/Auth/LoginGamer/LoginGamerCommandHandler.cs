@@ -12,6 +12,7 @@ using BGame.Services.Security.UserSessions.Contracts.DTOs.Request;
 namespace BGame.Application.Auth.LoginGamer;
 
 public class LoginGamerCommandHandler(
+    UnitOfWork unitOfWork,
     UserService userService,
     IIdentityService identityService,
     UserDeviceService userDeviceService,
@@ -23,54 +24,65 @@ public class LoginGamerCommandHandler(
     public async Task<GamerLoginResultCommand> Handle(GamerLoginRequestCommand dto, string ip)
     {
 
-        var userBasicInfo =
-            await userService.CreateGamerBasicInfoWithHashedPassword(
-                dto.Username, dto.Password);
-
-        identityService.VerifyPassword(
-            userBasicInfo.HashedPassword, dto.Password);
-
-        var userDeviceId = await userDeviceService.RegisterOrUpdate(
-            userBasicInfo.Id, new RegisterUserDeviceDto()
-            {
-                DeviceId = dto.DeviceId,
-                DeviceName = dto.DeviceName,
-                OsVersion = dto.OsVersion,
-                AppVersion = dto.AppVersion
-            });
-
-        var accessTokenResult =
-            tokenService.CreateAccessToken(Map(userBasicInfo), userDeviceId);
-
-        var refreshTokenPlain = tokenService.CreateRefreshToken();
-
-        await refreshTokenService.Add(
-            userDeviceId, new AddRefreshTokenDto()
-            {
-                Token = refreshTokenPlain,
-                CreatedByIp = ip,
-                ExpiresAt = DateTime.UtcNow.AddDays(30)
-            });
-
-        await userSessionService.Add(
-            userDeviceId, new AddUserSessionDto()
-            {
-                Jit = accessTokenResult.Jit,
-                ExpiresAt = DateTime.UtcNow.AddHours(8)
-            });
-
-        return new GamerLoginResultCommand()
+        await unitOfWork.Begin();
+        try
         {
-            Id = userBasicInfo.Id!,
-            Username = userBasicInfo.Username!,
-            FirstName = userBasicInfo.FirstName,
-            LastName = userBasicInfo.LastName,
-            PhoneNumber = userBasicInfo.PhoneNumber,
-            Email = userBasicInfo.Email,
-            Roles = userBasicInfo.Roles,
-            AccessToken = accessTokenResult.AccessToken,
-            RefreshToken = refreshTokenPlain
-        };
+     var userBasicInfo =
+                await userService.CreateGamerBasicInfoWithHashedPassword(
+                    dto.Username, dto.Password);
+    
+            identityService.VerifyPassword(
+                userBasicInfo.HashedPassword, dto.Password);
+    
+            var userDeviceId = await userDeviceService.RegisterOrUpdate(
+                userBasicInfo.Id, new RegisterUserDeviceDto()
+                {
+                    DeviceId = dto.DeviceId,
+                    DeviceName = dto.DeviceName,
+                    OsVersion = dto.OsVersion,
+                    AppVersion = dto.AppVersion
+                });
+    
+            var accessTokenResult =
+                tokenService.CreateAccessToken(Map(userBasicInfo), userDeviceId);
+    
+            var refreshTokenPlain = tokenService.CreateRefreshToken();
+    
+            await refreshTokenService.Add(
+                userDeviceId, new AddRefreshTokenDto()
+                {
+                    Token = refreshTokenPlain,
+                    CreatedByIp = ip,
+                    ExpiresAt = DateTime.UtcNow.AddDays(30)
+                });
+    
+            await userSessionService.Add(
+                userDeviceId, new AddUserSessionDto()
+                {
+                    Jit = accessTokenResult.Jit,
+                    ExpiresAt = DateTime.UtcNow.AddHours(8)
+                });
+
+            await unitOfWork.Commit();
+            
+            return new GamerLoginResultCommand()
+            {
+                Id = userBasicInfo.Id!,
+                Username = userBasicInfo.Username!,
+                FirstName = userBasicInfo.FirstName,
+                LastName = userBasicInfo.LastName,
+                PhoneNumber = userBasicInfo.PhoneNumber,
+                Email = userBasicInfo.Email,
+                Roles = userBasicInfo.Roles,
+                AccessToken = accessTokenResult.AccessToken,
+                RefreshToken = refreshTokenPlain
+            };
+        }
+        catch (Exception e)
+        {
+            await unitOfWork.Rollback();
+            throw;
+        }
     }
 
     private BaseUserInformationDto Map(

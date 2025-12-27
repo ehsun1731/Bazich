@@ -10,6 +10,7 @@ using BGame.Services.Security.UserDevices.Contracts;
 using BGame.Services.Security.UserDevices.Contracts.DTOs.Request;
 using BGame.Services.Security.UserSessions.Contracts;
 using BGame.Services.Security.UserSessions.Contracts.DTOs.Request;
+using BGame.Services.UnitOfWorks;
 using BGame.Services.Users.Contracts;
 using BGame.Services.Users.Contracts.DTOs.Response;
 using BGame.Services.Users.Exceptions;
@@ -37,8 +38,10 @@ public class LoginGamenetHandlerTests : BusinessIntegrationTest
         _userSessionServiceMock = new Mock<UserSessionService>();
         _refreshTokenServiceMock = new Mock<RefreshTokenService>();
         _tokenServiceMock = new Mock<ITokenService>();
+        var unitOfWork = new Mock<UnitOfWork>();
 
         _sut = new LoginGamenetCommandHandler(
+            unitOfWork.Object,
             _userServiceMock.Object,
             _identityServiceMock.Object,
             _userDeviceServiceMock.Object,

@@ -12,6 +12,7 @@ using BGame.Services.Security.UserSessions.Contracts.DTOs.Request;
 namespace BGame.Application.Auth.LoginGamenet;
 
 public class LoginGamenetCommandHandler(
+    UnitOfWork unitOfWork,
     UserService userService,
     IIdentityService identityService,
     UserDeviceService userDeviceService,
@@ -23,7 +24,10 @@ public class LoginGamenetCommandHandler(
     public async Task<GamenetLoginResultCommand> Handle(
         GamenetLoginRequestCommand dto, string ip)
     {
-        var userBasicInfo =
+        await unitOfWork.Begin();
+        try
+        {
+ var userBasicInfo =
             await userService.CreateGamenetBasicInfoWithHashedPassword(
                 dto.Username, dto.Password);
 
@@ -59,6 +63,8 @@ public class LoginGamenetCommandHandler(
                 ExpiresAt = DateTime.UtcNow.AddHours(8)
             });
 
+        await unitOfWork.Commit();
+        
         return new GamenetLoginResultCommand()
         {
             Id = userBasicInfo.Id!,
@@ -71,6 +77,12 @@ public class LoginGamenetCommandHandler(
             AccessToken = accessTokenResult.AccessToken,
             RefreshToken = refreshTokenPlain
         };
+        }
+        catch (Exception e)
+        {
+            await unitOfWork.Rollback();
+            throw;
+        }
     }
 
     private BaseUserInformationDto Map(
