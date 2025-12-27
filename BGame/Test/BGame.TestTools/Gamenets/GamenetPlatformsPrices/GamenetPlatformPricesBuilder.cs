@@ -37,7 +37,7 @@ public class GamenetPlatformPricesBuilder
         return this;
     }
 
-    public GamenetPlatformPricesBuilder WithIsVip(bool isVip)
+    public GamenetPlatformPricesBuilder WithIsVip(bool isVip = true)
     {
         _gamenetPlatformsPrice.IsVip = isVip;
         return this;

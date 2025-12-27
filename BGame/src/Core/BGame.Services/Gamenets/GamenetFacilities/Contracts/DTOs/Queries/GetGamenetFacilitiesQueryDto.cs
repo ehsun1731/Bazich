@@ -1,4 +1,4 @@
-namespace BGame.Services.Gamenets.GamenetFacilities.Contracts.DTOs;
+namespace BGame.Services.Gamenets.GamenetFacilities.Contracts.DTOs.Queries;
 
 public class GetGamenetFacilitiesQueryDto
 {

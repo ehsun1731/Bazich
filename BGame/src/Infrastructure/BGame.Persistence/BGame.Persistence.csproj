@@ -32,7 +32,6 @@
       <Folder Include="Gamenets\GamenetFacilities\Facilities\Queries\" />
 
       <Folder Include="Gamenets\GamenetFacilities\Queries\" />
-      <Folder Include="Gamenets\GamenetPlatformCounts\Queries\" />
 
       <Folder Include="Gamenets\GamenetPlatformCounts\Queries\" />
       <Folder Include="Gamenets\GamenetFacilities\Queries\" />

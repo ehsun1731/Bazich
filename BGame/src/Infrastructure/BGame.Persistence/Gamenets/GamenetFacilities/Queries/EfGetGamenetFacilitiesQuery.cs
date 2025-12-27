@@ -3,6 +3,7 @@ using BGame.Entities.Gamenets.GamenetFacilities.Facilities;
 using BGame.Entities.Users;
 using BGame.Persistence.DataContext;
 using BGame.Services.Gamenets.GamenetFacilities.Contracts.DTOs;
+using BGame.Services.Gamenets.GamenetFacilities.Contracts.DTOs.Queries;
 using BGame.Services.Gamenets.GamenetFacilities.Contracts.Queries;
 using BGame.Services.Games.Platforms.Contracts.DTOs.Query;
 using Microsoft.EntityFrameworkCore;
