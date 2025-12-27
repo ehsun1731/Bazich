@@ -8,7 +8,8 @@ namespace BGame.RestApi.Controllers.Gamenets.GamenetPlatformCounts;
 
 public class GamenetPlatformCountController(
     CurrentUserService currentUser,
-    GetGamenetPlatformsCountQuery getGamenetPlatformsCountQuery 
+    GetGamenetPlatformsCountQuery getGamenetPlatformsCountQuery, 
+    GetRemainingGamenetPlatformCountsQuery  getRemainingGamenetPlatformCountsQuery
     ) : BaseApiController
 {
     [HttpGet] //gamenet
@@ -17,5 +18,13 @@ public class GamenetPlatformCountController(
     {
         long gamenetId = (long)currentUser.GamenetId!;
         return await getGamenetPlatformsCountQuery.Execute(gamenetId);
+    }
+
+    [HttpGet("remaining")]
+    public async Task<List<GetRemainingGamenetPlatformCountsQueryDto>>
+        RemainingCount()
+    {
+        long gamenetId = (long)currentUser.GamenetId!;
+      return await getRemainingGamenetPlatformCountsQuery.Execute(gamenetId);
     }
 }
