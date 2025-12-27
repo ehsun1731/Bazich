@@ -48,7 +48,7 @@ public class GetPlatformsPriceQueryTests : BusinessIntegrationTest
             .WithTitle("platformPrice2")
             .WithCount(2)
             .WithPricePerHour(2)
-            .WithIsVip(true)
+            .WithIsVip()
             .Build();
         Save(platformPrice2);
 
