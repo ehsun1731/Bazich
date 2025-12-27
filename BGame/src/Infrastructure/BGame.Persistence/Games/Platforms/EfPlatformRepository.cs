@@ -33,4 +33,9 @@ public class EfPlatformRepository (
     public async Task<bool> AllIdsExists(List<int> platformIds)
         => await _platforms.Where(_ =>
             platformIds.Contains(_.Id)).CountAsync() == platformIds.Count;
+
+    public async Task<bool> IdExists(int platformId)
+     => await _platforms.AnyAsync(platform => 
+         platform.Id == platformId);
+    
 }

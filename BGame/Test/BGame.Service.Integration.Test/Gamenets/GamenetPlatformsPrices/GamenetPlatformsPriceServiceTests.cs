@@ -1,10 +1,15 @@
+using BGame.Entities.Gamenets.GamenetPlatformsPrices;
+using BGame.Services.Gamenets.Exceptions;
 using BGame.Services.Gamenets.GamenetPlatformsPrices.Contracts;
+using BGame.Services.Gamenets.GamenetPlatformsPrices.Exceptions;
+using BGame.Services.Games.Platforms.Exceptions;
 using BGame.TestTools.Gamenets;
 using BGame.TestTools.Gamenets.GamenetPlatformCounts;
 using BGame.TestTools.Gamenets.GamenetPlatformsPrices;
 using BGame.TestTools.Games;
 using BGame.TestTools.Games.Platforms;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
+using FluentAssertions;
 
 namespace BGame.Service.Integration.Test.Gamenets.GamenetPlatformsPrices;
 
@@ -26,7 +31,7 @@ public class GamenetPlatformsPriceServiceTests : BusinessIntegrationTest
         var platform = new PlatformBuilder()
             .Build();
         Save(platform);
-        var platformCount = new  GamenetPlatformCountsBuilder()
+        var platformCount = new GamenetPlatformCountsBuilder()
             .WithGamenetId(gamenet.Id)
             .WithPlatformId(platform.Id)
             .Build();
@@ -34,12 +39,73 @@ public class GamenetPlatformsPriceServiceTests : BusinessIntegrationTest
         var dto = new AddGamenetPlatformsPriceDtoBuilder()
             .WithPlatformId(platform.Id)
             .Build();
-        Save(dto);
-
-        var expected = await _sut.Add(dto, gamenet.Id);
-        
-        
 
 
+        await _sut.Add(dto, gamenet.Id);
+
+        var expected = ReadContext.Set<GamenetPlatformsPrice>()
+            .Single();
+        expected.Title.Should().Be(dto.Title);
+        expected.Count.Should().Be(dto.Count);
+        expected.PricePerHour.Should().Be(dto.PricePerHour);
+        expected.IsVip.Should().Be(dto.IsVip);
+        expected.GamenetPlatformCountId.Should().Be(platformCount.Id);
+    }
+
+    [Theory]
+    [InlineData(-1, 1)]
+    public async Task
+        Add_should_throw_GamenetNotFoundException_when_gamenetId_not_found(
+            long gamenetId, int platformId)
+    {
+        var dto = new AddGamenetPlatformsPriceDtoBuilder()
+            .WithPlatformId(platformId)
+            .Build();
+        var result = async () => await _sut.Add(dto, gamenetId);
+
+
+        await result.Should()
+            .ThrowAsync<GamenetNotFoundException>();
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    public async Task
+        Add_should_throw_PlatformNotFoundException_when_platformId_not_found(
+            int platformId)
+    {
+        var gamenet = new GamenetBuilder()
+            .Build();
+        Save(gamenet);
+        var dto = new AddGamenetPlatformsPriceDtoBuilder()
+            .WithPlatformId(platformId)
+            .Build();
+
+        var result = async () => await _sut.Add(dto, gamenet.Id);
+
+        await result.Should()
+            .ThrowAsync<PlatformNotFoundException>();
+    }
+
+    [Fact]
+   
+    public async Task
+        Add_should_throw_GamenetPlatformCountNotFoundException_when_platformCount_not_found(
+           )
+    {
+        var gamenet = new GamenetBuilder()
+            .Build();
+        Save(gamenet);
+        var platform = new PlatformBuilder()
+            .Build();
+        Save(platform);
+        var dto = new AddGamenetPlatformsPriceDtoBuilder()
+            .WithPlatformId(platform.Id)
+            .Build();
+
+        var result = async () => await _sut.Add(dto, gamenet.Id);
+
+        await result.Should()
+            .ThrowAsync<GamenetPlatformCountNotFoundException>();
     }
 }
