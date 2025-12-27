@@ -2,7 +2,7 @@ using BGame.Entities.Gamenets;
 using BGame.Services.Gamenets.Exceptions;
 using BGame.Services.Gamenets.GamenetFacilities.Contracts;
 using BGame.Services.Gamenets.GamenetFacilities.Contracts.DTOs.Requests;
-using BGame.Services.Gamenets.GamenetFacilities.Exceptions;
+using BGame.Services.Gamenets.GamenetFacilities.Facilities.Exceptions;
 using BGame.TestTools.Gamenets;
 using BGame.TestTools.Gamenets.GamenetFacilities;
 using BGame.TestTools.Gamenets.GamenetFacilities.Facilities;
@@ -152,7 +152,7 @@ public class GamenetFacilityServiceTests : BusinessIntegrationTest
     [Theory]
     [InlineData(-1)]
     public async Task
-        Update_should_throw_Gam54enetNotFoundException_when_gamenet_not_found(int fakeFacilityId)
+        Update_should_throw_SomeFacilitiesNotFoundException_when_gamenet_not_found(int fakeFacilityId)
     {
         var gamenet = new GamenetBuilder().Build();
         Save(gamenet);

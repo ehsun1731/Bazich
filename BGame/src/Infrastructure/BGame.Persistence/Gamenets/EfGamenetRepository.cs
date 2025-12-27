@@ -24,15 +24,15 @@ public class EfGamenetRepository(
     => await _gamenets.FirstOrDefaultAsync(_ =>
         _.UserId == userId && !_.IsDeleted);
 
-    public async Task<Gamenet?> FindGamenetWithFacilitiesById(
-        long gamenetId)
+    public async Task<Gamenet?> FindWithFacilitiesById(
+        long id)
         => await _gamenets
             .Include(_ => _.Facilities)
-            .FirstOrDefaultAsync(gamenet => gamenet.Id == gamenetId);
+            .FirstOrDefaultAsync(gamenet => gamenet.Id == id);
 
-    public async Task<bool> VipGamenetPlatformsPriceExists(long gamenetId)
+    public async Task<bool> VipPlatformsPriceExists(long id)
         => await _gamenets.AnyAsync(_ =>
-            _.Id == gamenetId &&
+            _.Id == id &&
             _.Platforms.Any(_ =>
                 _.PlatformsPrices.Any(_ =>
                     _.IsVip)));

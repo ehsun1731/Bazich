@@ -10,6 +10,6 @@ public interface GamenetRepository : IRepository
     void Add(Gamenet gamenet);
     Task<bool> LicenceExists(string licence);
     Task<Gamenet?> FindByUserId(string userId);
-   Task <Gamenet?> FindGamenetWithFacilitiesById(long gamenetId);
-   Task<bool> VipGamenetPlatformsPriceExists(long gamenetId);
+   Task <Gamenet?> FindWithFacilitiesById(long id);
+   Task<bool> VipPlatformsPriceExists(long id);
 }
