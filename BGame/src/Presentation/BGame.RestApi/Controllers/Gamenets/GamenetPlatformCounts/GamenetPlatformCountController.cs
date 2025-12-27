@@ -22,7 +22,7 @@ public class GamenetPlatformCountController(
 
     [HttpGet("remaining")]
     public async Task<List<GetRemainingGamenetPlatformCountsQueryDto>>
-        RemainingCount()
+        GetRemainingGamenetPlatformCounts()
     {
         long gamenetId = (long)currentUser.GamenetId!;
       return await getRemainingGamenetPlatformCountsQuery.Execute(gamenetId);
