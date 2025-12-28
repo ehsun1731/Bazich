@@ -1,8 +1,159 @@
+using BGame.Entities.Gamenets;
+using BGame.Entities.Gamenets.GamenetPlatformCounts;
+using BGame.Services.Gamenets.Exceptions;
+using BGame.Services.Gamenets.GamenetPlatformCounts;
+using BGame.Services.Gamenets.GamenetPlatformCounts.Contracts;
+using BGame.Services.Gamenets.GamenetPlatformCounts.Contracts.DTOs.Requests;
+using BGame.Services.Gamenets.GamenetPlatformCounts.Exceptions;
+using BGame.TestTools.Gamenets;
+using BGame.TestTools.Gamenets.GamenetPlatformCounts;
+using BGame.TestTools.Gamenets.GamenetPlatformsPrices;
+using BGame.TestTools.Games.Platforms;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
+using FluentAssertions;
+using Microsoft.EntityFrameworkCore;
 
 namespace BGame.Service.Integration.Test.Gamenets.GamenetPlatformCounts;
 
 public class GamenetPlatformCountServiceTests : BusinessIntegrationTest
 {
-    
+    private readonly GamenetPlatformCountService _sut;
+
+    public GamenetPlatformCountServiceTests()
+    {
+        _sut = GamenetPlatformCountServiceFactory.Generate(SetupContext);
+    }
+
+    [Fact]
+    public async Task Add_should_add_range_gamenetPlatformsCounts_properly()
+    {
+        var gamenet = new GamenetBuilder().Build();
+        Save(gamenet);
+        var platform1 = new PlatformBuilder().Build();
+        Save(platform1);
+        var platformCount1 = new GamenetPlatformCountsBuilder()
+            .WithGamenetId(gamenet.Id)
+            .WithPlatformId(platform1.Id)
+            .WithSlotCount(1)
+            .Build();
+        Save(platformCount1);
+        var platform2 = new PlatformBuilder().Build();
+        Save(platform2);
+        var platformCount2 = new GamenetPlatformCountsBuilder()
+            .WithGamenetId(gamenet.Id)
+            .WithPlatformId(platform2.Id)
+            .WithSlotCount(2)
+            .Build();
+        Save(platformCount2);
+        var platform3 = new PlatformBuilder().Build();
+        Save(platform3);
+        var platformCount3 = new GamenetPlatformCountsBuilder()
+            .WithGamenetId(gamenet.Id)
+            .WithPlatformId(platform3.Id)
+            .WithSlotCount(3)
+            .Build();
+        Save(platformCount3);
+        var dto = new UpdateGamenetPlatformsCountsDto
+        {
+            Items = new List<UpdateGamenetPlatformsCounts>
+            {
+                new()
+                {
+                    PlatformId = platform1.Id,
+                    Count = 10
+                },
+                new()
+                {
+                    PlatformId = platform2.Id,
+                    Count = 20
+                }
+            }
+        };
+
+        await _sut.Update(dto, gamenet.Id);
+
+        var result = ReadContext.Set<Gamenet>()
+            .Include(_ => _.Platforms)
+            .Single(g => g.Id == gamenet.Id);
+        result.Platforms.Should().HaveCount(3);
+        result.Platforms.Should().Contain(p =>
+            p.PlatformId == platform1.Id && p.SlotCount == 10);
+        result.Platforms.Should().Contain(p =>
+            p.PlatformId == platform2.Id && p.SlotCount == 20);
+        result.Platforms.Should().Contain(p =>
+            p.PlatformId == platform3.Id && p.SlotCount == 3);
+    }
+
+    [Fact]
+    public async Task
+        Update_should_return_GamenetNotFoundException_if_gamenet_not_exists_properly()
+    {
+        var gamenetId = -1;
+        var dto = new UpdateGamenetPlatformsCountsDto();
+
+        var result = async () => await _sut.Update(dto, gamenetId);
+
+        await result.Should().ThrowExactlyAsync<GamenetNotFoundException>();
+    }
+
+    [Fact]
+    public async Task
+        Update_should_return_GamenetPlatformCountNotFoundException_if_gpc_not_exists_properly()
+    {
+        var gamenet = new GamenetBuilder().Build();
+        Save(gamenet);
+        var dto = new UpdateGamenetPlatformsCountsDto
+        {
+            Items = new List<UpdateGamenetPlatformsCounts>
+            {
+                new()
+                {
+                    PlatformId = 1,
+                    Count = 10
+                }
+            }
+        };
+        var result = async () => await _sut.Update(dto, gamenet.Id);
+        
+        await result.Should()
+            .ThrowExactlyAsync<GamenetPlatformCountNotFoundException>();
+    }
+
+    [Fact]
+    public async Task
+        Update_should_return_NewSlotCountLessThanPricesCountException_if_gamenet_not_exists()
+    {
+        var gamenet = new GamenetBuilder().Build();
+        Save(gamenet);
+        var platform = new PlatformBuilder().Build();
+        Save(platform);
+        var platformCount = new GamenetPlatformCountsBuilder()
+            .WithGamenetId(gamenet.Id)
+            .WithPlatformId(platform.Id)
+            .WithSlotCount(3)
+            .Build();
+        Save(platformCount);
+        var platformPrice = new GamenetPlatformPricesBuilder()
+            .WithGamenetPlatformCountId(platformCount.Id)
+            .WithGamenetPlatformCount(platformCount)
+            .WithCount(2)
+            .Build();
+        Save(platformPrice);
+        var dto = new UpdateGamenetPlatformsCountsDto
+        {
+            Items = new List<UpdateGamenetPlatformsCounts>
+            {
+                new()
+                {
+                    PlatformId = platform.Id,
+                    Count = 1
+                }
+            }
+        };
+        
+        var result = async () => await _sut.Update(dto, gamenet.Id);
+        
+        await result.Should()
+            .ThrowExactlyAsync<NewSlotCountLessThanPricesCountException>();
+    }
 }

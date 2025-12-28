@@ -36,4 +36,10 @@ public class EfGamenetRepository(
             _.Platforms.Any(_ =>
                 _.PlatformsPrices.Any(_ =>
                     _.IsVip)));
+
+    public async Task<Gamenet?> FindWithPlatformsWithPlatformPricesById(long gamenetId)
+        => await _gamenets
+            .Include(gamenet => gamenet.Platforms)
+            .ThenInclude(p => p.PlatformsPrices) 
+            .FirstOrDefaultAsync(gamenet => gamenet.Id == gamenetId);
 }
