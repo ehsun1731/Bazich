@@ -12,7 +12,7 @@ namespace BGame.RestApi.Controllers.Gamenets.GamenetPlatformsPrices;
 public class GamenetPlatformsPriceController(
     CurrentUserService currentUser,
     GetPlatformsPriceQuery getPlatformsPriceQuery,
-    XXHandler xxHandler) 
+    AddGamenetPlatformPriceWithVipHandlingHandler addGamenetPlatformPriceWithVipHandlingHandler) 
     : BaseApiController
 
 {
@@ -24,9 +24,9 @@ public class GamenetPlatformsPriceController(
     }
 
     [HttpPost]
-    public async Task XX([FromBody] XXCommand command)
+    public async Task XX([FromBody] AddGamenetPlatformPriceWithVipHandlingCommand command)
     {
         long gamenetId = (long)currentUser.GamenetId!;
-        await xxHandler.Handle(command, gamenetId!);
+        await addGamenetPlatformPriceWithVipHandlingHandler.Handle(command, gamenetId!);
     }
 }

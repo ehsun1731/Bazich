@@ -11,21 +11,21 @@ using Moq;
 
 namespace BGame.ApplicationIntegration.Test.Gamenets.GamenetPlatformsPrices;
 
-public class XXHandlerTests : BusinessIntegrationTest
+public class AddGamenetPlatformPriceWithVipHandlingHandlerTests : BusinessIntegrationTest
 {
     private readonly Mock<UnitOfWork> _unitOfWork;
     private readonly Mock<GamenetPlatformsPriceService> _gppService;
     private readonly Mock<GamenetFacilityService> _facilityService;
 
-    private readonly XXCommandHandler _sut;
+    private readonly AddGamenetPlatformPriceWithVipHandlingCommandHandler _sut;
 
-    public XXHandlerTests()
+    public AddGamenetPlatformPriceWithVipHandlingHandlerTests()
     {
         _unitOfWork = new Mock<UnitOfWork>();
         _gppService = new Mock<GamenetPlatformsPriceService>();
         _facilityService = new Mock<GamenetFacilityService>();
 
-        _sut = new XXCommandHandler(
+        _sut = new AddGamenetPlatformPriceWithVipHandlingCommandHandler(
             _unitOfWork.Object,
             _gppService.Object,
             _facilityService.Object
@@ -37,7 +37,7 @@ public class XXHandlerTests : BusinessIntegrationTest
         Handle_should_add_price_and_facility_and_commit_transaction()
     {
         var gamenetId = 10;
-        var command = new XXCommand
+        var command = new AddGamenetPlatformPriceWithVipHandlingCommand
         {
             AddGamenetPlatformsPriceDto = new AddGamenetPlatformsPriceDto
             {
@@ -58,7 +58,7 @@ public class XXHandlerTests : BusinessIntegrationTest
             .Setup(x => x.Add(command.AddGamenetPlatformsPriceDto, gamenetId))
             .Returns(Task.CompletedTask);
         _facilityService
-            .Setup(x => x.X(command.XDto, gamenetId))
+            .Setup(x => x.VipFacilityAssignment(command.XDto, gamenetId))
             .Returns(Task.CompletedTask);
 
         await _sut.Handle(command, gamenetId);
@@ -68,7 +68,7 @@ public class XXHandlerTests : BusinessIntegrationTest
                 x.Add(command.AddGamenetPlatformsPriceDto, gamenetId),
             Times.Once);
         _facilityService.Verify(x =>
-                x.X(command.XDto, gamenetId),
+                x.VipFacilityAssignment(command.XDto, gamenetId),
             Times.Once);
         _unitOfWork.Verify(x => x.Commit(), Times.Once);
         _unitOfWork.Verify(x => x.Rollback(), Times.Never);
@@ -78,7 +78,7 @@ public class XXHandlerTests : BusinessIntegrationTest
     public async Task Handle_should_rollback_when_exception_occurs()
     {
         var gamenetId = 10;
-        var command = new XXCommand
+        var command = new AddGamenetPlatformPriceWithVipHandlingCommand
         {
             AddGamenetPlatformsPriceDto = new AddGamenetPlatformsPriceDto(),
             XDto = new XDto()
@@ -97,7 +97,7 @@ public class XXHandlerTests : BusinessIntegrationTest
         _unitOfWork.Verify(x => x.Rollback(), Times.Once);
         _unitOfWork.Verify(x => x.Commit(), Times.Never);
         _facilityService.Verify(x =>
-                x.X(It.IsAny<XDto>(), It.IsAny<long>()),
+                x.VipFacilityAssignment(It.IsAny<XDto>(), It.IsAny<long>()),
             Times.Never);
     }
 }

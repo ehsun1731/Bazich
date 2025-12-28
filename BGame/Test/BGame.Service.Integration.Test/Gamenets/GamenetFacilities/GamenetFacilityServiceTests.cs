@@ -190,7 +190,7 @@ public class GamenetFacilityServiceTests : BusinessIntegrationTest
             IsVip = true
         };
         
-        await _sut.X(dto, gamenet.Id);
+        await _sut.VipFacilityAssignment(dto, gamenet.Id);
         
         var expected =ReadContext.Set<Gamenet>()
             .Include(g => g.Facilities)
@@ -218,7 +218,7 @@ public class GamenetFacilityServiceTests : BusinessIntegrationTest
             IsVip = true
         };
         
-        await _sut.X(dto, gamenet.Id);
+        await _sut.VipFacilityAssignment(dto, gamenet.Id);
         
         var expected =ReadContext.Set<Gamenet>()
             .Include(g => g.Facilities)
@@ -247,7 +247,7 @@ public class GamenetFacilityServiceTests : BusinessIntegrationTest
             IsVip = true
         };
         
-        await _sut.X(dto, gamenet.Id);
+        await _sut.VipFacilityAssignment(dto, gamenet.Id);
         
         var expected =ReadContext.Set<Gamenet>()
             .Include(g => g.Facilities)
@@ -265,7 +265,7 @@ public class GamenetFacilityServiceTests : BusinessIntegrationTest
             IsVip = false
         };
         
-        await _sut.X(dto, gamenet.Id);
+        await _sut.VipFacilityAssignment(dto, gamenet.Id);
         
         var expected =ReadContext.Set<Gamenet>()
             .Include(g => g.Facilities)
@@ -286,7 +286,7 @@ public class GamenetFacilityServiceTests : BusinessIntegrationTest
             IsVip = isVip
         };
 
-        var result = async () => await _sut.X(dto, gamenetId);
+        var result = async () => await _sut.VipFacilityAssignment(dto, gamenetId);
 
         await result.Should()
             .ThrowAsync<GamenetNotFoundException>();

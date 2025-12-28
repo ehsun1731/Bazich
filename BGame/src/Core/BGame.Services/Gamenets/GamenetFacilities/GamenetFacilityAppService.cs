@@ -55,7 +55,7 @@ public class GamenetFacilityAppService(
         await unitOfWork.Save();
     }
 
-    public async Task X(XDto dto, long gamenetId)
+    public async Task VipFacilityAssignment(XDto dto, long gamenetId)
     {
         await StopIfGamenetIdNotExists(gamenetId);
         var facilityTitle = "VIP";

@@ -4,13 +4,13 @@ using BGame.Services.Gamenets.GamenetPlatformsPrices.Contracts;
 
 namespace BGame.Application.Gamenet.GamenetPlatformsPrices.XXs;
 
-public class XXCommandHandler(
+public class AddGamenetPlatformPriceWithVipHandlingCommandHandler(
     UnitOfWork unitOfWork,
     GamenetPlatformsPriceService gamenetPlatformsPriceService,
     GamenetFacilityService gamenetFacilityService
-) : XXHandler
+) : AddGamenetPlatformPriceWithVipHandlingHandler
 {
-    public async Task Handle(XXCommand command, long gamenetId)
+    public async Task Handle(AddGamenetPlatformPriceWithVipHandlingCommand command, long gamenetId)
     {
         await unitOfWork.Begin();
         try
@@ -19,7 +19,7 @@ public class XXCommandHandler(
             await gamenetPlatformsPriceService.Add(gppDto, gamenetId);
 
             var xDto = command.XDto;
-            await gamenetFacilityService.X(xDto, gamenetId);
+            await gamenetFacilityService.VipFacilityAssignment(xDto, gamenetId);
             await unitOfWork.Commit();
         }
         catch (Exception e)

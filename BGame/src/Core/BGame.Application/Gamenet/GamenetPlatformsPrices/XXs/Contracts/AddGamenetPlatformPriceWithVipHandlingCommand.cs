@@ -3,7 +3,7 @@ using BGame.Services.Gamenets.GamenetPlatformsPrices.Contracts.DTOs.Request;
 
 namespace BGame.Application.Gamenet.GamenetPlatformsPrices.XXs.Contracts;
 
-public class XXCommand
+public class AddGamenetPlatformPriceWithVipHandlingCommand
 {
     public AddGamenetPlatformsPriceDto AddGamenetPlatformsPriceDto { get; set; }=default!;
     public XDto XDto { get; set; }=default!;
