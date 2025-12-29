@@ -12,5 +12,5 @@ public interface GamenetRepository : IRepository
     Task<Gamenet?> FindByUserId(string userId);
    Task <Gamenet?> FindWithFacilitiesById(long id);
    Task<bool> VipPlatformsPriceExists(long id);
-   Task<Gamenet?> FindWithPlatformsWithPlatformPricesById(long gamenetId);
+   Task<bool> IdExists(long id);
 }

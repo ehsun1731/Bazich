@@ -25,7 +25,7 @@ public class GamenetPlatformCountServiceTests : BusinessIntegrationTest
     }
 
     [Fact]
-    public async Task Add_should_add_range_gamenetPlatformsCounts_properly()
+    public async Task Update_should_update_range_gamenetPlatformsCounts_properly()
     {
         var gamenet = new GamenetBuilder().Build();
         Save(gamenet);
@@ -66,6 +66,11 @@ public class GamenetPlatformCountServiceTests : BusinessIntegrationTest
                 {
                     PlatformId = platform2.Id,
                     Count = 20
+                },
+                new()
+                {
+                    PlatformId = platform3.Id,
+                    Count = 3
                 }
             }
         };
