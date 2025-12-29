@@ -1,5 +1,6 @@
 using BGame.Entities.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices;
 using BGame.Services.Gamenets.Exceptions;
+using BGame.Services.Gamenets.GamenetPlatformCounts.Exceptions;
 using BGame.Services.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices.Contracts;
 using BGame.Services.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices.Exceptions;
 using BGame.Services.Games.Platforms.Exceptions;
@@ -9,6 +10,7 @@ using BGame.TestTools.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices;
 using BGame.TestTools.Games.Platforms;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
 using FluentAssertions;
+using GamenetPlatformCountNotFoundException = BGame.Services.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices.Exceptions.GamenetPlatformCountNotFoundException;
 
 namespace BGame.Service.Integration.Test.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices;
 
@@ -140,6 +142,34 @@ public class GamenetPlatformsPriceServiceTests : BusinessIntegrationTest
 
         await result.Should()
             .ThrowAsync<GamenetPlatformPriceTitleAlreadyExistsException>();
+    }
+
+    [Fact]
+    public async Task
+        Add_should_throw_PlatformPriceCountIsMoreThanRemainingException_when_count_is_more_than_slotCount()
+    {
+        
+        var gamenet = new GamenetBuilder()
+            .Build();
+        Save(gamenet);
+        var platform = new PlatformBuilder()
+            .Build();
+        Save(platform);
+        var platformCount = new GamenetPlatformCountsBuilder()
+            .WithGamenetId(gamenet.Id)
+            .WithPlatformId(platform.Id)
+            .WithSlotCount(5)
+            .Build();
+        Save(platformCount);
+        var dto = new AddGamenetPlatformsPriceDtoBuilder()
+            .WithPlatformId(platform.Id)
+            .WithCount(6)
+            .Build();
+        
+        var result = async () => await _sut.Add(dto, gamenet.Id);
+
+        await result.Should()
+            .ThrowAsync<PlatformPriceCountIsMoreThanRemainingException>();
     }
     
 }

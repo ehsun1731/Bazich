@@ -53,7 +53,7 @@ public class GamenetPlatformCountServiceTests : BusinessIntegrationTest
         Save(platformCount3);
         var dto = new UpdateGamenetPlatformsSlotCountsDto
         {
-            newPlatformSlotCounts = new List<newPlatformSlotCountsDto>
+            newPlatformSlotCounts = new List<NewPlatformSlotCountsDto>
             {
                 new()
                 {
@@ -107,7 +107,7 @@ public class GamenetPlatformCountServiceTests : BusinessIntegrationTest
         Save(gamenet);
         var dto = new UpdateGamenetPlatformsSlotCountsDto
         {
-            newPlatformSlotCounts = new List<newPlatformSlotCountsDto>
+            newPlatformSlotCounts = new List<NewPlatformSlotCountsDto>
             {
                 new()
                 {
@@ -144,7 +144,7 @@ public class GamenetPlatformCountServiceTests : BusinessIntegrationTest
         Save(platformPrice);
         var dto = new UpdateGamenetPlatformsSlotCountsDto
         {
-            newPlatformSlotCounts = new List<newPlatformSlotCountsDto>
+            newPlatformSlotCounts = new List<NewPlatformSlotCountsDto>
             {
                 new()
                 {
@@ -159,45 +159,5 @@ public class GamenetPlatformCountServiceTests : BusinessIntegrationTest
         await result.Should()
             .ThrowExactlyAsync<NewSlotCountLessThanMinLimitException>();
     }
-    [Fact]
-    public async Task
-        Update_should_throw_NewSlotCountLessThanMinLimitException_if_new_slotCount_is_less_than_min_limit()
-    {
-        var gamenet = new GamenetBuilder().Build();
-        Save(gamenet);
-        var platform = new PlatformBuilder().Build();
-        Save(platform);
-        var platformCount = new GamenetPlatformCountsBuilder()
-            .WithSlotCount(5)
-            .WithGamenetId(gamenet.Id)
-            .WithPlatformId(platform.Id)
-            .Build();
-        Save(platformCount);
-        var platformPrice = new GamenetPlatformPricesBuilder()
-            .WithGamenetPlatformCountId(platformCount.Id)
-            .WithCount(2)
-            .Build();
-        Save(platformPrice);
-        var platformPrice2 = new GamenetPlatformPricesBuilder()
-            .WithGamenetPlatformCountId(platformCount.Id)
-            .WithCount(3)
-            .Build();
-        Save(platformPrice2);
-        var dto = new UpdateGamenetPlatformsSlotCountsDto
-        {
-            newPlatformSlotCounts = new List<newPlatformSlotCountsDto>
-            {
-                new()
-                {
-                    PlatformId = platform.Id,
-                    Count = 1
-                }
-            }
-        };
-        
-        var result = async () => await _sut.Update(dto, gamenet.Id);
-        
-        await result.Should()
-            .ThrowExactlyAsync<NewSlotCountLessThanMinLimitException>();
-    }
+    
 }
