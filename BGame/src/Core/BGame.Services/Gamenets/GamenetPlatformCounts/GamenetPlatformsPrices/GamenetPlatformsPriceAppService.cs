@@ -4,12 +4,14 @@ using BGame.Services.Gamenets.Contracts;
 using BGame.Services.Gamenets.Exceptions;
 using BGame.Services.Gamenets.GamenetPlatformCounts.Contracts;
 using BGame.Services.Gamenets.GamenetPlatformCounts.Contracts.DTOs.Responses;
+using BGame.Services.Gamenets.GamenetPlatformCounts.Exceptions;
 using BGame.Services.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices.Contracts;
 using BGame.Services.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices.Contracts.DTOs.Request;
 using BGame.Services.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices.Exceptions;
 using BGame.Services.Games.Platforms.Contracts;
 using BGame.Services.Games.Platforms.Exceptions;
 using BGame.Services.UnitOfWorks;
+using GamenetPlatformCountNotFoundException = BGame.Services.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices.Exceptions.GamenetPlatformCountNotFoundException;
 
 namespace BGame.Services.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices;
 
@@ -25,11 +27,14 @@ public class GamenetPlatformsPriceAppService(
     {
         await StopIfGamenetIdNotExists(gamenetId);
         await StopIfPlatformIdNotExists(dto.PlatformId);
-        await StopIfGamenetPlatformPriceTitleAlreadyExists(dto.Title, gamenetId);
+        await StopIfGamenetPlatformPriceTitleAlreadyExists(
+            dto.Title, gamenetId);
         var platformCount = await platformCountRepository
-            .GetIdAndRemainingCountByGamenetIdAndPlatformId(dto.PlatformId, gamenetId);
+            .GetIdAndRemainingCountByGamenetIdAndPlatformId(
+                dto.PlatformId, gamenetId);
         StopIfPlatformCountNotFound(platformCount);
-        // dto.count > platformCount.count ? throw
+        StopIfPriceCountIsMoreThanMaxLimit(
+            dto.Count, platformCount!.RemainingCount);
 
         var gamenetPlatformsPrice = new GamenetPlatformsPrice()
         {
@@ -45,6 +50,12 @@ public class GamenetPlatformsPriceAppService(
 
 
     }
+
+    private void StopIfPriceCountIsMoreThanMaxLimit(int dtoCount,
+        int platformRemainingCount)
+        => _ = dtoCount > platformRemainingCount
+            ? throw new PlatformPriceCountIsMoreThanRemainingException()
+            : true;
 
     private async Task StopIfGamenetPlatformPriceTitleAlreadyExists(
         string title,long gamenetId)
