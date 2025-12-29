@@ -91,7 +91,7 @@ public class GamenetPlatformCountServiceTests : BusinessIntegrationTest
 
     [Fact]
     public async Task
-        Update_should_return_GamenetNotFoundException_if_gamenet_not_exists_properly()
+        Update_should_throw_GamenetNotFoundException_if_gamenet_not_exists_properly()
     {
         var gamenetId = -1;
         var dto = new UpdateGamenetPlatformsCountsDto();
@@ -103,7 +103,7 @@ public class GamenetPlatformCountServiceTests : BusinessIntegrationTest
 
     [Fact]
     public async Task
-        Update_should_return_GamenetPlatformCountNotFoundException_if_gpc_not_exists_properly()
+        Update_should_throw_GamenetPlatformCountNotFoundException_if_gpc_not_exists_properly()
     {
         var gamenet = new GamenetBuilder().Build();
         Save(gamenet);
@@ -126,7 +126,7 @@ public class GamenetPlatformCountServiceTests : BusinessIntegrationTest
 
     [Fact]
     public async Task
-        Update_should_return_NewSlotCountLessThanPricesCountException_if_gamenet_not_exists()
+        Update_should_throw_NewSlotCountLessThanPricesCountException_if_gamenet_not_exists()
     {
         var gamenet = new GamenetBuilder().Build();
         Save(gamenet);
