@@ -51,6 +51,22 @@ public class GamenetPlatformsPriceAppService(
 
     }
 
+    public async Task Delete(long platformPriceId)
+    {
+       var platformPrice = await repository.FindById(platformPriceId);
+        StopIfGamenetPlatformPriceNotFound(platformPrice);
+        
+        repository.Delete(platformPrice!);
+       await unitOfWork.Save(); 
+    }
+
+    private void StopIfGamenetPlatformPriceNotFound(
+        GamenetPlatformsPrice? platformsPrice)
+        => _ = platformsPrice is null
+            ? throw new GamenetPlatformPriceNotFoundException()
+            : true;
+   
+
     private void StopIfPriceCountIsMoreThanMaxLimit(int dtoCount,
         int platformRemainingCount)
         => _ = dtoCount > platformRemainingCount
