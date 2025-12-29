@@ -11,4 +11,5 @@ public interface PlatformRepository : IRepository
     Task<bool> AllIdsForGamerExists(List<int> platformIds);
     Task<bool> AllIdsForGamenetExists(List<int> platformIds);
     Task<bool> AllIdsExists(List<int> platformIds);
+    Task<bool> IdExists(int platformId);
 }

@@ -37,7 +37,7 @@ public class GamenetPlatformCountAppService(
     }
 
     private async Task StopIfAnyNewCountIsLessThanMinLimitCount(long gamenetId,
-        List<newPlatformSlotCountsDto> newPlatformCounts)
+        List<NewPlatformSlotCountsDto> newPlatformCounts)
     {
         var limits =
             await repository.GetMinLimitSlotCountByGamenetId(gamenetId);
@@ -51,7 +51,7 @@ public class GamenetPlatformCountAppService(
 
     private void StopIfGamenetPlatformCountNotFound(
         List<GamenetPlatformCount> platform,
-        List<newPlatformSlotCountsDto> newPlatformCounts)
+        List<NewPlatformSlotCountsDto> newPlatformCounts)
         => _ = platform.Count != newPlatformCounts.Count
             ? throw new GamenetPlatformCountNotFoundException()
             : true;

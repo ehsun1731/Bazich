@@ -1,15 +1,14 @@
-using BGame.Entities.Users;
 using BGame.Persistence.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices.Queries;
-using BGame.Services.Gamenets.GamenetPlatformsPrices.Contracts.DTOs;
-using BGame.Services.Gamenets.GamenetPlatformsPrices.Contracts.Queries;
+using BGame.Services.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices.Contracts.DTOs.Queries;
+using BGame.Services.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices.Contracts.Queries;
 using BGame.TestTools.Gamenets;
 using BGame.TestTools.Gamenets.GamenetPlatformCounts;
-using BGame.TestTools.Gamenets.GamenetPlatformsPrices;
+using BGame.TestTools.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices;
 using BGame.TestTools.Games.Platforms;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
 using FluentAssertions;
 
-namespace BGame.Service.Integration.Test.Gamenets.GamenetPlatformsPrices.
+namespace BGame.Service.Integration.Test.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices.
     Queries;
 
 public class GetPlatformsPriceQueryTests : BusinessIntegrationTest

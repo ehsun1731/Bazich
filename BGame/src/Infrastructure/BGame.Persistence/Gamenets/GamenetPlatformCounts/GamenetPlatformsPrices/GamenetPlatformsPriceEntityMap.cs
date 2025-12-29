@@ -1,4 +1,4 @@
-using BGame.Entities.Gamenets.GamenetPlatformsPrices;
+using BGame.Entities.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

@@ -1,14 +1,17 @@
+using BGame.Application.Gamenet.GamenetPlatformsPrices.AddGamenetPlatformPriceWithVipHandling.Contracts;
+using BGame.Application.Gamenet.GamenetPlatformsPrices.AddGamenetPlatformPriceWithVipHandling.Contracts.Commands;
 using BGame.RestApi.Config.Api;
 using BGame.Services.Common.Interfaces.CurrentUsers;
-using BGame.Services.Gamenets.GamenetPlatformsPrices.Contracts.DTOs;
-using BGame.Services.Gamenets.GamenetPlatformsPrices.Contracts.Queries;
+using BGame.Services.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices.Contracts.DTOs.Queries;
+using BGame.Services.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices.Contracts.Queries;
 using Microsoft.AspNetCore.Mvc;
 
-namespace BGame.RestApi.Controllers.Gamenets.GamenetPlatformsPrices;
+namespace BGame.RestApi.Controllers.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices;
 
 public class GamenetPlatformsPriceController(
     CurrentUserService currentUser,
-    GetPlatformsPriceQuery getPlatformsPriceQuery) 
+    GetPlatformsPriceQuery getPlatformsPriceQuery,
+    AddGamenetPlatformPriceWithVipHandlingHandler addGamenetPlatformPriceWithVipHandlingHandler) 
     : BaseApiController
 
 {
@@ -17,5 +20,14 @@ public class GamenetPlatformsPriceController(
     {
         long gamenetId = (long)currentUser.GamenetId!;
         return await getPlatformsPriceQuery.Execute(gamenetId!);
+    }
+
+    [HttpPost]
+    public async Task AddGamenetPlatformPriceWithVipHandling(
+        [FromBody] AddGamenetPlatformPriceWithVipHandlingCommand command)
+    {
+        long gamenetId = (long)currentUser.GamenetId!;
+        await addGamenetPlatformPriceWithVipHandlingHandler.Handle(
+            command, gamenetId!);
     }
 }

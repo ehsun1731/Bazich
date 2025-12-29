@@ -1,4 +1,4 @@
-using BGame.Entities.Gamenets.GamenetPlatformsPrices;
+using BGame.Entities.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices;
 
 namespace BGame.Entities.Gamenets.GamenetPlatformCounts;
 

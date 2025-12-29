@@ -1,13 +1,11 @@
 using BGame.Entities.Gamenets;
-using BGame.Entities.Gamenets.GamenetPlatformCounts;
 using BGame.Services.Gamenets.Exceptions;
-using BGame.Services.Gamenets.GamenetPlatformCounts;
 using BGame.Services.Gamenets.GamenetPlatformCounts.Contracts;
 using BGame.Services.Gamenets.GamenetPlatformCounts.Contracts.DTOs.Requests;
 using BGame.Services.Gamenets.GamenetPlatformCounts.Exceptions;
 using BGame.TestTools.Gamenets;
 using BGame.TestTools.Gamenets.GamenetPlatformCounts;
-using BGame.TestTools.Gamenets.GamenetPlatformsPrices;
+using BGame.TestTools.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices;
 using BGame.TestTools.Games.Platforms;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
 using FluentAssertions;
@@ -55,7 +53,7 @@ public class GamenetPlatformCountServiceTests : BusinessIntegrationTest
         Save(platformCount3);
         var dto = new UpdateGamenetPlatformsSlotCountsDto
         {
-            newPlatformSlotCounts = new List<newPlatformSlotCountsDto>
+            newPlatformSlotCounts = new List<NewPlatformSlotCountsDto>
             {
                 new()
                 {
@@ -109,7 +107,7 @@ public class GamenetPlatformCountServiceTests : BusinessIntegrationTest
         Save(gamenet);
         var dto = new UpdateGamenetPlatformsSlotCountsDto
         {
-            newPlatformSlotCounts = new List<newPlatformSlotCountsDto>
+            newPlatformSlotCounts = new List<NewPlatformSlotCountsDto>
             {
                 new()
                 {
@@ -146,7 +144,7 @@ public class GamenetPlatformCountServiceTests : BusinessIntegrationTest
         Save(platformPrice);
         var dto = new UpdateGamenetPlatformsSlotCountsDto
         {
-            newPlatformSlotCounts = new List<newPlatformSlotCountsDto>
+            newPlatformSlotCounts = new List<NewPlatformSlotCountsDto>
             {
                 new()
                 {
@@ -161,4 +159,5 @@ public class GamenetPlatformCountServiceTests : BusinessIntegrationTest
         await result.Should()
             .ThrowExactlyAsync<NewSlotCountLessThanMinLimitException>();
     }
+    
 }

@@ -1,4 +1,6 @@
+using System.Security.Cryptography.X509Certificates;
 using BGame.Entities.Gamenets;
+using BGame.Entities.Gamenets.GamenetFacilities;
 using BGame.Services.Gamenets.Exceptions;
 using BGame.Services.Gamenets.GamenetFacilities.Contracts;
 using BGame.Services.Gamenets.GamenetFacilities.Contracts.DTOs.Requests;
@@ -7,7 +9,7 @@ using BGame.TestTools.Gamenets;
 using BGame.TestTools.Gamenets.GamenetFacilities;
 using BGame.TestTools.Gamenets.GamenetFacilities.Facilities;
 using BGame.TestTools.Gamenets.GamenetPlatformCounts;
-using BGame.TestTools.Gamenets.GamenetPlatformsPrices;
+using BGame.TestTools.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
@@ -173,4 +175,121 @@ public class GamenetFacilityServiceTests : BusinessIntegrationTest
         await act.Should()
             .ThrowExactlyAsync<SomeFacilitiesNotFoundException>();
     }
+
+    [Fact]
+    public async Task x_should_add_correctly_lol()
+    {
+        var gamenet = new GamenetBuilder().Build();
+        Save(gamenet);
+        var facility = new FacilityBuilder()
+            .WithTitle("vip")
+            .Build();
+        Save(facility);
+        var dto = new VipFacilityAssignmentDto()
+        {
+            IsVip = true
+        };
+        
+        await _sut.VipFacilityAssignment(dto, gamenet.Id);
+        
+        var expected =ReadContext.Set<Gamenet>()
+            .Include(g => g.Facilities)
+            .Single();
+        expected.Facilities.Should().HaveCount(1);
+        expected.Facilities.Should().Contain(gamenetFacility =>
+            gamenetFacility.FacilityId == facility.Id);
+    }
+    [Fact]
+    public async Task x_shouldnt_add_if_vipFacility_exists_lol()
+    {
+        var gamenet = new GamenetBuilder().Build();
+        Save(gamenet);
+        var facility = new FacilityBuilder()
+            .WithTitle("vip")
+            .Build();
+        Save(facility);
+        var gamenetFacility = new GamenetFacilityBuilder()
+            .WithFacilityId(facility.Id)
+            .WithGamenetId(gamenet.Id)
+            .Build();
+        Save(gamenetFacility);
+        var dto = new VipFacilityAssignmentDto()
+        {
+            IsVip = true
+        };
+        
+        await _sut.VipFacilityAssignment(dto, gamenet.Id);
+        
+        var expected =ReadContext.Set<Gamenet>()
+            .Include(g => g.Facilities)
+            .Single();
+        expected.Facilities.Should().HaveCount(1);
+        expected.Facilities.Should().Contain(gFacility =>
+            gFacility.FacilityId == facility.Id);
+    }
+    [Fact]
+    public async Task x_shouldnt_add_if_vipPlatformPrice_exists_lOoOol()
+    {
+        var gamenet = new GamenetBuilder().Build();
+        Save(gamenet);
+        var platformCount = new GamenetPlatformCountsBuilder()
+            .WithGamenetId(gamenet.Id)
+            .Build();
+        Save(platformCount);
+        var platformPrice = new GamenetPlatformPricesBuilder()
+            .WithIsVip()
+            .WithGamenetPlatformCountId(platformCount.Id)
+            .Build();   
+        Save(platformPrice);
+            
+        var dto = new VipFacilityAssignmentDto()
+        {
+            IsVip = true
+        };
+        
+        await _sut.VipFacilityAssignment(dto, gamenet.Id);
+        
+        var expected =ReadContext.Set<Gamenet>()
+            .Include(g => g.Facilities)
+            .Single();
+        expected.Facilities.Should().HaveCount(0);
+        
+    }
+    [Fact]
+    public async Task x_shouldnt_add_if_dto_isvip_false_loooool()
+    {
+        var gamenet = new GamenetBuilder().Build();
+        Save(gamenet);
+        var dto = new VipFacilityAssignmentDto()
+        {
+            IsVip = false
+        };
+        
+        await _sut.VipFacilityAssignment(dto, gamenet.Id);
+        
+        var expected =ReadContext.Set<Gamenet>()
+            .Include(g => g.Facilities)
+            .Single();
+        expected.Facilities.Should().HaveCount(0);
+       
+    }
+
+    [Theory]
+    [InlineData(-1,true)]
+    [InlineData(-1,false)]
+    public async Task
+        x_should_throw_GamenetNotFoundException_when_gamenet_not_found(
+            long gamenetId,bool isVip)
+    {
+        var dto = new VipFacilityAssignmentDto()
+        {
+            IsVip = isVip
+        };
+
+        var result = async () => await _sut.VipFacilityAssignment(dto, gamenetId);
+
+        await result.Should()
+            .ThrowAsync<GamenetNotFoundException>();
+    }
+    
 }

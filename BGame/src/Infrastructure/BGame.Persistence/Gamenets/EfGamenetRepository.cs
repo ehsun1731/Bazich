@@ -1,6 +1,4 @@
 using BGame.Entities.Gamenets;
-using BGame.Entities.Gamenets.GamenetFacilities;
-using BGame.Entities.Users;
 using BGame.Persistence.DataContext;
 using BGame.Services.Gamenets.Contracts;
 using Microsoft.EntityFrameworkCore;

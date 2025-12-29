@@ -24,4 +24,21 @@ public class EfGamenetPlatformCountRepository(EfDataContext context) : GamenetPl
         long gamenetId)
         => await _platformCounts.Where(_ => _.GamenetId == gamenetId)
             .ToListAsync();
+
+    public async Task<GetIdAndRemainingCountDto?>
+        GetIdAndRemainingCountByGamenetIdAndPlatformId(
+            int platformId,
+            long gamenetId)
+        => await context.Set<GamenetPlatformCount>()
+            .Where(platformCount =>
+                platformCount.GamenetId == gamenetId &&
+                platformCount.PlatformId == platformId
+            )
+            .Select(_ => new GetIdAndRemainingCountDto
+            {
+                PlatformCountId = _.Id,
+                RemainingCount =
+                    _.SlotCount - _.PlatformsPrices.Sum(_ => _.Count)
+            })
+            .FirstOrDefaultAsync();
 }

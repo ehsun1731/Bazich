@@ -4,5 +4,5 @@ namespace BGame.Services.Gamenets.GamenetPlatformCounts.Contracts.DTOs.Requests;
 
 public class UpdateGamenetPlatformsSlotCountsDto
 {
-   [Required] public List<newPlatformSlotCountsDto> newPlatformSlotCounts { get; set; } = [];
+   [Required] public List<NewPlatformSlotCountsDto> newPlatformSlotCounts { get; set; } = [];
 }

@@ -4,7 +4,7 @@ using BGame.Services.Gamenets.GamenetPlatformCounts.Contracts.DTOs.Queries;
 using BGame.Services.Gamenets.GamenetPlatformCounts.Contracts.Queries;
 using BGame.TestTools.Gamenets;
 using BGame.TestTools.Gamenets.GamenetPlatformCounts;
-using BGame.TestTools.Gamenets.GamenetPlatformsPrices;
+using BGame.TestTools.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices;
 using BGame.TestTools.Games.Platforms;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
 using FluentAssertions;
