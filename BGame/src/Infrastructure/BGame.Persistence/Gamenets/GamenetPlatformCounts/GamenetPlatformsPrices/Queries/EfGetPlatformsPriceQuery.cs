@@ -1,5 +1,3 @@
-using BGame.Entities.Gamenets;
-using BGame.Entities.Gamenets.GamenetPlatformCounts;
 using BGame.Entities.Gamenets.GamenetPlatformsPrices;
 using BGame.Entities.Games.Platforms;
 using BGame.Persistence.DataContext;
@@ -7,7 +5,7 @@ using BGame.Services.Gamenets.GamenetPlatformsPrices.Contracts.DTOs;
 using BGame.Services.Gamenets.GamenetPlatformsPrices.Contracts.Queries;
 using Microsoft.EntityFrameworkCore;
 
-namespace BGame.Persistence.Gamenets.GamenetPlatformsPrices.Queries;
+namespace BGame.Persistence.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices.Queries;
 
 public class EfGetPlatformsPriceQuery(EfDataContext context)
     : GetPlatformsPriceQuery

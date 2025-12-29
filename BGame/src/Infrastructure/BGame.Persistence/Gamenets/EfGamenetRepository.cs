@@ -36,4 +36,7 @@ public class EfGamenetRepository(
             _.Platforms.Any(_ =>
                 _.PlatformsPrices.Any(_ =>
                     _.IsVip)));
+
+    public async Task<bool> IdExists(long id)
+        => await _gamenets.AnyAsync(gamenet => gamenet.Id == id);
 }
