@@ -1,9 +1,9 @@
-using BGame.Application.Gamenet.GamenetPlatformsPrices.XXs;
-using BGame.Application.Gamenet.GamenetPlatformsPrices.XXs.Contracts;
+using BGame.Application.Gamenet.GamenetPlatformsPrices.AddGamenetPlatformPriceWithVipHandling;
+using BGame.Application.Gamenet.GamenetPlatformsPrices.AddGamenetPlatformPriceWithVipHandling.Contracts.Commands;
 using BGame.Services.Gamenets.GamenetFacilities.Contracts;
 using BGame.Services.Gamenets.GamenetFacilities.Contracts.DTOs.Requests;
-using BGame.Services.Gamenets.GamenetPlatformsPrices.Contracts;
-using BGame.Services.Gamenets.GamenetPlatformsPrices.Contracts.DTOs.Request;
+using BGame.Services.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices.Contracts;
+using BGame.Services.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices.Contracts.DTOs.Request;
 using BGame.Services.UnitOfWorks;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
 using FluentAssertions;
@@ -39,7 +39,7 @@ public class AddGamenetPlatformPriceWithVipHandlingHandlerTests : BusinessIntegr
         var gamenetId = 10;
         var command = new AddGamenetPlatformPriceWithVipHandlingCommand
         {
-            AddGamenetPlatformsPriceDto = new AddGamenetPlatformsPriceDto
+            platformsPriceDto = new AddGamenetPlatformsPriceCommand()
             {
                 PlatformId = 1,
                 Title = "VIP",
@@ -47,7 +47,7 @@ public class AddGamenetPlatformPriceWithVipHandlingHandlerTests : BusinessIntegr
                 Count = 5,
                 IsVip = true
             },
-            XDto = new XDto
+            facilityDto = new VipFacilityAssignmentCommand()
             {
                 IsVip = true
             }
@@ -55,21 +55,36 @@ public class AddGamenetPlatformPriceWithVipHandlingHandlerTests : BusinessIntegr
         _unitOfWork.Setup(x => x.Begin()).Returns(Task.CompletedTask);
         _unitOfWork.Setup(x => x.Commit()).Returns(Task.CompletedTask);
         _gppService
-            .Setup(x => x.Add(command.AddGamenetPlatformsPriceDto, gamenetId))
+            .Setup(x => x.Add(It.Is<AddGamenetPlatformsPriceDto>(_ =>
+                    _.IsVip == command.platformsPriceDto.IsVip &&
+                    _.PlatformId == command.platformsPriceDto.PlatformId &&
+                    _.Count == command.platformsPriceDto.Count &&
+                    _.Title == command.platformsPriceDto.Title &&
+                    _.PricePerHour == command.platformsPriceDto.PricePerHour)
+                , gamenetId))
             .Returns(Task.CompletedTask);
         _facilityService
-            .Setup(x => x.VipFacilityAssignment(command.XDto, gamenetId))
+            .Setup(x =>
+                x.VipFacilityAssignment(It.Is<VipFacilityAssignmentDto>(_ =>
+                        _.IsVip == command.facilityDto.IsVip), gamenetId))
             .Returns(Task.CompletedTask);
 
+        
         await _sut.Handle(command, gamenetId);
 
+        
         _unitOfWork.Verify(x => x.Begin(), Times.Once);
         _gppService.Verify(x =>
-                x.Add(command.AddGamenetPlatformsPriceDto, gamenetId),
+                x.Add(It.Is<AddGamenetPlatformsPriceDto>(_ =>
+                    _.IsVip == command.platformsPriceDto.IsVip &&
+                    _.PlatformId == command.platformsPriceDto.PlatformId &&
+                    _.Count == command.platformsPriceDto.Count &&
+                    _.Title == command.platformsPriceDto.Title &&
+                    _.PricePerHour == command.platformsPriceDto.PricePerHour), gamenetId),
             Times.Once);
         _facilityService.Verify(x =>
-                x.VipFacilityAssignment(command.XDto, gamenetId),
-            Times.Once);
+            x.VipFacilityAssignment(It.Is<VipFacilityAssignmentDto>(_ =>
+                _.IsVip == command.facilityDto.IsVip), gamenetId), Times.Once);
         _unitOfWork.Verify(x => x.Commit(), Times.Once);
         _unitOfWork.Verify(x => x.Rollback(), Times.Never);
     }
@@ -80,8 +95,8 @@ public class AddGamenetPlatformPriceWithVipHandlingHandlerTests : BusinessIntegr
         var gamenetId = 10;
         var command = new AddGamenetPlatformPriceWithVipHandlingCommand
         {
-            AddGamenetPlatformsPriceDto = new AddGamenetPlatformsPriceDto(),
-            XDto = new XDto()
+            platformsPriceDto = new AddGamenetPlatformsPriceCommand(),
+            facilityDto = new VipFacilityAssignmentCommand()
         };
         _unitOfWork.Setup(x => x.Begin()).Returns(Task.CompletedTask);
         _gppService
@@ -97,7 +112,7 @@ public class AddGamenetPlatformPriceWithVipHandlingHandlerTests : BusinessIntegr
         _unitOfWork.Verify(x => x.Rollback(), Times.Once);
         _unitOfWork.Verify(x => x.Commit(), Times.Never);
         _facilityService.Verify(x =>
-                x.VipFacilityAssignment(It.IsAny<XDto>(), It.IsAny<long>()),
+                x.VipFacilityAssignment(It.IsAny<VipFacilityAssignmentDto>(), It.IsAny<long>()),
             Times.Never);
     }
 }

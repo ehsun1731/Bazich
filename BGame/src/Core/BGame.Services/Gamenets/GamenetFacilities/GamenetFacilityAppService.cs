@@ -55,7 +55,7 @@ public class GamenetFacilityAppService(
         await unitOfWork.Save();
     }
 
-    public async Task VipFacilityAssignment(XDto dto, long gamenetId)
+    public async Task VipFacilityAssignment(VipFacilityAssignmentDto dto, long gamenetId)
     {
         await StopIfGamenetIdNotExists(gamenetId);
         var facilityTitle = "VIP";
@@ -63,7 +63,7 @@ public class GamenetFacilityAppService(
             await facilityRepository.FindIdByTitle(facilityTitle);
         if (
             !await gamenetRepository.VipPlatformsPriceExists(gamenetId) &&
-            !await repository.VipFacilityExists(vipFacilityId,gamenetId) &&
+            !await repository.UsedByGamenet(vipFacilityId,gamenetId) &&
             dto.IsVip
             )
         {
@@ -72,7 +72,7 @@ public class GamenetFacilityAppService(
                 GamenetId = gamenetId,
                 FacilityId = vipFacilityId
             };
-            await repository.Add(gamenetFacility);
+            repository.Add(gamenetFacility);
             await unitOfWork.Save();
         }
     }

@@ -9,7 +9,7 @@ using BGame.TestTools.Gamenets;
 using BGame.TestTools.Gamenets.GamenetFacilities;
 using BGame.TestTools.Gamenets.GamenetFacilities.Facilities;
 using BGame.TestTools.Gamenets.GamenetPlatformCounts;
-using BGame.TestTools.Gamenets.GamenetPlatformsPrices;
+using BGame.TestTools.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
@@ -185,7 +185,7 @@ public class GamenetFacilityServiceTests : BusinessIntegrationTest
             .WithTitle("vip")
             .Build();
         Save(facility);
-        var dto = new XDto()
+        var dto = new VipFacilityAssignmentDto()
         {
             IsVip = true
         };
@@ -213,7 +213,7 @@ public class GamenetFacilityServiceTests : BusinessIntegrationTest
             .WithGamenetId(gamenet.Id)
             .Build();
         Save(gamenetFacility);
-        var dto = new XDto()
+        var dto = new VipFacilityAssignmentDto()
         {
             IsVip = true
         };
@@ -242,7 +242,7 @@ public class GamenetFacilityServiceTests : BusinessIntegrationTest
             .Build();   
         Save(platformPrice);
             
-        var dto = new XDto()
+        var dto = new VipFacilityAssignmentDto()
         {
             IsVip = true
         };
@@ -260,7 +260,7 @@ public class GamenetFacilityServiceTests : BusinessIntegrationTest
     {
         var gamenet = new GamenetBuilder().Build();
         Save(gamenet);
-        var dto = new XDto()
+        var dto = new VipFacilityAssignmentDto()
         {
             IsVip = false
         };
@@ -281,7 +281,7 @@ public class GamenetFacilityServiceTests : BusinessIntegrationTest
         x_should_throw_GamenetNotFoundException_when_gamenet_not_found(
             long gamenetId,bool isVip)
     {
-        var dto = new XDto()
+        var dto = new VipFacilityAssignmentDto()
         {
             IsVip = isVip
         };

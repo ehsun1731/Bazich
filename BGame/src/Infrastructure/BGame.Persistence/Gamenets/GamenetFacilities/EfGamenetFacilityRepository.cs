@@ -11,15 +11,15 @@ public class EfGamenetFacilityRepository (
     : GamenetFacilityRepository
 {
     private readonly DbSet<GamenetFacility> _gamenetFacilities= context.Set<GamenetFacility>();
-    public async Task Add(GamenetFacility gamenetFacility)
-    => await _gamenetFacilities.AddAsync(gamenetFacility);
 
-    public async Task<bool> VipFacilityExists(
+    public void Add(GamenetFacility gamenetFacility)
+        => _gamenetFacilities.AddAsync(gamenetFacility);
+
+    public async Task<bool> UsedByGamenet(
         int vipFacilityId,
         long gamenetId)
-        => await _gamenetFacilities
-            .Where(g =>
-                g.GamenetId == gamenetId)
-            .AnyAsync(_ => _.FacilityId == vipFacilityId);
-    
+        => await _gamenetFacilities.AnyAsync(_ =>
+            _.GamenetId == gamenetId &&
+            _.FacilityId == vipFacilityId);
+
 }

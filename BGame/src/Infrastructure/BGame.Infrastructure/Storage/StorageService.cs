@@ -36,7 +36,7 @@ public class StorageService : IStorageService
         
         var metaData = new Dictionary<string, string>
         {
-            { "VipFacilityAssignment-Amz-Meta-Filename", file.FileName }
+            { "X-Amz-Meta-Filename", file.FileName }
         };
 
         await _client.PutObjectAsync(args: new PutObjectArgs()
