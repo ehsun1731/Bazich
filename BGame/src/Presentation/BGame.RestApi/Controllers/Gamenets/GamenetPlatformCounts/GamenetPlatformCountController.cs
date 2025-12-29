@@ -32,7 +32,7 @@ public class GamenetPlatformCountController(
     }
 
     [HttpPatch]
-    public async Task Update([FromBody]UpdateGamenetPlatformsCountsDto dto)
+    public async Task Update([FromBody]UpdateGamenetPlatformsSlotCountsDto dto)
     {
         long gamenetId = (long)currentUser.GamenetId!;
        await service.Update(dto,gamenetId);

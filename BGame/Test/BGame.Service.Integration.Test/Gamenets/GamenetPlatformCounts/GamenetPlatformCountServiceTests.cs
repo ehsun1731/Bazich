@@ -53,9 +53,9 @@ public class GamenetPlatformCountServiceTests : BusinessIntegrationTest
             .WithSlotCount(3)
             .Build();
         Save(platformCount3);
-        var dto = new UpdateGamenetPlatformsCountsDto
+        var dto = new UpdateGamenetPlatformsSlotCountsDto
         {
-            Items = new List<UpdateGamenetPlatformsCounts>
+            newPlatformSlotCounts = new List<newPlatformSlotCountsDto>
             {
                 new()
                 {
@@ -94,7 +94,7 @@ public class GamenetPlatformCountServiceTests : BusinessIntegrationTest
         Update_should_throw_GamenetNotFoundException_if_gamenet_not_exists_properly()
     {
         var gamenetId = -1;
-        var dto = new UpdateGamenetPlatformsCountsDto();
+        var dto = new UpdateGamenetPlatformsSlotCountsDto();
 
         var result = async () => await _sut.Update(dto, gamenetId);
 
@@ -107,9 +107,9 @@ public class GamenetPlatformCountServiceTests : BusinessIntegrationTest
     {
         var gamenet = new GamenetBuilder().Build();
         Save(gamenet);
-        var dto = new UpdateGamenetPlatformsCountsDto
+        var dto = new UpdateGamenetPlatformsSlotCountsDto
         {
-            Items = new List<UpdateGamenetPlatformsCounts>
+            newPlatformSlotCounts = new List<newPlatformSlotCountsDto>
             {
                 new()
                 {
@@ -144,9 +144,9 @@ public class GamenetPlatformCountServiceTests : BusinessIntegrationTest
             .WithCount(2)
             .Build();
         Save(platformPrice);
-        var dto = new UpdateGamenetPlatformsCountsDto
+        var dto = new UpdateGamenetPlatformsSlotCountsDto
         {
-            Items = new List<UpdateGamenetPlatformsCounts>
+            newPlatformSlotCounts = new List<newPlatformSlotCountsDto>
             {
                 new()
                 {
@@ -159,6 +159,6 @@ public class GamenetPlatformCountServiceTests : BusinessIntegrationTest
         var result = async () => await _sut.Update(dto, gamenet.Id);
         
         await result.Should()
-            .ThrowExactlyAsync<NewSlotCountLessThanPricesCountException>();
+            .ThrowExactlyAsync<NewSlotCountLessThanMinLimitException>();
     }
 }

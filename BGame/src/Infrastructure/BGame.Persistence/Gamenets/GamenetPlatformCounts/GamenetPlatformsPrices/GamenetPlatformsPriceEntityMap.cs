@@ -2,7 +2,7 @@ using BGame.Entities.Gamenets.GamenetPlatformsPrices;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace BGame.Persistence.Gamenets.GamenetPlatformsPrices;
+namespace BGame.Persistence.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices;
 
 public class GamenetPlatformsPriceEntityMap : IEntityTypeConfiguration<GamenetPlatformsPrice>
 {

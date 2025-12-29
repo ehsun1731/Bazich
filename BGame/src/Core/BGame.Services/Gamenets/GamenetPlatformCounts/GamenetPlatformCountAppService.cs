@@ -16,17 +16,17 @@ public class GamenetPlatformCountAppService(
     GamenetRepository  gamenetRepository
 ) : GamenetPlatformCountService
 {
-    public async Task Update(UpdateGamenetPlatformsCountsDto dto, long gamenetId)
+    public async Task Update(UpdateGamenetPlatformsSlotCountsDto dto, long gamenetId)
     {
         await StopIfGamenetNotFound(gamenetId);
         var platforms = await repository.FindAllByGamenetId(gamenetId);
-        StopIfGamenetPlatformCountNotFound(platforms, dto.Items);
-        await StopIfAnyNewCountIsLessThanMinLimitCount(gamenetId, dto.Items);
+        StopIfGamenetPlatformCountNotFound(platforms, dto.newPlatformSlotCounts);
+        await StopIfAnyNewCountIsLessThanMinLimitCount(gamenetId, dto.newPlatformSlotCounts);
 
         platforms.ForEach(p =>
         {
             var newPlatform =
-                dto.Items.First(_ => _.PlatformId == p.PlatformId);
+                dto.newPlatformSlotCounts.First(_ => _.PlatformId == p.PlatformId);
             if (newPlatform.Count != p.SlotCount)
             {
                 p.SlotCount = newPlatform.Count;
@@ -37,7 +37,7 @@ public class GamenetPlatformCountAppService(
     }
 
     private async Task StopIfAnyNewCountIsLessThanMinLimitCount(long gamenetId,
-        List<UpdateGamenetPlatformsCounts> newPlatformCounts)
+        List<newPlatformSlotCountsDto> newPlatformCounts)
     {
         var limits =
             await repository.GetMinLimitSlotCountByGamenetId(gamenetId);
@@ -46,12 +46,12 @@ public class GamenetPlatformCountAppService(
                 npc.PlatformId == l.PlatformId &&
                 npc.Count < l.MinLimitSlotCount));
         if (condition)
-            throw new NewSlotCountLessThanPricesCountException();
+            throw new NewSlotCountLessThanMinLimitException();
     }
 
     private void StopIfGamenetPlatformCountNotFound(
         List<GamenetPlatformCount> platform,
-        List<UpdateGamenetPlatformsCounts> newPlatformCounts)
+        List<newPlatformSlotCountsDto> newPlatformCounts)
         => _ = platform.Count != newPlatformCounts.Count
             ? throw new GamenetPlatformCountNotFoundException()
             : true;
