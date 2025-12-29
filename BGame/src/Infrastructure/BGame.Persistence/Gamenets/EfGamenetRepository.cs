@@ -1,6 +1,4 @@
 using BGame.Entities.Gamenets;
-using BGame.Entities.Gamenets.GamenetFacilities;
-using BGame.Entities.Users;
 using BGame.Persistence.DataContext;
 using BGame.Services.Gamenets.Contracts;
 using Microsoft.EntityFrameworkCore;
@@ -37,7 +35,6 @@ public class EfGamenetRepository(
                 _.PlatformsPrices.Any(_ =>
                     _.IsVip)));
 
-    public async Task<bool> IdExists(long gamenetId)
-    => await _gamenets.AnyAsync( gamenet =>
-        gamenet.Id == gamenetId);
+    public async Task<bool> IdExists(long id)
+        => await _gamenets.AnyAsync(gamenet => gamenet.Id == id);
 }

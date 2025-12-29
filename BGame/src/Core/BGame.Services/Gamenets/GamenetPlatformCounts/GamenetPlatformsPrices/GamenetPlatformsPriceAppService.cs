@@ -16,7 +16,7 @@ namespace BGame.Services.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices;
 public class GamenetPlatformsPriceAppService(
     UnitOfWork unitOfWork,
     GamenetPlatformsPriceRepository repository,
-    GamenetPlatformCountRepository countRepository,
+    GamenetPlatformCountRepository platformCountRepository,
     GamenetRepository gamenetRepository,
     PlatformRepository platformRepository
 ) : GamenetPlatformsPriceService
@@ -26,10 +26,10 @@ public class GamenetPlatformsPriceAppService(
         await StopIfGamenetIdNotExists(gamenetId);
         await StopIfPlatformIdNotExists(dto.PlatformId);
         await StopIfGamenetPlatformPriceTitleAlreadyExists(dto.Title, gamenetId);
-        var platformCount = await countRepository
+        var platformCount = await platformCountRepository
             .GetIdAndRemainingCountByGamenetIdAndPlatformId(dto.PlatformId, gamenetId);
         StopIfPlatformCountNotFound(platformCount);
-        S// dto.count > platformCount.count ? throw
+        // dto.count > platformCount.count ? throw
 
         var gamenetPlatformsPrice = new GamenetPlatformsPrice()
         {

@@ -6,5 +6,14 @@ namespace BGame.Services.Gamenets.GamenetPlatformCounts.Contracts;
 
 public interface GamenetPlatformCountRepository : IRepository
 {
-    Task<GetIdAndRemainingCountDto?> GetIdAndRemainingCountByGamenetIdAndPlatformId(int platformId, long gamenetId);
+    Task<List<GetMinLimitSlotCountDto>> GetMinLimitSlotCountByGamenetId(
+        long gamenetId);
+
+    Task<List<GamenetPlatformCount>> FindAllByGamenetId(
+        long gamenetId);
+
+    Task<GetIdAndRemainingCountDto?>
+        GetIdAndRemainingCountByGamenetIdAndPlatformId(int platformId,
+            long gamenetId);
+
 }
