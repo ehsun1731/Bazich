@@ -11,7 +11,8 @@ namespace BGame.RestApi.Controllers.Gamenets.GamenetPlatformCounts.GamenetPlatfo
 public class GamenetPlatformsPriceController(
     CurrentUserService currentUser,
     GetPlatformsPriceQuery getPlatformsPriceQuery,
-    AddGamenetPlatformPriceWithVipHandlingHandler addGamenetPlatformPriceWithVipHandlingHandler) 
+    AddGamenetPlatformPriceWithVipHandlingHandler addGamenetPlatformPriceWithVipHandlingHandler,
+    GetGamenetPlatformPriceQuery getGamenetPlatformPriceQuery) 
     : BaseApiController
 
 {
@@ -29,5 +30,11 @@ public class GamenetPlatformsPriceController(
         long gamenetId = (long)currentUser.GamenetId!;
         await addGamenetPlatformPriceWithVipHandlingHandler.Handle(
             command, gamenetId!);
+    }
+
+    [HttpGet("{id}")]
+    public async Task<GetGamenetPlatformPriceQueryDto?> GetPlatformsPriceById(long id)
+    {
+      return  await getGamenetPlatformPriceQuery.Execute(id);
     }
 }
