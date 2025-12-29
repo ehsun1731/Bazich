@@ -1,8 +1,9 @@
 using BGame.Entities.Gamenets;
+using BGame.Entities.Gamenets.GamenetPlatformCounts;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace BGame.Persistence.Gamenets;
+namespace BGame.Persistence.Gamenets.GamenetPlatformCounts;
 
 public class GamenetPlatformCountEntityMap : IEntityTypeConfiguration<GamenetPlatformCount>
 {

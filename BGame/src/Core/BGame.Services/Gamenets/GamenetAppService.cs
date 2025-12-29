@@ -1,4 +1,5 @@
 using BGame.Entities.Gamenets;
+using BGame.Entities.Gamenets.GamenetPlatformCounts;
 using BGame.Services.Gamenets.Contracts;
 using BGame.Services.Gamenets.Contracts.DTOs.Request;
 using BGame.Services.UnitOfWorks;
@@ -21,7 +22,7 @@ public class GamenetAppService(
     PlatformRepository platformRepository)
     : GamenetService
 {
-    public async Task Add(AddGamenetDto dto)
+    public async Task<long> Add(AddGamenetDto dto)
     {
         await StopIfUserIdNotFound(dto.UserId);
         StopIfLicenceIsNotValid(dto.Licence);
@@ -38,6 +39,7 @@ public class GamenetAppService(
 
         repository.Add(gamenet);
         await unitOfWork.Save();
+        return gamenet.Id;
     }
 
     public async Task CompleteProfile(string userId, CompleteGamenetProfileDto dto)

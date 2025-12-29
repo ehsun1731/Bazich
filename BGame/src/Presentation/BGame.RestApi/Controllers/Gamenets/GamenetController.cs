@@ -3,6 +3,10 @@ using BGame.Application.Gamenet.CompleteProfile.Contracts.Command;
 using BGame.RestApi.Config.Api;
 using BGame.Services.Common.Interfaces.CurrentUsers;
 using BGame.Services.Gamenets.Contracts;
+using BGame.Services.Gamenets.GamenetFacilities.Contracts.DTOs;
+using BGame.Services.Gamenets.GamenetFacilities.Contracts.Queries;
+using BGame.Services.Gamenets.GamenetPlatformsPrices.Contracts.DTOs;
+using BGame.Services.Gamenets.GamenetPlatformsPrices.Contracts.Queries;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BGame.RestApi.Controllers.Gamenets;
@@ -19,5 +23,5 @@ public class GamenetController(
         var userId = currentUserService.UserId;
         await completeGamenetProfileHandler.Handle(userId!, cmd);
     }
-    
+   
 }

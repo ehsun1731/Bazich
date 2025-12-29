@@ -25,6 +25,7 @@ public class TokenService(
         var claims = new List<Claim>
         {
             new("userid", user.Id),
+            new("gamenetid", user.GamenetId),
             new(JwtRegisteredClaimNames.Sub, user.Id),
             new(JwtRegisteredClaimNames.Name, $"{user.FirstName} {user.LastName}"),
             new(JwtRegisteredClaimNames.PhoneNumber, user.PhoneNumber),

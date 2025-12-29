@@ -1,4 +1,5 @@
 using BGame.Entities.Gamenets;
+using BGame.Entities.Gamenets.GamenetFacilities;
 using BGame.Entities.Users;
 using BGame.Persistence.DataContext;
 using BGame.Services.Gamenets.Contracts;
@@ -22,5 +23,20 @@ public class EfGamenetRepository(
     public async Task<Gamenet?> FindByUserId(string userId)
     => await _gamenets.FirstOrDefaultAsync(_ =>
         _.UserId == userId && !_.IsDeleted);
-    
+
+    public async Task<Gamenet?> FindWithFacilitiesById(
+        long id)
+        => await _gamenets
+            .Include(_ => _.Facilities)
+            .FirstOrDefaultAsync(gamenet => gamenet.Id == id);
+
+    public async Task<bool> VipPlatformsPriceExists(long id)
+        => await _gamenets.AnyAsync(_ =>
+            _.Id == id &&
+            _.Platforms.Any(_ =>
+                _.PlatformsPrices.Any(_ =>
+                    _.IsVip)));
+
+    public async Task<bool> IdExists(long id)
+        => await _gamenets.AnyAsync(gamenet => gamenet.Id == id);
 }

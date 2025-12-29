@@ -46,6 +46,7 @@ public class AddGamenetHandlerTests
         var hashedPassword = "hashed-pass";
         var userId = "UID123";
         var jwt = "jwt-token";
+        long gamenetId = 6;
         var cmd = new AddGamenetHandlerCommand
         {
             User = new AddGamenetUserCommand
@@ -92,8 +93,8 @@ public class AddGamenetHandlerTests
                     _.Name == cmd.Gamenet.Name &&
                     _.Licence == cmd.Gamenet.Licence &&
                     _.LandLinePhone == cmd.Gamenet.LandLinePhone)))
-            .Returns(Task.CompletedTask);
-        _userServiceMock.Setup(x => x.AddGamenetRole(userId))
+            .ReturnsAsync(gamenetId);
+        _userServiceMock.Setup(x => x.AddGamenetRole(userId,gamenetId))
             .ReturnsAsync(baseInfo);
         _tokenServiceMock.Setup(x =>
                 x.OldGenerateToken(It.Is<BaseUserInformationDto>(_ =>
