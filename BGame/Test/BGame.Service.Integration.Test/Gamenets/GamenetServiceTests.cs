@@ -1,5 +1,6 @@
 using System.Reflection.Metadata.Ecma335;
 using BGame.Entities.Gamenets;
+using BGame.Services.Common.DTOs;
 using BGame.Services.Gamenets.Contracts;
 using BGame.Services.Gamenets.Contracts.DTOs.Request;
 using BGame.Services.Gamenets.Exceptions;
@@ -310,4 +311,91 @@ public class GamenetServiceTests : BusinessIntegrationTest
 
 
     }
+
+    [Fact]
+    public async Task UpdateDirection_should_update_direction_properly()
+    {
+        var gamenet = new GamenetBuilder().Build();
+        Save(gamenet);
+        var province = new ProvinceBuilder().Build();
+        Save(province);
+        var city = new CityBuilder()
+            .WithProvinceId(province.Id)
+            .Build();
+        Save(city);
+        var dto = new UpdateDirectionDto()
+        {
+            CityId = city.Id,
+            Address = "dto address",
+            Coordinate = new CoordinateDto()
+            {
+                Lat = 90.1,
+                Long = 90.1
+            }
+        };
+
+        await _sut.UpdateDirection(dto, gamenet.Id);
+
+        var result = ReadContext.Set<Gamenet>()
+            .FirstOrDefault(_ => _.Id == gamenet.Id);
+        result!.UserId.Should().Be(gamenet.UserId);
+        result.Name.Should().Be(gamenet.Name);
+        result.Licence.Should().Be(gamenet.Licence);
+        result.Xp.Should().Be(gamenet.Xp);
+        result.Rank.Should().Be(gamenet.Rank);
+        result.Description.Should().Be(gamenet.Description);
+        result.LandLinePhone.Should().Be(gamenet.LandLinePhone);
+        result.BigPoster.Should().Be(gamenet.BigPoster);
+        result.IsValid.Should().Be(gamenet.IsValid);
+        result.IsDeleted.Should().Be(gamenet.IsDeleted);
+        result.Direction.CityId.Should().Be(dto.CityId);
+        result.Direction.Address.Should().Be(dto.Address);
+        result.Direction.Coordinate.Latitude.Should().Be(dto.Coordinate.Lat);
+        result.Direction.Coordinate.Longitude.Should().Be(dto.Coordinate.Long);
+    }
+
+    [Fact]
+    public async Task
+        UpdateDirection_should_throw_GamenetNotFoundException_when_gamenet_not_found_properly()
+    {
+        long gamenetId = -1;
+        var dto = new UpdateDirectionDto()
+        {
+            CityId = 1,
+            Address = "dto address",
+            Coordinate = new CoordinateDto()
+            {
+                Lat = 90.1,
+                Long = 90.1
+            }
+        };
+
+        var result = async () => await _sut.UpdateDirection(dto, gamenetId);
+
+        await result.Should()
+            .ThrowAsync<GamenetNotFoundException>();
+    }
+
+    [Fact]
+    public async Task UpdateDirection_should_throw_CityNotFoundException_when_cityId_not_found_properly()
+    {
+        var gamenet = new GamenetBuilder().Build();
+        Save(gamenet);
+        var dto = new UpdateDirectionDto()
+        {
+            CityId = 1,
+            Address = "dto address",
+            Coordinate = new CoordinateDto()
+            {
+                Lat = 90.1,
+                Long = 90.1
+            }
+        };
+        
+        var result = async () => await _sut.UpdateDirection(dto,gamenet.Id);
+
+        await result.Should()
+            .ThrowAsync<CityNotFoundException>();
+    }
 }
+

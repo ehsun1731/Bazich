@@ -11,6 +11,6 @@ public class EfCityRepository(
 {
     private readonly DbSet<City> _cities = context.Set<City>();
 
-    public async Task<bool> ExistsById(int cityId)
+    public async Task<bool> ExistsById(int? cityId)
         => await _cities.AnyAsync(_ => _.Id == cityId);
 }

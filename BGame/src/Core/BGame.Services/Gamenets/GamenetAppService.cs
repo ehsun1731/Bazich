@@ -6,6 +6,7 @@ using BGame.Services.UnitOfWorks;
 using BGame.Services.Users.Contracts;
 using BGame.Services.Users.Exceptions;
 using BGame.Services.Common.Tools.StringsAndIntegers.StringValidator;
+using BGame.Services.Common.Tools.UpdateExtentions;
 using BGame.Services.Gamenets.Exceptions;
 using BGame.Services.Games.Platforms.Contracts;
 using BGame.Services.Games.Platforms.Exceptions;
@@ -69,6 +70,31 @@ public class GamenetAppService(
         await unitOfWork.Save();
     }
 
+    public async Task UpdateDirection(UpdateDirectionDto dto, long gamenetId)
+    {
+        await StopIfGamenetNotFound(gamenetId);
+        await StopIfCityIdNotFound(dto.CityId);
+        var gamenet = await repository.FindById(gamenetId);
+        var direction = gamenet!.Direction;
+
+        var isUpdated = false;
+        isUpdated |= UpdateExtensions.SetIfChanged(direction.Address,
+            dto.Address, v => direction.Address = v);
+        isUpdated |= UpdateExtensions.SetIfChanged(direction.CityId,
+            dto.CityId, v => direction.CityId = v);
+        isUpdated |= UpdateExtensions.SetIfChanged(direction.Coordinate.Latitude,
+            dto.Coordinate.Lat, v => direction.Coordinate.Latitude = v);
+        isUpdated |= UpdateExtensions.SetIfChanged(direction.Coordinate.Longitude,
+            dto.Coordinate.Long, v => direction.Coordinate.Longitude = v);
+
+        if (isUpdated)
+            await unitOfWork.Save();
+    }
+    private async Task StopIfGamenetNotFound(long gamenetId)
+        => _ = !await repository.IdExists(gamenetId)
+            ? throw new GamenetNotFoundException()
+            : true;
+
     private void StopIfCoordinateIsNotValid(double lat, double lng)
         => _ = lat is < -90 or > 90
             ? throw new InvalidCoordinateException()
@@ -88,7 +114,7 @@ public class GamenetAppService(
             ? throw new SomePlatformsNotFoundException()
             : true;
 
-    private async Task StopIfCityIdNotFound(int cityId)
+    private async Task StopIfCityIdNotFound(int? cityId)
         => _ = !await cityRepository.ExistsById(cityId)
             ? throw new CityNotFoundException()
             : true;
