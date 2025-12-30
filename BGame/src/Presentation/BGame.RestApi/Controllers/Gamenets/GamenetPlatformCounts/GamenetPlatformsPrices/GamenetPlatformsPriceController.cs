@@ -34,7 +34,7 @@ public class GamenetPlatformsPriceController(
     }
 
     [HttpDelete("{id}")]
-    public async Task Delete(long id)
+    public async Task Delete([FromRoute]long id)
     {
         await service.Delete(id);
     }

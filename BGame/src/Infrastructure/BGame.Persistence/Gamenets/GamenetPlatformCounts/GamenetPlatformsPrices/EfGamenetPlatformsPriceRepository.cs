@@ -9,17 +9,18 @@ public class EfGamenetPlatformsPriceRepository(
     EfDataContext context
 ) : GamenetPlatformsPriceRepository
 {
+    private readonly DbSet<GamenetPlatformsPrice> _platformsPrices = context.Set<GamenetPlatformsPrice>();
     public void Add(GamenetPlatformsPrice gamenetPlatformsPrice)
-        => context.Add(gamenetPlatformsPrice);//ehsan:q:in dorste?
+        => _platformsPrices.Add(gamenetPlatformsPrice);
 
-    public Task<bool> TitleExists(string title,long gamenetId)
-    => context.Set<GamenetPlatformsPrice>()
+    public async Task<bool> TitleExists(string title,long gamenetId)
+    => await _platformsPrices
         .AnyAsync(_=>_.Title == title && _.GamenetPlatformCount.GamenetId == gamenetId);
 
     public async Task<GamenetPlatformsPrice?> FindById(long platformPriceId)
-    => await context.Set<GamenetPlatformsPrice>()
+    => await _platformsPrices
         .FirstOrDefaultAsync(_ => _.Id == platformPriceId);
 
     public void Delete(GamenetPlatformsPrice platformPrice)
-    => context.Set<GamenetPlatformsPrice>().Remove(platformPrice);//ehsan:q:ya in?ya joftesh?kodoom nazarete?
+    => _platformsPrices.Remove(platformPrice);
 }
