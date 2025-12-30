@@ -1,5 +1,7 @@
 using BGame.Entities.Gamenets.GamenetPlatformCounts;
 using BGame.Entities.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices;
+using BGame.Entities.Gamers;
+using BGame.Services.Common.Tools.UpdateExtentions;
 using BGame.Services.Gamenets.Contracts;
 using BGame.Services.Gamenets.Exceptions;
 using BGame.Services.Gamenets.GamenetPlatformCounts.Contracts;
@@ -42,7 +44,7 @@ public class GamenetPlatformsPriceAppService(
             Count = dto.Count,
             PricePerHour = dto.PricePerHour,
             IsVip = dto.IsVip,
-            GamenetPlatformCountId = platformCount!.PlatformCountId,
+            GamenetPlatformCountId = platformCount.PlatformCountId,
         };
         
         repository.Add(gamenetPlatformsPrice);
@@ -60,6 +62,31 @@ public class GamenetPlatformsPriceAppService(
        await unitOfWork.Save(); 
     }
 
+    public  async Task Update(
+        UpdateGamenetPlatformPriceDto dto,
+        long id)
+    {
+        var platformPrice =await repository.FindById(id);
+        StopIfGamenetPlatformPriceNotFound(platformPrice);
+        var platformSlotCount = await platformCountRepository
+            .GetRemainingCountById(platformPrice!.GamenetPlatformCountId);
+        StopIfPriceCountIsMoreThanMaxLimit(
+            dto.Count, platformSlotCount+platformPrice.Count);
+        
+        var isUpdated = false;
+        isUpdated |= UpdateExtensions.SetIfChanged(platformPrice.Title,
+            dto.Title, v => platformPrice.Title = v);
+        isUpdated |= UpdateExtensions.SetIfChanged(platformPrice.PricePerHour, dto.PricePerHour,
+            v => platformPrice.PricePerHour = v);
+        isUpdated |= UpdateExtensions.SetIfChanged(platformPrice.Count, dto.Count,
+            v => platformPrice.Count = v);
+        isUpdated |= UpdateExtensions.SetIfChanged(platformPrice.IsVip, dto.IsVip,
+            v => platformPrice.IsVip = v);
+
+        if (isUpdated)
+            await unitOfWork.Save();
+        
+    }
     private void StopIfGamenetPlatformPriceNotFound(
         GamenetPlatformsPrice? platformsPrice)
         => _ = platformsPrice is null
@@ -67,13 +94,6 @@ public class GamenetPlatformsPriceAppService(
             : true;
    
 
-    public  async Task Update(
-        UpdateGamenetPlatformPriceDto dto,
-        long platformPriceId)
-    {
-        var platformPrice = 
-
-    }
 
     private void StopIfPriceCountIsMoreThanMaxLimit(int dtoCount,
         int platformRemainingCount)

@@ -1,5 +1,7 @@
 using BGame.Application.Gamenet.GamenetPlatformsPrices.AddGamenetPlatformPriceWithVipHandling.Contracts;
 using BGame.Application.Gamenet.GamenetPlatformsPrices.AddGamenetPlatformPriceWithVipHandling.Contracts.Commands;
+using BGame.Application.Gamenet.GamenetPlatformsPrices.UpdateGamenetPlatformPriceWithVipHandling.Contracts;
+using BGame.Application.Gamenet.GamenetPlatformsPrices.UpdateGamenetPlatformPriceWithVipHandling.Contracts.Commands;
 using BGame.RestApi.Config.Api;
 using BGame.Services.Common.Interfaces.CurrentUsers;
 using BGame.Services.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices.Contracts;
@@ -10,11 +12,18 @@ using Microsoft.AspNetCore.Mvc;
 namespace BGame.RestApi.Controllers.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices;
 
 public class GamenetPlatformsPriceController(
-    CurrentUserService currentUser,
-    GetPlatformsPriceQuery getPlatformsPriceQuery,
-    AddGamenetPlatformPriceWithVipHandlingHandler addGamenetPlatformPriceWithVipHandlingHandler,
-    GamenetPlatformsPriceService service ,
-    GetGamenetPlatformPriceQuery getGamenetPlatformPriceQuery) 
+    CurrentUserService
+        currentUser,
+    GamenetPlatformsPriceService 
+        service ,
+    GetPlatformsPriceQuery 
+        getPlatformsPriceQuery,
+    GetGamenetPlatformPriceQuery 
+        getGamenetPlatformPriceQuery,
+    AddGamenetPlatformPriceWithVipHandlingHandler
+        addGamenetPlatformPriceWithVipHandlingHandler,
+    UpdateGamenetPlatformPriceWithVipHandlingHandler
+        UpdateGamenetPlatformPriceWithVipHandlingHandler) 
     : BaseApiController
 
 {
@@ -44,5 +53,17 @@ public class GamenetPlatformsPriceController(
     public async Task<GetGamenetPlatformPriceQueryDto?> GetPlatformsPriceById(long id)
     {
       return  await getGamenetPlatformPriceQuery.Execute(id);
+    }
+
+    [HttpPatch("{id}")]
+    public async Task Update(
+        [FromBody] UpdateGamenetPlatformPriceWithVipHandlingCommand command,
+        [FromRoute] long id)
+    {
+        long gamenetId = (long)currentUser.GamenetId!;
+        await UpdateGamenetPlatformPriceWithVipHandlingHandler.Handle(
+            command,
+            gamenetId, 
+            id);
     }
 }

@@ -41,4 +41,11 @@ public class EfGamenetPlatformCountRepository(EfDataContext context) : GamenetPl
                     _.SlotCount - _.PlatformsPrices.Sum(_ => _.Count)
             })
             .FirstOrDefaultAsync();
+
+    public async Task<int> GetRemainingCountById(long id)
+        => await _platformCounts
+            .Where(platformCount => platformCount.Id == id)
+            .Select(_ =>
+                _.SlotCount - _.PlatformsPrices.Sum(_ => _.Count))
+            .FirstOrDefaultAsync();
 }
