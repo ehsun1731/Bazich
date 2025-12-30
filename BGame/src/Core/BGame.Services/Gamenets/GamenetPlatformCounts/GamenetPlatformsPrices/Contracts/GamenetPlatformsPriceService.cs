@@ -6,4 +6,5 @@ namespace BGame.Services.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices.C
 public interface GamenetPlatformsPriceService : IService
 {
     Task Add(AddGamenetPlatformsPriceDto dto, long gamenetId);
+    Task Delete(long platformPriceId);
 }

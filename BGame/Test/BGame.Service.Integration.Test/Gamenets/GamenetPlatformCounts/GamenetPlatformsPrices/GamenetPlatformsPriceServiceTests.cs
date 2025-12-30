@@ -171,5 +171,47 @@ public class GamenetPlatformsPriceServiceTests : BusinessIntegrationTest
         await result.Should()
             .ThrowAsync<PlatformPriceCountIsMoreThanRemainingException>();
     }
+
+    [Fact]
+    public async Task Delete_should_delete_gamenetPlatformPrice_properly()
+    {
+        var gamenet = new GamenetBuilder().Build();
+        Save(gamenet);
+        var platform = new PlatformBuilder().Build();
+        Save(platform);
+        var platformCount = new GamenetPlatformCountsBuilder()
+            .WithGamenetId(gamenet.Id)
+            .WithPlatformId(platform.Id)
+            .Build();
+        Save(platformCount);
+        var platformPrice = new GamenetPlatformPricesBuilder()
+            .WithGamenetPlatformCountId(platformCount.Id)
+            .Build();
+        Save(platformPrice);
+        var platformPrice2 = new GamenetPlatformPricesBuilder()
+            .WithGamenetPlatformCountId(platformCount.Id)
+            .Build();
+        Save(platformPrice2);
+        
+        await _sut.Delete(platformPrice.Id);
+
+        var result = ReadContext.Set<GamenetPlatformsPrice>();
+
+        result.Should().HaveCount(1);
+        result.Should().NotContain(x => x.Id == platformPrice.Id);
+        result.Should().Contain(x => x.Id == platformPrice2.Id);
+    }
+
+    [Fact]
+    public async Task
+        Delete_should_throw_GamenetPlatformPriceNotFoundException_when_gamenetPlatformPrice_not_found()
+    {
+        var platformPrice = -1;
+        
+        var result = async () => await _sut.Delete(platformPrice);
+
+        await result.Should()
+            .ThrowAsync<GamenetPlatformPriceNotFoundException>();
+    }
     
 }
