@@ -7,4 +7,6 @@ public interface GamenetPlatformsPriceRepository : IRepository
 {
     void Add(GamenetPlatformsPrice gamenetPlatformsPrice);
     Task<bool> TitleExists(string title,long gamenetId);
+    Task <GamenetPlatformsPrice?>FindById(long id);
+    void Delete(GamenetPlatformsPrice platformPrice);
 }
