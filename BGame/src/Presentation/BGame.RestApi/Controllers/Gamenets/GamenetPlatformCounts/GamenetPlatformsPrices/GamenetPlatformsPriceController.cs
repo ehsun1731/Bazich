@@ -13,7 +13,8 @@ public class GamenetPlatformsPriceController(
     CurrentUserService currentUser,
     GetPlatformsPriceQuery getPlatformsPriceQuery,
     AddGamenetPlatformPriceWithVipHandlingHandler addGamenetPlatformPriceWithVipHandlingHandler,
-    GamenetPlatformsPriceService service ) 
+    GamenetPlatformsPriceService service ,
+    GetGamenetPlatformPriceQuery getGamenetPlatformPriceQuery) 
     : BaseApiController
 
 {
@@ -37,5 +38,11 @@ public class GamenetPlatformsPriceController(
     public async Task Delete([FromRoute]long id)
     {
         await service.Delete(id);
+    }
+
+    [HttpGet("{id}")]
+    public async Task<GetGamenetPlatformPriceQueryDto?> GetPlatformsPriceById(long id)
+    {
+      return  await getGamenetPlatformPriceQuery.Execute(id);
     }
 }
