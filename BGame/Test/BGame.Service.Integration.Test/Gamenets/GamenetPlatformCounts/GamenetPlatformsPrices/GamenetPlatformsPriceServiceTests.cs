@@ -171,5 +171,45 @@ public class GamenetPlatformsPriceServiceTests : BusinessIntegrationTest
         await result.Should()
             .ThrowAsync<PlatformPriceCountIsMoreThanRemainingException>();
     }
-    
+
+    [Fact]
+    public async Task Update_should_update_gamenetPlatformPrice_properly()
+    {
+        var gamenet = new GamenetBuilder()
+            .Build();
+        Save(gamenet);
+        var platform = new PlatformBuilder()
+            .Build();
+        Save(platform);
+        var platformCount = new GamenetPlatformCountsBuilder()
+            .WithGamenetId(gamenet.Id)
+            .WithPlatformId(platform.Id)
+            .Build();
+        Save(platformCount);
+        var platformPrice = new GamenetPlatformPricesBuilder()
+            .WithGamenetPlatformCountId(platformCount.Id)
+            .Build();
+        Save(platformPrice);
+        var platformPrice2 = new GamenetPlatformPricesBuilder()
+            .WithGamenetPlatformCountId(platformCount.Id)
+            .Build();
+        Save(platformPrice2);
+        var dto = new UpdateGamenetPlatformPriceDtoBuilder().Build();
+
+        await _sut.Update(dto, platformPrice.Id);
+
+        var result = ReadContext.Set<GamenetPlatformsPrice>();
+        result.Should().ContainSingle(pp =>
+            pp.Id == platformPrice2.Id &&
+            pp.IsVip == platformPrice2.IsVip &&
+            pp.PricePerHour == platformPrice2.PricePerHour &&
+            pp.Title == platformPrice2.Title &&
+            pp.Count == platformPrice2.Count);
+        result.Should().ContainSingle(pp =>
+            pp.Id == platformPrice.Id &&
+            pp.IsVip == dto.IsVip &&
+            pp.PricePerHour == dto.PricePerHour &&
+            pp.Title == dto.Title &&
+            pp.Count == dto.Count);
+    }
 }

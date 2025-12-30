@@ -51,6 +51,14 @@ public class GamenetPlatformsPriceAppService(
 
     }
 
+    public  async Task Update(
+        UpdateGamenetPlatformPriceDto dto,
+        long platformPriceId)
+    {
+        var platformPrice = 
+
+    }
+
     private void StopIfPriceCountIsMoreThanMaxLimit(int dtoCount,
         int platformRemainingCount)
         => _ = dtoCount > platformRemainingCount
