@@ -56,5 +56,6 @@ public class GetGamenetPlatformPriceQueryTests : BusinessIntegrationTest
         expected.Media.Should().Be(platform.Media);
         expected.PricePerHour.Should().Be(platformPrice.PricePerHour);
         expected.IsVip.Should().Be(platformPrice.IsVip);
+        expected.Count.Should().Be(platformPrice.Count);
     }
 }

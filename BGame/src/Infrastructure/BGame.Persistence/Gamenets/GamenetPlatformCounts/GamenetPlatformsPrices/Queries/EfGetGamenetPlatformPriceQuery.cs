@@ -29,6 +29,7 @@ public class EfGetGamenetPlatformPriceQuery(
                 Media = platform.Media,
                 PricePerHour = platformPrice.PricePerHour,
                 IsVip = platformPrice.IsVip,
+                Count = platformPrice.Count,
 
             }
         ).FirstOrDefaultAsync();
