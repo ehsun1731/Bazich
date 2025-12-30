@@ -51,6 +51,22 @@ public class GamenetPlatformsPriceAppService(
 
     }
 
+    public async Task Delete(long id)
+    {
+       var platformPrice = await repository.FindById(id);
+        StopIfGamenetPlatformPriceNotFound(platformPrice);
+        
+        repository.Delete(platformPrice!);
+       await unitOfWork.Save(); 
+    }
+
+    private void StopIfGamenetPlatformPriceNotFound(
+        GamenetPlatformsPrice? platformsPrice)
+        => _ = platformsPrice is null
+            ? throw new GamenetPlatformPriceNotFoundException()
+            : true;
+   
+
     public  async Task Update(
         UpdateGamenetPlatformPriceDto dto,
         long platformPriceId)
