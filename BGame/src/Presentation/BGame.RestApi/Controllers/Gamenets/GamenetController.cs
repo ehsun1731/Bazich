@@ -3,6 +3,8 @@ using BGame.Application.Gamenet.CompleteProfile.Contracts.Command;
 using BGame.RestApi.Config.Api;
 using BGame.Services.Common.Interfaces.CurrentUsers;
 using BGame.Services.Gamenets.Contracts;
+using BGame.Services.Gamenets.GamenetProperties.DTOs;
+using BGame.Services.Gamenets.GamenetProperties.Queries;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BGame.RestApi.Controllers.Gamenets;
@@ -10,7 +12,8 @@ namespace BGame.RestApi.Controllers.Gamenets;
 public class GamenetController(
     CompleteGamenetProfileHandler completeGamenetProfileHandler,
     GamenetService gamenetService,
-    CurrentUserService  currentUserService)
+    CurrentUserService  currentUserService,
+    GetGamenetDirectionQuery getGamenetDirectionQuery)
     : BaseApiController
 {
     [HttpPatch("basic-info")]
@@ -19,5 +22,11 @@ public class GamenetController(
         var userId = currentUserService.UserId;
         await completeGamenetProfileHandler.Handle(userId!, cmd);
     }
-   
+
+    [HttpGet("direction")]
+    public async Task<GetGamenetDirectionQueryDto?> GetDirections()
+    {
+        long gamenetId = (long)currentUserService.GamenetId!;
+       return await getGamenetDirectionQuery.Execute(gamenetId);
+    }
 }
