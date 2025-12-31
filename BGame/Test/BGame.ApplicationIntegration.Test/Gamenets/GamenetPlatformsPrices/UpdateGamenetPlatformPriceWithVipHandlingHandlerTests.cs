@@ -1,9 +1,13 @@
-using BGame.Application.Gamenet.GamenetPlatformsPrices.UpdateGamenetPlatformPriceWithVipHandling;
-using BGame.Application.Gamenet.GamenetPlatformsPrices.UpdateGamenetPlatformPriceWithVipHandling.Contracts.Commands;
+using BGame.Application.Gamenet.GamenetPlatformsPrices.
+    UpdateGamenetPlatformPriceWithVipHandling;
+using BGame.Application.Gamenet.GamenetPlatformsPrices.
+    UpdateGamenetPlatformPriceWithVipHandling.Contracts.Commands;
 using BGame.Services.Gamenets.GamenetFacilities.Contracts;
 using BGame.Services.Gamenets.GamenetFacilities.Contracts.DTOs.Requests;
-using BGame.Services.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices.Contracts;
-using BGame.Services.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices.Contracts.DTOs.Request;
+using BGame.Services.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices.
+    Contracts;
+using BGame.Services.Gamenets.GamenetPlatformCounts.GamenetPlatformsPrices.
+    Contracts.DTOs.Request;
 using BGame.Services.UnitOfWorks;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
 using FluentAssertions;
@@ -11,13 +15,16 @@ using Moq;
 
 namespace BGame.ApplicationIntegration.Test.Gamenets.GamenetPlatformsPrices;
 
-public class UpdateGamenetPlatformPriceWithVipHandlingHandlerTests : BusinessIntegrationTest
+public class
+    UpdateGamenetPlatformPriceWithVipHandlingHandlerTests :
+    BusinessIntegrationTest
 {
     private readonly Mock<UnitOfWork> _unitOfWork;
     private readonly Mock<GamenetPlatformsPriceService> _gppService;
     private readonly Mock<GamenetFacilityService> _facilityService;
 
-    private readonly UpdateGamenetPlatformPriceWithVipHandlingCommandHandler _sut;
+    private readonly UpdateGamenetPlatformPriceWithVipHandlingCommandHandler
+        _sut;
 
     public UpdateGamenetPlatformPriceWithVipHandlingHandlerTests()
     {
@@ -38,62 +45,55 @@ public class UpdateGamenetPlatformPriceWithVipHandlingHandlerTests : BusinessInt
     {
         var gamenetId = 10;
         var priceId = 20;
-    
+
         var command = new UpdateGamenetPlatformPriceWithVipHandlingCommand
         {
-            PlatformsPriceDto = new UpdateGamenetPlatformPriceCommand
-            {
-                Title = "VIP Updated",
-                PricePerHour = 150,
-                Count = 3,
-                IsVip = true
-            },
-            FacilityDto = new UpdateVipFacilityAssignmentCommand
-            {
-                IsVip = true
-            }
+            Title = "VIP Updated",
+            PricePerHour = 150,
+            Count = 3,
+            IsVip = true,
         };
-    
+
         _unitOfWork.Setup(x => x.Begin()).Returns(Task.CompletedTask);
         _unitOfWork.Setup(x => x.Commit()).Returns(Task.CompletedTask);
-    
+
         _gppService
             .Setup(x => x.Update(
                 It.Is<UpdateGamenetPlatformPriceDto>(_ =>
-                    _.Title == command.PlatformsPriceDto.Title &&
-                    _.PricePerHour == command.PlatformsPriceDto.PricePerHour &&
-                    _.Count == command.PlatformsPriceDto.Count &&
-                    _.IsVip == command.PlatformsPriceDto.IsVip),
+                    _.Title == command.Title &&
+                    _.PricePerHour == command.PricePerHour &&
+                    _.Count == command.Count &&
+                    _.IsVip == command.IsVip),
                 gamenetId,
                 priceId))
             .Returns(Task.CompletedTask);
-    
+
         _facilityService
             .Setup(x => x.VipFacilityAssignment(
                 It.Is<VipFacilityAssignmentDto>(_ =>
-                    _.IsVip == command.FacilityDto.IsVip),
+                    _.IsVip == command.IsVip),
                 gamenetId))
             .Returns(Task.CompletedTask);
-    
+
         await _sut.Handle(command, gamenetId, priceId);
-    
+
         _unitOfWork.Verify(x => x.Begin(), Times.Once);
-    
+
         _gppService.Verify(x =>
-            x.Update(It.Is<UpdateGamenetPlatformPriceDto>(_ =>
-                    _.Title == command.PlatformsPriceDto.Title &&
-                    _.PricePerHour == command.PlatformsPriceDto.PricePerHour &&
-                    _.Count == command.PlatformsPriceDto.Count &&
-                    _.IsVip == command.PlatformsPriceDto.IsVip),
-                gamenetId,
-                priceId),
+                x.Update(It.Is<UpdateGamenetPlatformPriceDto>(_ =>
+                        _.Title == command.Title &&
+                        _.PricePerHour == command.PricePerHour &&
+                        _.Count == command.Count &&
+                        _.IsVip == command.IsVip),
+                    gamenetId,
+                    priceId),
             Times.Once);
-    
+
         _facilityService.Verify(x =>
-            x.VipFacilityAssignment(It.Is<VipFacilityAssignmentDto>(_ =>
-                _.IsVip == command.FacilityDto.IsVip), gamenetId),
+                x.VipFacilityAssignment(It.Is<VipFacilityAssignmentDto>(_ =>
+                    _.IsVip == command.IsVip), gamenetId),
             Times.Once);
-    
+
         _unitOfWork.Verify(x => x.Commit(), Times.Once);
         _unitOfWork.Verify(x => x.Rollback(), Times.Never);
     }
@@ -104,30 +104,27 @@ public class UpdateGamenetPlatformPriceWithVipHandlingHandlerTests : BusinessInt
     {
         var gamenetId = 10;
         var priceId = 20;
-    
-        var command = new UpdateGamenetPlatformPriceWithVipHandlingCommand
-        {
-            PlatformsPriceDto = new UpdateGamenetPlatformPriceCommand(),
-            FacilityDto = new UpdateVipFacilityAssignmentCommand()
-        };
-    
+
+        var command = new UpdateGamenetPlatformPriceWithVipHandlingCommand();
         _unitOfWork.Setup(x => x.Begin()).Returns(Task.CompletedTask);
-    
+
         _gppService
-            .Setup(x => x.Update(It.IsAny<UpdateGamenetPlatformPriceDto>(),gamenetId, priceId))
+            .Setup(x => x.Update(It.IsAny<UpdateGamenetPlatformPriceDto>(),
+                gamenetId, priceId))
             .ThrowsAsync(new Exception("boom"));
-    
+
         Func<Task> act = async () =>
             await _sut.Handle(command, gamenetId, priceId);
-    
+
         await act.Should().ThrowAsync<Exception>();
-    
+
         _unitOfWork.Verify(x => x.Begin(), Times.Once);
         _unitOfWork.Verify(x => x.Rollback(), Times.Once);
         _unitOfWork.Verify(x => x.Commit(), Times.Never);
-    
+
         _facilityService.Verify(x =>
-                x.VipFacilityAssignment(It.IsAny<VipFacilityAssignmentDto>(), It.IsAny<long>()),
+                x.VipFacilityAssignment(It.IsAny<VipFacilityAssignmentDto>(),
+                    It.IsAny<long>()),
             Times.Never);
     }
 }

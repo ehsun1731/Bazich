@@ -23,16 +23,16 @@ public class UpdateGamenetPlatformPriceWithVipHandlingCommandHandler(
         {
             var gppDto = new UpdateGamenetPlatformPriceDto()
             {
-                Count = command.PlatformsPriceDto.Count,
-                IsVip = command.PlatformsPriceDto.IsVip,
-                Title = command.PlatformsPriceDto.Title,
-                PricePerHour = command.PlatformsPriceDto.PricePerHour,
+                Count = command.Count,
+                IsVip = command.IsVip,
+                Title = command.Title,
+                PricePerHour = command.PricePerHour,
             };
          await gamenetPlatformsPriceService.Update(gppDto,gamenetId, id);
 
             var facilityDto = new VipFacilityAssignmentDto()
             {
-                IsVip = command.FacilityDto.IsVip
+                IsVip = command.IsVip
             };
             await gamenetFacilityService.VipFacilityAssignment(facilityDto, gamenetId);
             
