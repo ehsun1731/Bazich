@@ -40,6 +40,8 @@ public class EfGamenetRepository(
         => await _gamenets.AnyAsync(gamenet => gamenet.Id == id);
 
     public async Task<Gamenet?> FindById(long id)
-    => await _gamenets.FirstOrDefaultAsync(gamenet => gamenet.Id == id);
+        => await _gamenets.FirstOrDefaultAsync(gamenet =>
+            gamenet.Id == id &&
+            !gamenet.IsDeleted);
 
 }

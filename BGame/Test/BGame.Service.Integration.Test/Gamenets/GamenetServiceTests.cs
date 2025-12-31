@@ -359,9 +359,15 @@ public class GamenetServiceTests : BusinessIntegrationTest
         UpdateDirection_should_throw_GamenetNotFoundException_when_gamenet_not_found_properly()
     {
         long gamenetId = -1;
+        var province=new ProvinceBuilder().Build();
+        Save(province);
+        var city = new CityBuilder()
+            .WithProvinceId(province.Id)
+            .Build();
+        Save(city);
         var dto = new UpdateDirectionDto()
         {
-            CityId = 1,
+            CityId = city.Id,
             Address = "dto address",
             Coordinate = new CoordinateDto()
             {

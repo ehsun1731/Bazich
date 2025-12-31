@@ -5,7 +5,7 @@ namespace BGame.Services.Gamenets.Contracts.DTOs.Request;
 
 public class UpdateDirectionDto
 {
-   [MaxLength(255)] public string? Address { get; set; }
-    public int? CityId { get; set; }
-   [Required] public  CoordinateDto Coordinate { get; set; } = default!;
+    [Required, MaxLength(255)] public string Address { get; set; } = default!;
+    [Required] public int CityId { get; set; }
+    [Required] public CoordinateDto Coordinate { get; set; } = default!;
 }

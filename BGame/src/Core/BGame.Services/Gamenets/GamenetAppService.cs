@@ -72,9 +72,9 @@ public class GamenetAppService(
 
     public async Task UpdateDirection(UpdateDirectionDto dto, long gamenetId)
     {
-        await StopIfGamenetNotFound(gamenetId);
         await StopIfCityIdNotFound(dto.CityId);
         var gamenet = await repository.FindById(gamenetId);
+        StopIfGamenetNotFound(gamenet);
         var direction = gamenet!.Direction;
 
         var isUpdated = false;
@@ -90,10 +90,6 @@ public class GamenetAppService(
         if (isUpdated)
             await unitOfWork.Save();
     }
-    private async Task StopIfGamenetNotFound(long gamenetId)
-        => _ = !await repository.IdExists(gamenetId)
-            ? throw new GamenetNotFoundException()
-            : true;
 
     private void StopIfCoordinateIsNotValid(double lat, double lng)
         => _ = lat is < -90 or > 90
@@ -114,7 +110,7 @@ public class GamenetAppService(
             ? throw new SomePlatformsNotFoundException()
             : true;
 
-    private async Task StopIfCityIdNotFound(int? cityId)
+    private async Task StopIfCityIdNotFound(int cityId)
         => _ = !await cityRepository.ExistsById(cityId)
             ? throw new CityNotFoundException()
             : true;
