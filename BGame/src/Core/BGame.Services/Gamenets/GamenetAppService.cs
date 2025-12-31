@@ -6,6 +6,7 @@ using BGame.Services.UnitOfWorks;
 using BGame.Services.Users.Contracts;
 using BGame.Services.Users.Exceptions;
 using BGame.Services.Common.Tools.StringsAndIntegers.StringValidator;
+using BGame.Services.Common.Tools.UpdateExtentions;
 using BGame.Services.Gamenets.Exceptions;
 using BGame.Services.Games.Platforms.Contracts;
 using BGame.Services.Games.Platforms.Exceptions;
@@ -67,6 +68,27 @@ public class GamenetAppService(
             .ToHashSet();
 
         await unitOfWork.Save();
+    }
+
+    public async Task UpdateDirection(UpdateDirectionDto dto, long gamenetId)
+    {
+        await StopIfCityIdNotFound(dto.CityId);
+        var gamenet = await repository.FindById(gamenetId);
+        StopIfGamenetNotFound(gamenet);
+        var direction = gamenet!.Direction;
+
+        var isUpdated = false;
+        isUpdated |= UpdateExtensions.SetIfChanged(direction.Address,
+            dto.Address, v => direction.Address = v);
+        isUpdated |= UpdateExtensions.SetIfChanged(direction.CityId,
+            dto.CityId, v => direction.CityId = v);
+        isUpdated |= UpdateExtensions.SetIfChanged(direction.Coordinate.Latitude,
+            dto.Coordinate.Lat, v => direction.Coordinate.Latitude = v);
+        isUpdated |= UpdateExtensions.SetIfChanged(direction.Coordinate.Longitude,
+            dto.Coordinate.Long, v => direction.Coordinate.Longitude = v);
+
+        if (isUpdated)
+            await unitOfWork.Save();
     }
 
     private void StopIfCoordinateIsNotValid(double lat, double lng)
