@@ -28,7 +28,7 @@ public class UpdateGamenetPlatformPriceWithVipHandlingCommandHandler(
                 Title = command.PlatformsPriceDto.Title,
                 PricePerHour = command.PlatformsPriceDto.PricePerHour,
             };
-           await gamenetPlatformsPriceService.Update(gppDto, id);
+         await gamenetPlatformsPriceService.Update(gppDto,gamenetId, id);
 
             var facilityDto = new VipFacilityAssignmentDto()
             {

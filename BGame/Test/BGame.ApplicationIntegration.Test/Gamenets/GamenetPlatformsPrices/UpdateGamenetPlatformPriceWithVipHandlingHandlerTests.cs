@@ -38,7 +38,7 @@ public class UpdateGamenetPlatformPriceWithVipHandlingHandlerTests : BusinessInt
     {
         var gamenetId = 10;
         var priceId = 20;
-
+    
         var command = new UpdateGamenetPlatformPriceWithVipHandlingCommand
         {
             PlatformsPriceDto = new UpdateGamenetPlatformPriceCommand
@@ -53,10 +53,10 @@ public class UpdateGamenetPlatformPriceWithVipHandlingHandlerTests : BusinessInt
                 IsVip = true
             }
         };
-
+    
         _unitOfWork.Setup(x => x.Begin()).Returns(Task.CompletedTask);
         _unitOfWork.Setup(x => x.Commit()).Returns(Task.CompletedTask);
-
+    
         _gppService
             .Setup(x => x.Update(
                 It.Is<UpdateGamenetPlatformPriceDto>(_ =>
@@ -64,34 +64,36 @@ public class UpdateGamenetPlatformPriceWithVipHandlingHandlerTests : BusinessInt
                     _.PricePerHour == command.PlatformsPriceDto.PricePerHour &&
                     _.Count == command.PlatformsPriceDto.Count &&
                     _.IsVip == command.PlatformsPriceDto.IsVip),
+                gamenetId,
                 priceId))
             .Returns(Task.CompletedTask);
-
+    
         _facilityService
             .Setup(x => x.VipFacilityAssignment(
                 It.Is<VipFacilityAssignmentDto>(_ =>
                     _.IsVip == command.FacilityDto.IsVip),
                 gamenetId))
             .Returns(Task.CompletedTask);
-
+    
         await _sut.Handle(command, gamenetId, priceId);
-
+    
         _unitOfWork.Verify(x => x.Begin(), Times.Once);
-
+    
         _gppService.Verify(x =>
             x.Update(It.Is<UpdateGamenetPlatformPriceDto>(_ =>
                     _.Title == command.PlatformsPriceDto.Title &&
                     _.PricePerHour == command.PlatformsPriceDto.PricePerHour &&
                     _.Count == command.PlatformsPriceDto.Count &&
                     _.IsVip == command.PlatformsPriceDto.IsVip),
+                gamenetId,
                 priceId),
             Times.Once);
-
+    
         _facilityService.Verify(x =>
             x.VipFacilityAssignment(It.Is<VipFacilityAssignmentDto>(_ =>
                 _.IsVip == command.FacilityDto.IsVip), gamenetId),
             Times.Once);
-
+    
         _unitOfWork.Verify(x => x.Commit(), Times.Once);
         _unitOfWork.Verify(x => x.Rollback(), Times.Never);
     }
@@ -102,28 +104,28 @@ public class UpdateGamenetPlatformPriceWithVipHandlingHandlerTests : BusinessInt
     {
         var gamenetId = 10;
         var priceId = 20;
-
+    
         var command = new UpdateGamenetPlatformPriceWithVipHandlingCommand
         {
             PlatformsPriceDto = new UpdateGamenetPlatformPriceCommand(),
             FacilityDto = new UpdateVipFacilityAssignmentCommand()
         };
-
+    
         _unitOfWork.Setup(x => x.Begin()).Returns(Task.CompletedTask);
-
+    
         _gppService
-            .Setup(x => x.Update(It.IsAny<UpdateGamenetPlatformPriceDto>(), priceId))
+            .Setup(x => x.Update(It.IsAny<UpdateGamenetPlatformPriceDto>(),gamenetId, priceId))
             .ThrowsAsync(new Exception("boom"));
-
+    
         Func<Task> act = async () =>
             await _sut.Handle(command, gamenetId, priceId);
-
+    
         await act.Should().ThrowAsync<Exception>();
-
+    
         _unitOfWork.Verify(x => x.Begin(), Times.Once);
         _unitOfWork.Verify(x => x.Rollback(), Times.Once);
         _unitOfWork.Verify(x => x.Commit(), Times.Never);
-
+    
         _facilityService.Verify(x =>
                 x.VipFacilityAssignment(It.IsAny<VipFacilityAssignmentDto>(), It.IsAny<long>()),
             Times.Never);
