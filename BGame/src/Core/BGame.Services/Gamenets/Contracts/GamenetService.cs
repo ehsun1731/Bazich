@@ -8,4 +8,5 @@ public interface GamenetService : IService
 {
     Task<long> Add(AddGamenetDto dto);
     Task CompleteProfile(string userId, CompleteGamenetProfileDto dto);
+    Task UpdateDirection(UpdateDirectionDto dto, long gamenetId);
 }

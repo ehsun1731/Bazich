@@ -5,6 +5,7 @@ using BGame.Services.Common.Interfaces.CurrentUsers;
 using BGame.Services.Gamenets.Contracts;
 using BGame.Services.Gamenets.GamenetProperties.DTOs;
 using BGame.Services.Gamenets.GamenetProperties.Queries;
+using BGame.Services.Gamenets.Contracts.DTOs.Request;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BGame.RestApi.Controllers.Gamenets;
@@ -28,5 +29,13 @@ public class GamenetController(
     {
         long gamenetId = (long)currentUserService.GamenetId!;
        return await getGamenetDirectionQuery.Execute(gamenetId);
+    }
+
+    [HttpPatch("direction")]
+    public async Task UpdateDirection(
+        [FromBody] UpdateDirectionDto dto)
+    {
+        long gamenetId = (long)currentUserService.GamenetId!;
+        await gamenetService.UpdateDirection(dto, gamenetId);
     }
 }
