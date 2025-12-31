@@ -214,4 +214,180 @@ public class GamenetPlatformsPriceServiceTests : BusinessIntegrationTest
             .ThrowAsync<GamenetPlatformPriceNotFoundException>();
     }
     
+
+    [Fact]
+    public async Task Update_should_update_gamenetPlatformPrice_properly()
+    {
+        var gamenet = new GamenetBuilder()
+            .Build();
+        Save(gamenet);
+        var platform = new PlatformBuilder()
+            .Build();
+        Save(platform);
+        var platformCount = new GamenetPlatformCountsBuilder()
+            .WithGamenetId(gamenet.Id)
+            .WithPlatformId(platform.Id)
+            .WithSlotCount(5)
+            .Build();
+        Save(platformCount);
+        var platformPrice = new GamenetPlatformPricesBuilder()
+            .WithGamenetPlatformCountId(platformCount.Id)
+            .Build();
+        Save(platformPrice);
+        var platformPrice2 = new GamenetPlatformPricesBuilder()
+            .WithGamenetPlatformCountId(platformCount.Id)
+            .Build();
+        Save(platformPrice2);
+        var dto = new UpdateGamenetPlatformPriceDtoBuilder()
+            .WithCount(2)
+            .Build();
+
+        await _sut.Update(dto, gamenet.Id,platformPrice.Id);
+
+        var result = ReadContext.Set<GamenetPlatformsPrice>();
+        result.Should().ContainSingle(pp =>
+            pp.Id == platformPrice2.Id &&
+            pp.IsVip == platformPrice2.IsVip &&
+            pp.PricePerHour == platformPrice2.PricePerHour &&
+            pp.Title == platformPrice2.Title &&
+            pp.Count == platformPrice2.Count);
+        result.Should().ContainSingle(pp =>
+            pp.Id == platformPrice.Id &&
+            pp.IsVip == dto.IsVip &&
+            pp.PricePerHour == dto.PricePerHour &&
+            pp.Title == dto.Title &&
+            pp.Count == dto.Count);
+    }
+    [Fact]
+    public async Task Update_should_update_gamenetPlatformPrice_when_title_has_not_change_properly()
+    {
+        var gamenet = new GamenetBuilder()
+            .Build();
+        Save(gamenet);
+        var platform = new PlatformBuilder()
+            .Build();
+        Save(platform);
+        var platformCount = new GamenetPlatformCountsBuilder()
+            .WithGamenetId(gamenet.Id)
+            .WithPlatformId(platform.Id)
+            .WithSlotCount(5)
+            .Build();
+        Save(platformCount);
+        var platformPrice = new GamenetPlatformPricesBuilder()
+            .WithGamenetPlatformCountId(platformCount.Id)
+            .Build();
+        Save(platformPrice);
+        var platformPrice2 = new GamenetPlatformPricesBuilder()
+            .WithGamenetPlatformCountId(platformCount.Id)
+            .Build();
+        Save(platformPrice2);
+        var dto = new UpdateGamenetPlatformPriceDtoBuilder()
+            .WithTitle(platformPrice.Title)
+            .WithCount(2)
+            .Build();
+
+        await _sut.Update(dto, gamenet.Id,platformPrice.Id);
+
+        var result = ReadContext.Set<GamenetPlatformsPrice>();
+        result.Should().ContainSingle(pp =>
+            pp.Id == platformPrice2.Id &&
+            pp.IsVip == platformPrice2.IsVip &&
+            pp.PricePerHour == platformPrice2.PricePerHour &&
+            pp.Title == platformPrice2.Title &&
+            pp.Count == platformPrice2.Count);
+        result.Should().ContainSingle(pp =>
+            pp.Id == platformPrice.Id &&
+            pp.IsVip == dto.IsVip &&
+            pp.PricePerHour == dto.PricePerHour &&
+            pp.Title == dto.Title &&
+            pp.Count == dto.Count);
+    }
+    [Fact]
+    public async Task
+        Update_should_throw_GamenetPlatformPriceNotFoundException_when_gamenetPlatformPrice_not_found()
+    {
+        long gamenetId = -1;
+        long platformPriceId = -1;
+        var dto = new UpdateGamenetPlatformPriceDtoBuilder().Build();
+        
+        var result = async () => await _sut.Update(dto,gamenetId,platformPriceId);
+
+        await result.Should()
+            .ThrowAsync<GamenetPlatformPriceNotFoundException>();
+    }
+
+    [Fact]
+    public async Task
+        Update_should_throw_PlatformPriceCountIsMoreThanRemainingException_when_new_count_is_more_than_slotCount_properly()
+    {
+        var gamenet = new GamenetBuilder()
+            .Build();
+        Save(gamenet);
+        var platform = new PlatformBuilder()
+            .Build();
+        Save(platform);
+        var platformCount = new GamenetPlatformCountsBuilder()
+            .WithGamenetId(gamenet.Id)
+            .WithPlatformId(platform.Id)
+            .WithSlotCount(5)
+            .Build();
+        Save(platformCount);
+        var platformPrice = new GamenetPlatformPricesBuilder()
+            .WithGamenetPlatformCountId(platformCount.Id)
+            .WithCount(3)
+            .Build();
+        Save(platformPrice);
+        var platformPrice2 = new GamenetPlatformPricesBuilder()
+            .WithGamenetPlatformCountId(platformCount.Id)
+            .WithCount(2)
+            .Build();
+        Save(platformPrice2);
+        var dto = new UpdateGamenetPlatformPriceDtoBuilder()
+            .WithCount(6)
+            .Build();
+        
+        var result = async () => await _sut.Update(dto,gamenet.Id,platformPrice.Id);
+
+        await result.Should()
+            .ThrowAsync<PlatformPriceCountIsMoreThanRemainingException>();
+    }
+
+    [Fact]
+    public async Task
+        Update_should_throw_GamenetPlatformPriceTitleAlreadyExistsException_when_title_already_exists()
+    {
+        var gamenet = new GamenetBuilder()
+            .Build();
+        Save(gamenet);
+        var platform = new PlatformBuilder()
+            .Build();
+        Save(platform);
+        var platformCount = new GamenetPlatformCountsBuilder()
+            .WithGamenetId(gamenet.Id)
+            .WithPlatformId(platform.Id)
+            .WithSlotCount(5)
+            .Build();
+        Save(platformCount);
+        var platformPrice = new GamenetPlatformPricesBuilder()
+            .WithGamenetPlatformCountId(platformCount.Id)
+            .WithCount(3)
+            .Build();
+        Save(platformPrice);
+        var platformPrice2 = new GamenetPlatformPricesBuilder()
+            .WithGamenetPlatformCountId(platformCount.Id)
+            .WithTitle("SAG")
+            .WithCount(3)
+            .Build();
+        Save(platformPrice2);
+        var dto = new UpdateGamenetPlatformPriceDtoBuilder()
+            .WithTitle(platformPrice.Title)
+            .WithCount(2)
+            .Build();
+        
+        var result = async () => await _sut.Update(dto,gamenet.Id,platformPrice2.Id);
+
+        await result.Should()
+            .ThrowAsync<GamenetPlatformPriceTitleAlreadyExistsException>();
+    }
+
 }

@@ -16,4 +16,6 @@ public interface GamenetPlatformCountRepository : IRepository
         GetIdAndRemainingCountByGamenetIdAndPlatformId(int platformId,
             long gamenetId);
 
+
+    Task<int> GetRemainingCountById(long id);
 }
