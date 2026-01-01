@@ -13,10 +13,8 @@
       <Folder Include="Gamenets\GamenetFacilities\Exceptions\" />
       <Folder Include="Gamenets\GamenetFacilities\Facilities\Contracts\DTOs\" />
       <Folder Include="Gamenets\GamenetFacilities\Facilities\Contracts\Queries\" />
-      <Folder Include="Gamenets\GamenetWorkSchedules\Contracts\DTOs\Queries\" />
       <Folder Include="Gamenets\GamenetWorkSchedules\Contracts\DTOs\Requests\" />
       <Folder Include="Gamenets\GamenetWorkSchedules\Contracts\DTOs\Responses\" />
-      <Folder Include="Gamenets\GamenetWorkSchedules\Contracts\Queries\" />
       <Folder Include="Gamenets\GamenetWorkSchedules\GamenetDaySchedules\Contracts\DTOs\Queries\" />
       <Folder Include="Gamenets\GamenetWorkSchedules\GamenetDaySchedules\Contracts\DTOs\Requests\" />
       <Folder Include="Gamenets\GamenetWorkSchedules\GamenetDaySchedules\Contracts\DTOs\Responses\" />

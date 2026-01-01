@@ -27,7 +27,6 @@
 
     <ItemGroup>
       <Folder Include="Gamenets\GamenetWorkSchedules\GamenetDaySchedules\Queries\" />
-      <Folder Include="Gamenets\GamenetWorkSchedules\Queries\" />
     </ItemGroup>
 
 </Project>
