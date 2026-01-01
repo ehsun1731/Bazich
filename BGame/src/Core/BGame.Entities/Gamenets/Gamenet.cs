@@ -2,6 +2,7 @@ using System.Reflection.Metadata.Ecma335;
 using BGame.Entities.Gamenets.GamenetFacilities;
 using BGame.Entities.Gamenets.GamenetPlatformCounts;
 using BGame.Entities.Gamenets.GamenetProperties;
+using BGame.Entities.Gamenets.GamenetWorkSchedules;
 using BGame.Entities.Gamenets.Staffs;
 using BGame.Entities.Games;
 using BGame.Entities.Infrastructure.Entities.Coordinates;
@@ -29,4 +30,5 @@ public class Gamenet
     public HashSet<Staff> Staffs { get; set; } = [];
     public HashSet<Tournament> Tournaments { get; set; } = [];
     public HashSet<GamenetFacility> Facilities { get; set; } = [];
+    public HashSet<GamenetWorkSchedule> GamenetWorkSchedules { get; set; } =[];
 }

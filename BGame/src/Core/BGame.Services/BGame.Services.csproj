@@ -13,6 +13,15 @@
       <Folder Include="Gamenets\GamenetFacilities\Exceptions\" />
       <Folder Include="Gamenets\GamenetFacilities\Facilities\Contracts\DTOs\" />
       <Folder Include="Gamenets\GamenetFacilities\Facilities\Contracts\Queries\" />
+      <Folder Include="Gamenets\GamenetWorkSchedules\Contracts\DTOs\Queries\" />
+      <Folder Include="Gamenets\GamenetWorkSchedules\Contracts\DTOs\Requests\" />
+      <Folder Include="Gamenets\GamenetWorkSchedules\Contracts\DTOs\Responses\" />
+      <Folder Include="Gamenets\GamenetWorkSchedules\Contracts\Queries\" />
+      <Folder Include="Gamenets\GamenetWorkSchedules\Exceptions\" />
+      <Folder Include="Gamenets\GamenetWorkSchedules\GamenetDaySchedules\Contracts\DTOs\Queries\" />
+      <Folder Include="Gamenets\GamenetWorkSchedules\GamenetDaySchedules\Contracts\DTOs\Requests\" />
+      <Folder Include="Gamenets\GamenetWorkSchedules\GamenetDaySchedules\Contracts\DTOs\Responses\" />
+      <Folder Include="Gamenets\GamenetWorkSchedules\GamenetDaySchedules\Contracts\Queries\" />
       <Folder Include="Gamers\Levels\Contracts\Dtos\Query\" />
       <Folder Include="Gamers\Levels\Contracts\Dtos\Response\" />
       <Folder Include="Gamers\Levels\Contracts\Queries\" />
@@ -29,7 +38,6 @@
       <Folder Include="Users\Roles\Contracts\DTOs\Response\" />
       <Folder Include="Users\Roles\Contracts\Queries\" />
       <Folder Include="Users\Roles\Eceptopns\" />
-        <Folder Include="Gamenets\Contracts\DTOs\Query\"/>
 
         <Folder Include="Users\Contracts\DTOs\Query\"/>
 
@@ -50,8 +58,6 @@
         <ProjectReference Include="..\BGame.Entities\BGame.Entities.csproj"/>
       <Folder Include="Locations\" />
       <Folder Include="Users\Contracts\DTOs\Query\" />
-        <Folder Include="Gamenets\Contracts\DTOs\Query\"/>
-        <Folder Include="Gamenets\Contracts\Queries\"/>
         <Folder Include="Gamers\Contracts\DTOs\Response\"/>
 
         <Folder Include="Users\Contracts\DTOs\Query\"/>

@@ -1,13 +1,10 @@
-using BGame.Entities.Gamenets.GamenetProperties;
-using BGame.Entities.Infrastructure.Entities.Coordinates;
-using BGame.Persistence.Gamenets.GamenetProperties.Queries;
-using BGame.Services.Gamenets.GamenetProperties.Queries;
+using BGame.Persistence.Gamenets.Queries;
+using BGame.Services.Gamenets.Contracts.Queries;
 using BGame.TestTools.Gamenets;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
 using FluentAssertions;
-using FluentAssertions.Equivalency;
 
-namespace BGame.Service.Integration.Test.Gamenets.GamenetProperties.Queries;
+namespace BGame.Service.Integration.Test.Gamenets.Queries;
 
 public class GetGamenetDirectionQueryTests : BusinessIntegrationTest
 {
