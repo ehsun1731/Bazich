@@ -7,6 +7,6 @@ public class GamenetWorkSchedule
     public long Id { get; set; }
     public long GamenetId { get; set; }
     public Gamenet Gamenet { get; set; }= default!;
-    public HashSet<GamenetDaySchedule> Days { get; set; }
-    
+    public HashSet<GamenetDaySchedule> Days { get; set; } = [];
+
 }

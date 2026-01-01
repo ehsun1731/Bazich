@@ -1,6 +1,6 @@
 using BGame.Services.Common.DTOs;
 
-namespace BGame.Services.Gamenets.GamenetProperties.DTOs;
+namespace BGame.Services.Gamenets.Contracts.DTOs.Queries;
 
 public class GetGamenetDirectionQueryDto
 {

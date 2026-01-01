@@ -1,4 +1,5 @@
 using BGame.Entities.Gamenets.GamenetWorkSchedules.GamenetDaySchedules;
+using BGame.Entities.Infrastructure.Entities.DateTimes;
 using BGame.Entities.Infrastructure.Enums;
 
 namespace BGame.TestTools.Gamenets.GamenetWorkSchedules.GamenetDaySchedules;
@@ -12,7 +13,7 @@ public class GamenetDayScheduleBuilder
         _gamenetDaySchedule = new GamenetDaySchedule()
         {
             WeekDays = WeekDays.Monday,
-            DayRange = new TimeRange()
+            Day = new TimeRange()
             {
                 Start = TimeOnly.MinValue,
                 End = TimeOnly.MaxValue,
@@ -28,12 +29,12 @@ public class GamenetDayScheduleBuilder
 
     public GamenetDayScheduleBuilder WithStartDayRange(TimeOnly timeRange)
     {
-        _gamenetDaySchedule.DayRange.Start = timeRange;
+        _gamenetDaySchedule.Day.Start = timeRange;
         return this;
     }
     public GamenetDayScheduleBuilder WithEndDayRange(TimeOnly timeRange)
     {
-        _gamenetDaySchedule.DayRange.End = timeRange;
+        _gamenetDaySchedule.Day.End = timeRange;
         return this;
     }
 

@@ -38,7 +38,6 @@
       <Folder Include="Users\Roles\Contracts\DTOs\Response\" />
       <Folder Include="Users\Roles\Contracts\Queries\" />
       <Folder Include="Users\Roles\Eceptopns\" />
-        <Folder Include="Gamenets\Contracts\DTOs\Query\"/>
 
         <Folder Include="Users\Contracts\DTOs\Query\"/>
 
@@ -59,8 +58,6 @@
         <ProjectReference Include="..\BGame.Entities\BGame.Entities.csproj"/>
       <Folder Include="Locations\" />
       <Folder Include="Users\Contracts\DTOs\Query\" />
-        <Folder Include="Gamenets\Contracts\DTOs\Query\"/>
-        <Folder Include="Gamenets\Contracts\Queries\"/>
         <Folder Include="Gamers\Contracts\DTOs\Response\"/>
 
         <Folder Include="Users\Contracts\DTOs\Query\"/>

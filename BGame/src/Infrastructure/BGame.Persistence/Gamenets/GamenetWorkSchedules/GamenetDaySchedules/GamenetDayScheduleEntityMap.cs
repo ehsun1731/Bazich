@@ -14,13 +14,13 @@ public class GamenetDayScheduleEntityMap : IEntityTypeConfiguration<GamenetDaySc
         builder.Property(_ => _.GamenetWorkScheduleId).IsRequired();
         builder.Property(_ => _.WeekDays).IsRequired();
 
-        builder.OwnsOne(_ => _.DayRange, dayRange =>
+        builder.OwnsOne(_ => _.Day, dayRange =>
         {
             dayRange.Property(_ => _.Start)
-                .HasColumnName("DayRange_Start")
+                .HasColumnName("Day_Start")
                 .IsRequired();
             dayRange.Property(_ => _.End)
-                .HasColumnName("DayRange_End")
+                .HasColumnName("Day_End")
                 .IsRequired();
         });
         

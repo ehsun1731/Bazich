@@ -38,8 +38,8 @@ public class _202512312102_AddGamenetWorkSchedules_GamenetDaySchedulesTables : M
             .WithColumn("Id").AsInt64().Identity().PrimaryKey().NotNullable()
             .WithColumn("GamenetWorkScheduleId").AsInt64().NotNullable()
             .WithColumn("WeekDays").AsByte().NotNullable()
-            .WithColumn("DayRange_Start").AsTime().NotNullable()
-            .WithColumn("DayRange_End").AsTime().NotNullable();
+            .WithColumn("Day_Start").AsTime().NotNullable()
+            .WithColumn("Day_End").AsTime().NotNullable();
         
         Create.ForeignKey("FK_GamenetDaySchedules_GamenetWorkScheduleId_GamenetWorkSchedules_Id")
             .FromTable("GamenetDaySchedules").ForeignColumn("GamenetWorkScheduleId")
