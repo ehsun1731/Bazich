@@ -17,7 +17,6 @@
       <Folder Include="Gamenets\GamenetWorkSchedules\Contracts\DTOs\Requests\" />
       <Folder Include="Gamenets\GamenetWorkSchedules\Contracts\DTOs\Responses\" />
       <Folder Include="Gamenets\GamenetWorkSchedules\Contracts\Queries\" />
-      <Folder Include="Gamenets\GamenetWorkSchedules\Exceptions\" />
       <Folder Include="Gamenets\GamenetWorkSchedules\GamenetDaySchedules\Contracts\DTOs\Queries\" />
       <Folder Include="Gamenets\GamenetWorkSchedules\GamenetDaySchedules\Contracts\DTOs\Requests\" />
       <Folder Include="Gamenets\GamenetWorkSchedules\GamenetDaySchedules\Contracts\DTOs\Responses\" />
