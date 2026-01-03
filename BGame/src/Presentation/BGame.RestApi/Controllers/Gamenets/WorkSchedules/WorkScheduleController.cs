@@ -10,13 +10,22 @@ namespace BGame.RestApi.Controllers.Gamenets.WorkSchedules;
 public class WorkScheduleController(
     CurrentUserService  currentUser,
     GamenetWorkScheduleService service,
-    GetGamenetWorkScheduleQuery getGamenetWorkScheduleQuery
+    GetGamenetWorkScheduleQuery getGamenetWorkScheduleQuery,
+     GetGamenetWorkSchedulesQuery gamenetWorkSchedulesQuery
     ) : BaseApiController
 {
     [HttpDelete("{id}")]
     public async Task DeleteWorkSchedule([FromRoute] int id)
     {
         await service.Delete(id);
+    }
+
+    [HttpGet]
+    public async Task<List<GetGamenetWorkSchedulesQueryDto?>>
+        GetGamenetWorkSchedulesQuery()
+    {
+        long gamenetId = (long)currentUser.GamenetId!;
+         return await gamenetWorkSchedulesQuery.Execute(gamenetId);
     }
 
     [HttpGet("{id}")]
