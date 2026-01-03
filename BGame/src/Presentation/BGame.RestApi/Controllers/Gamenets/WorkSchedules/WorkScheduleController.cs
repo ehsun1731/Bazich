@@ -10,9 +10,8 @@ namespace BGame.RestApi.Controllers.Gamenets.WorkSchedules;
 public class WorkScheduleController(
     CurrentUserService  currentUser,
     GamenetWorkScheduleService service,
-    GetGamenetWorkScheduleQuery getGamenetWorkScheduleQuery
-    GamenetWorkScheduleService service,
-    GetGamenetWorkSchedulesQuery gamenetWorkSchedulesQuery
+    GetGamenetWorkScheduleQuery getGamenetWorkScheduleQuery,
+     GetGamenetWorkSchedulesQuery gamenetWorkSchedulesQuery
     ) : BaseApiController
 {
     [HttpDelete("{id}")]
