@@ -1,3 +1,5 @@
+using BGame.Application.Gamenet.AddGamenetScheduleIWithDays.Contracts;
+using BGame.Application.Gamenet.AddGamenetScheduleIWithDays.Contracts.Commands;
 using BGame.RestApi.Config.Api;
 using BGame.Services.Common.Interfaces.CurrentUsers;
 using BGame.Services.Gamenets.GamenetWorkSchedules.Contracts;
@@ -11,7 +13,8 @@ public class WorkScheduleController(
     CurrentUserService  currentUser,
     GamenetWorkScheduleService service,
     GetGamenetWorkScheduleQuery getGamenetWorkScheduleQuery,
-     GetGamenetWorkSchedulesQuery gamenetWorkSchedulesQuery
+     GetGamenetWorkSchedulesQuery gamenetWorkSchedulesQuery,
+     AddGamenetWorkScheduleWithDaysHandler addGamenetWorkScheduleWithDaysHandler
     ) : BaseApiController
 {
     [HttpDelete("{id}")]
@@ -33,5 +36,13 @@ public class WorkScheduleController(
             [FromRoute] int id)
     {
       return  await getGamenetWorkScheduleQuery.Execute(id);
+    }
+
+    [HttpPost]
+    public async Task AddGamenetWorkScheduleWithDays(
+       [FromBody] AddGamenetWorkScheduleWithDaysCommand command )
+    {
+        long gamenetId = (long)currentUser.GamenetId!;
+        await addGamenetWorkScheduleWithDaysHandler.Handle(command, gamenetId);
     }
 }

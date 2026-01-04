@@ -15,4 +15,10 @@ public class EfGamenetWorkScheduleRepository(
 
     public void Delete(GamenetWorkSchedule workSchedule)
     => _workSchedules.Remove(workSchedule);
+
+    public void Add(GamenetWorkSchedule gamenetSchedule)
+    => _workSchedules.Add(gamenetSchedule);
+
+    public Task<bool> IdExists(long id)
+    => _workSchedules.AnyAsync(x => x.Id == id);
 }

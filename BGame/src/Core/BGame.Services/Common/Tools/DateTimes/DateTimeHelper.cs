@@ -17,4 +17,12 @@ public static class DateTimeHelper
             second: time.Second
         );
     }
+    public static TimeOnly ToTimeOnly(this DateTime dateTime)
+    {
+        return new TimeOnly(
+            dateTime.Hour,
+            dateTime.Minute,
+            dateTime.Second
+        );
+    }
 }

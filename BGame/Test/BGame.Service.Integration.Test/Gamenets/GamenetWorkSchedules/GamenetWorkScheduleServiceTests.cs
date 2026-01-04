@@ -1,4 +1,5 @@
 using BGame.Entities.Gamenets;
+using BGame.Services.Gamenets.Exceptions;
 using BGame.Services.Gamenets.GamenetWorkSchedules;
 using BGame.Services.Gamenets.GamenetWorkSchedules.Contracts;
 using BGame.Services.Gamenets.GamenetWorkSchedules.Exceptions;
@@ -54,5 +55,34 @@ public class GamenetWorkScheduleServiceTests : BusinessIntegrationTest
         
         await result.Should()
             .ThrowExactlyAsync<GamenetWorkScheduleNotFoundException>();
+    }
+
+    [Fact]
+    public async Task Add_should_add_gamenetWorkSchedule_properly()
+    {
+        var gamenet = new GamenetBuilder().Build();
+        Save(gamenet);
+        
+        await _sut.Add(gamenet.Id);
+        
+        var actual = ReadContext.Set<Gamenet>()
+            .Include(_ => _.GamenetWorkSchedules)
+            .FirstOrDefault(_ => _.Id == gamenet.Id);
+        
+        actual!.GamenetWorkSchedules.Should().HaveCount(1);
+        actual.GamenetWorkSchedules.Should().ContainSingle(_ => _.GamenetId == gamenet.Id);
+    }
+
+    [Fact]
+    public async Task
+        Add_should_throw_GamenetNotFoundException_when_gamenet_does_not_exist()
+    {
+        var gamenetId = -1;
+        
+        var result = async () => await _sut.Add(gamenetId);
+        
+        await result.Should()
+            .ThrowExactlyAsync<GamenetNotFoundException>();
+        
     }
 }

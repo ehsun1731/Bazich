@@ -45,5 +45,11 @@ public class _202512312102_AddGamenetWorkSchedules_GamenetDaySchedulesTables : M
             .FromTable("GamenetDaySchedules").ForeignColumn("GamenetWorkScheduleId")
             .ToTable("GamenetWorkSchedules").PrimaryColumn("Id")
             .OnDelete(Rule.Cascade);
+
+        Execute.Sql(@"
+        ALTER TABLE GamenetDaySchedules
+        ADD CONSTRAINT CK_GamenetDaySchedules_WeekDays
+        CHECK (WeekDays BETWEEN 1 AND 7)");
+
     }
 }

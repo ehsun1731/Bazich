@@ -1,3 +1,4 @@
+using BGame.Persistence.Gamenets;
 using BGame.Persistence.Gamenets.GamenetWorkSchedules;
 using BGame.Persistence.UnitOfWorks;
 using BGame.Services.Gamenets.GamenetWorkSchedules;
@@ -11,8 +12,10 @@ public static class GamenetWorkScheduleServiceFactory
     {
         var unitOfWork = new EfUnitOfWork(context);
         var repository = new EfGamenetWorkScheduleRepository(context);
+        var gamenetRepository = new EfGamenetRepository(context);
         return new GamenetWorkScheduleAppService(
             unitOfWork,
-            repository);
+            repository,
+            gamenetRepository);
     }
 }
