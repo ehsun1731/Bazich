@@ -193,6 +193,42 @@ public class UserAppService(
         return gamenetUser.Id;
     }
 
+    public async Task<BaseUserInformationWithHashedPasswordDto> 
+        CreateGamerBasicInfoWithHashedPassword(string username, string password)
+    {
+        var user = await repository.FindGamerByUsernameWithRoles(username);
+        StopIfUserNotFound(user);
+        return new BaseUserInformationWithHashedPasswordDto()
+        {
+            Id = user!.Id,
+            Username = user.Username,
+            Email = user.Email,
+            PhoneNumber = user.PhoneNumber,
+            FirstName = user.FirstName,
+            LastName = user.LastName,
+            HashedPassword = user.Password,
+            Roles = user.Roles.Select(r => r.Role.Title).ToList()
+        };
+    }
+
+    public async Task<BaseUserInformationWithHashedPasswordDto> CreateGamenetBasicInfoWithHashedPassword(string username,
+        string password)
+    {
+        var user = await repository.FindGamenetByUsernameWithRoles(username);
+        StopIfUserNotFound(user);
+        return new BaseUserInformationWithHashedPasswordDto()
+        {
+            Id = user!.Id,
+            Username = user.Username,
+            Email = user.Email,
+            PhoneNumber = user.PhoneNumber,
+            FirstName = user.FirstName,
+            LastName = user.LastName,
+            HashedPassword = user.Password,
+            Roles = user.Roles.Select(r => r.Role.Title).ToList()
+        };
+    }
+
     private async Task StopIfGamenetPhoneNumberAlreadyExists(string phoneNumber)
         => _ = await repository.GamenetPhoneNumberExists(phoneNumber)
             ? throw new PhoneNumberAlreadyExistsException()

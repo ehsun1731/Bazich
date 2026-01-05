@@ -14,4 +14,9 @@ public interface UserService : IService
     Task UpdateGamerUser(string userId, UpdateGamerUserDto dto);
     Task CompleteProfile(string id);
     Task<string> AddGamenetUser(AddGamenetUserDto dto);
+    Task<BaseUserInformationWithHashedPasswordDto>
+        CreateGamerBasicInfoWithHashedPassword(string username,
+            string password);
+
+    Task<BaseUserInformationWithHashedPasswordDto> CreateGamenetBasicInfoWithHashedPassword(string username, string password);
 }

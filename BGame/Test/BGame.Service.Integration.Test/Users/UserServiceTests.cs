@@ -565,4 +565,87 @@ public class UserServiceTests : BusinessIntegrationTest
         await expected.Should()
             .ThrowExactlyAsync<EmailAlreadyExistsException>();
     }
+    
+    [Fact]
+    public async Task CreateGamerBasicInfoWithHashedPassword_should_return_user_info_with_hashed_password_properly()
+    {
+        // Arrange
+        var password = "MySecurePassword123!";
+        var user = new UserBuilder()
+            .WithUsername("gamer123")
+            .WithPassword(password) // فرض بر این است که Repository پسورد رو هش کرده
+            .Build();
+        Save(user);
+        var gamer = new GamerBuilder()
+            .WithUserId(user.Id)
+            .Build();
+        Save(gamer);
+
+        // Act
+        var result = await _sut.CreateGamerBasicInfoWithHashedPassword(user.Username, user.Password);
+
+        // Assert
+        result.Should().NotBeNull();
+        result.Id.Should().Be(user.Id);
+        result.Username.Should().Be(user.Username);
+        result.Email.Should().Be(user.Email);
+        result.PhoneNumber.Should().Be(user.PhoneNumber);
+        result.FirstName.Should().Be(user.FirstName);
+        result.LastName.Should().Be(user.LastName);
+        result.HashedPassword.Should().Be(user.Password);
+        result.Roles.Should().BeEquivalentTo(user.Roles.Select(r => r.Role.Title));
+    }
+
+    [Theory]
+    [InlineData("non-existent-username")]
+    public async Task CreateGamerBasicInfoWithHashedPassword_should_throw_UserNotFoundException_when_user_not_found(string username)
+    {
+        // Act
+        var act = async () => await _sut.CreateGamerBasicInfoWithHashedPassword(username, "anyPassword");
+
+        // Assert
+        await act.Should().ThrowExactlyAsync<UserNotFoundException>();
+    }
+    
+    [Fact]
+    public async Task CreateGamenetBasicInfoWithHashedPassword_should_return_user_info_with_hashed_password_properly()
+    {
+        // Arrange
+        var password = "MySecurePassword123!";
+        var user = new UserBuilder()
+            .WithUsername("gamenet123")
+            .WithPassword(password) // فرض بر این است که Repository پسورد رو هش کرده
+            .Build();
+        Save(user);
+        var gamer = new GamenetBuilder()
+            .WithUserId(user.Id)
+            .Build();
+        Save(gamer);
+
+        // Act
+        var result = await _sut.CreateGamenetBasicInfoWithHashedPassword(user.Username, user.Password);
+
+        // Assert
+        result.Should().NotBeNull();
+        result.Id.Should().Be(user.Id);
+        result.Username.Should().Be(user.Username);
+        result.Email.Should().Be(user.Email);
+        result.PhoneNumber.Should().Be(user.PhoneNumber);
+        result.FirstName.Should().Be(user.FirstName);
+        result.LastName.Should().Be(user.LastName);
+        result.HashedPassword.Should().Be(user.Password);
+        result.Roles.Should().BeEquivalentTo(user.Roles.Select(r => r.Role.Title));
+    }
+
+    [Theory]
+    [InlineData("non-existent-username")]
+    public async Task CreateGamerBasicInfoWithHashedPassword_should_throw_UserNotFoundException_when_gamenet_user_not_found(string username)
+    {
+        // Act
+        var act = async () => await _sut.CreateGamenetBasicInfoWithHashedPassword(username, "anyPassword");
+
+        // Assert
+        await act.Should().ThrowExactlyAsync<UserNotFoundException>();
+    }
+
 }

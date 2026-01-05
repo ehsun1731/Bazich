@@ -1,0 +1,31 @@
+using BGame.Entities.Security.UserDevices;
+using BGame.Persistence.DataContext;
+using BGame.Services.Security.UserDevices;
+using BGame.Services.Security.UserDevices.Contracts;
+using Microsoft.EntityFrameworkCore;
+
+namespace BGame.Persistence.Security.UserDevices;
+
+public class EfUserDeviceRepository (
+    EfDataContext context) 
+    : UserDeviceRepository
+{
+    private readonly DbSet<UserDevice> _userDevice = context.Set<UserDevice>();
+
+    public async Task<UserDevice?> FindByDeviceIdAndUserId(string deviceId,
+        string userId)
+        => await _userDevice.FirstOrDefaultAsync(x =>
+            x.DeviceId == deviceId && x.UserId == userId);
+
+    public async Task<UserDevice?> FindById(long id)
+    =>await _userDevice.FirstOrDefaultAsync(x => x.Id == id);
+
+    public void Add(UserDevice device)
+        => _userDevice.Add(device);
+
+    public async Task<List<UserDevice>> FindAllUserDevices(string userId)
+        => await _userDevice.Where(x => x.UserId == userId).ToListAsync();
+
+    public async Task<bool> ActiveIdExists(long id)
+        => await _userDevice.AnyAsync(x => x.Id == id && !x.IsBlocked);
+}

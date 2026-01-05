@@ -73,7 +73,7 @@ public class AddGamerHandlerTests
             Username = cmd.User.Username,
             Roles = new List<string>() { "Gamer" }
         };
-        _identityServiceMock.Setup(_ => _.HashPassword(cmd.User.Password))
+        _identityServiceMock.Setup(_ => _.HashString(cmd.User.Password))
             .Returns(hashedPassword);
         _userServiceMock.Setup(_ => _.AddGamerUser(It.Is<AddGamerUserDto>(_ =>
                 _.Password == hashedPassword &&
@@ -84,7 +84,7 @@ public class AddGamerHandlerTests
             .ReturnsAsync(userId);
         _userServiceMock.Setup(_ => _.AddGamerRole(userId))
             .ReturnsAsync(basicInfo);
-        _tokenServiceMock.Setup(_ => _.GenerateToken(
+        _tokenServiceMock.Setup(_ => _.OldGenerateToken(
                 It.Is<BaseUserInformationDto>(_ =>
                     _.Id == basicInfo.Id &&
                     _.FirstName == basicInfo.FirstName &&
@@ -101,7 +101,7 @@ public class AddGamerHandlerTests
         
         result.Should().Be(jwt);
         _unitOfWorkMock.Verify(x => x.Begin(), Times.Once);
-        _identityServiceMock.Verify(_ => _.HashPassword(cmd.User.Password),
+        _identityServiceMock.Verify(_ => _.HashString(cmd.User.Password),
             Times.Once);
         _userServiceMock.Verify(x =>
                 x.AddGamerUser(It.Is<AddGamerUserDto>(_ =>
@@ -117,7 +117,7 @@ public class AddGamerHandlerTests
                 _.BirthDate == cmd.Gamer.BirthDate &&
                 _.UserId == userId)),
             Times.Once);
-        _tokenServiceMock.Verify(_ => _.GenerateToken(
+        _tokenServiceMock.Verify(_ => _.OldGenerateToken(
                 It.Is<BaseUserInformationDto>(_ =>
                     _.Id == basicInfo.Id &&
                     _.FirstName == basicInfo.FirstName &&
@@ -154,7 +154,7 @@ public class AddGamerHandlerTests
         };
         var hashedPassword = "hashedPassword";
         _identityServiceMock
-            .Setup(_ => _.HashPassword(cmd.User.Password))
+            .Setup(_ => _.HashString(cmd.User.Password))
             .Returns(hashedPassword);
         _userServiceMock
             .Setup(_ => _.AddGamerUser(It.IsAny<AddGamerUserDto>()))
@@ -167,12 +167,12 @@ public class AddGamerHandlerTests
         await act.Should().ThrowAsync<Exception>()
             .WithMessage("User create failed");
         _unitOfWorkMock.Verify(x => x.Begin(), Times.Once);
-        _identityServiceMock.Verify(_ => _.HashPassword(cmd.User.Password),
+        _identityServiceMock.Verify(_ => _.HashString(cmd.User.Password),
             Times.Once);
         _userServiceMock.Verify(_ => _.AddGamerUser(It.IsAny<AddGamerUserDto>()),
             Times.Once);
         _gamerServiceMock.Verify(_ => _.Add(It.IsAny<AddGamerDto>()), Times.Never);
-        _tokenServiceMock.Verify(_ => _.GenerateToken(It.IsAny<BaseUserInformationDto>()), Times.Never);
+        _tokenServiceMock.Verify(_ => _.OldGenerateToken(It.IsAny<BaseUserInformationDto>()), Times.Never);
         _unitOfWorkMock.Verify(x => x.Commit(), Times.Never);
         _unitOfWorkMock.Verify(x => x.Rollback(), Times.Once);
     }

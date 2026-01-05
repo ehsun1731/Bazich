@@ -1,4 +1,5 @@
 using BGame.Application.Gamenet.CompleteProfile;
+using BGame.Application.Gamenet.CompleteProfile.Contracts;
 using BGame.Application.Gamenet.CompleteProfile.Contracts.Command;
 using BGame.Services.Gamenets.Contracts;
 using BGame.Services.Gamenets.Contracts.DTOs.Request;
@@ -11,7 +12,7 @@ namespace BGame.ApplicationIntegration.Test.Gamenets.CompleteProfileGamenet;
 
 public class CompleteGamenetProfileHandlerTests
 {
-     private readonly CompleteGamenetProfileCommandHandler _sut;
+     private readonly CompleteGamenetProfileHandler _sut;
     private readonly Mock<UnitOfWork> _unitOfWorkMock;
     private readonly Mock<GamenetService> _gamenetServiceMock;
     private readonly Mock<UserService> _userServiceMock;

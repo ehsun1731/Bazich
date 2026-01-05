@@ -20,7 +20,7 @@ public class AddGamenetCommandHandler(
 
         try
         {
-            var hashedPassword = identityService.HashPassword(cmd.User.Password);
+            var hashedPassword = identityService.HashString(cmd.User.Password);
             var userDto = new AddGamenetUserDto()
             {
                 Username = cmd.User.Username,
@@ -43,7 +43,7 @@ public class AddGamenetCommandHandler(
             var gamenetId = await gamenetService.Add(gamenetDto);
 
             var response = await userService.AddGamenetRole(userId,gamenetId);
-            var jwt = tokenService.GenerateToken(response);
+            var jwt = tokenService.OldGenerateToken(response);
 
             await unitOfWork.Commit();
             return jwt;

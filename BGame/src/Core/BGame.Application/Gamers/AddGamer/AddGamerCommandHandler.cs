@@ -19,7 +19,7 @@ public class AddGamerCommandHandler(
         await unitOfWork.Begin();
         try
         {
-            var hashedPassword = identityService.HashPassword(cmd.User.Password);
+            var hashedPassword = identityService.HashString(cmd.User.Password);
             var addUserDto = new AddGamerUserDto
             {
                 Username = cmd.User.Username,
@@ -40,7 +40,7 @@ public class AddGamerCommandHandler(
             await gamerService.Add(addGamerDto);
             
             var baseUserInformation = await userService.AddGamerRole(userId);
-            var jwt = tokenService.GenerateToken(baseUserInformation);
+            var jwt = tokenService.OldGenerateToken(baseUserInformation);
             
             await unitOfWork.Commit();
             return jwt;

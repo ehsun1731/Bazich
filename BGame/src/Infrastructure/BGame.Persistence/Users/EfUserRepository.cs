@@ -46,7 +46,7 @@ public class EfUserRepository(EfDataContext context) : UserRepository
     
 
     public async Task<bool> IdExists(string id)
-        => await _users.AnyAsync(_ => _.Id == id);
+        => await _users.AnyAsync(_ => _.Id == id && !_.IsDeleted);
 
     public async Task<User?> FindByIdAsGamer(string id)
         => await (from user in _users
@@ -114,4 +114,29 @@ public class EfUserRepository(EfDataContext context) : UserRepository
             select user
         ).AnyAsync();
 
+    public async Task<bool> IdBlocked(string userId)
+        => await _users.AnyAsync(_ =>
+            _.Id == userId && _.IsBlocked);
+
+    public async Task<User?> FindGamerByUsernameWithRoles(string username)
+        => await (
+            from user in _users
+                .Include(u => u.Roles)
+                .ThenInclude(ur => ur.Role)
+            where user.Username == username
+            join gamer in context.Set<Gamer>()
+                on user.Id equals gamer.UserId
+            select user
+        ).FirstOrDefaultAsync();
+
+    public async Task<User?> FindGamenetByUsernameWithRoles(string username)
+        => await (
+            from user in _users
+                .Include(u => u.Roles)
+                .ThenInclude(ur => ur.Role)
+            where user.Username == username
+            join gamenet in context.Set<Gamenet>()
+                on user.Id equals gamenet.UserId
+            select user
+        ).FirstOrDefaultAsync();
 }
