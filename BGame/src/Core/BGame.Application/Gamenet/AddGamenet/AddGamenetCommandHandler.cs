@@ -3,6 +3,12 @@ using BGame.Services.Common.Interfaces.identity;
 using BGame.Services.Common.Interfaces.Security;
 using BGame.Services.Gamenets.Contracts;
 using BGame.Services.Gamenets.Contracts.DTOs.Request;
+using BGame.Services.Security.RefreshTokens.Contracts;
+using BGame.Services.Security.RefreshTokens.Contracts.DTOs.Request;
+using BGame.Services.Security.UserDevices.Contracts;
+using BGame.Services.Security.UserDevices.Contracts.DTOs.Request;
+using BGame.Services.Security.UserSessions.Contracts;
+using BGame.Services.Security.UserSessions.Contracts.DTOs.Request;
 
 
 namespace BGame.Application.Gamenet.AddGamenet;
@@ -12,9 +18,13 @@ public class AddGamenetCommandHandler(
     GamenetService gamenetService,
     ITokenService tokenService,
     UnitOfWork unitOfWork,
-    IIdentityService identityService) : AddGamenetHandler
+    IIdentityService identityService,
+    UserDeviceService userDeviceService,
+    UserSessionService userSessionService,
+    RefreshTokenService refreshTokenService
+) : AddGamenetHandler
 {
-    public async Task<string> Handle(AddGamenetHandlerCommand cmd)
+    public async Task<string> Handle(AddGamenetHandlerCommand cmd, string ip)
     {
         await unitOfWork.Begin();
 
@@ -41,12 +51,40 @@ public class AddGamenetCommandHandler(
                 LandLinePhone = cmd.Gamenet.LandLinePhone,
             };
             var gamenetId = await gamenetService.Add(gamenetDto);
+            var userBasicInfo =
+                await userService.AddGamenetRole(userId, gamenetId);
+            var jwt = tokenService.OldGenerateToken(userBasicInfo);
 
-            var response = await userService.AddGamenetRole(userId,gamenetId);
-            var jwt = tokenService.OldGenerateToken(response);
+            var userDeviceId = await userDeviceService.RegisterOrUpdate(
+                userId, new RegisterUserDeviceDto()
+                {
+                    DeviceId = cmd.DeviceId,
+                    DeviceName = cmd.DeviceName,
+                    OsVersion = cmd.OsVersion,
+                    AppVersion = cmd.AppVersion
+                });
+
+            var accessTokenResult =
+                tokenService.CreateAccessToken(userBasicInfo, userDeviceId);
+            var refreshTokenPlain = tokenService.CreateRefreshToken();
+            await refreshTokenService.Add(
+                userDeviceId, new AddRefreshTokenDto()
+                {
+                    Token = refreshTokenPlain,
+                    CreatedByIp = ip,
+                    ExpiresAt = DateTime.UtcNow.AddDays(30)
+                });
+
+            await userSessionService.Add(
+                userDeviceId, new AddUserSessionDto()
+                {
+                    Jit = accessTokenResult.Jit,
+                    ExpiresAt = DateTime.UtcNow.AddHours(8)
+                });
 
             await unitOfWork.Commit();
-            return jwt;
+            return
+                jwt; //ehsan:q:khorooji chi bashe? ghablan in boode.zaroorate vojoode khat 55 check shavad.
         }
         catch (Exception e)
         {

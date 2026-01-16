@@ -4,6 +4,7 @@ using BGame.Application.Gamenet.AddGamenet.Contracts.Commands;
 using BGame.Application.Gamers.AddGamer.Contracts;
 using BGame.Application.Gamers.AddGamer.Contracts.Commands;
 using BGame.RestApi.Config.Api;
+using BGame.Services.Common.Interfaces.ClientIps;
 using BGame.Services.Common.Interfaces.CurrentUsers;
 using BGame.Services.Users.Contracts;
 using BGame.Services.Users.Contracts.DTOs.Query;
@@ -35,14 +36,17 @@ public class UserController(
     CurrentUserService
         currentUserService,
     GetUserProfileCompletedQuery 
-        getUserProfileCompletedQuery)
+        getUserProfileCompletedQuery,
+    ClientIpService  
+        clientIpService)
     : BaseApiController
 {
     [AllowAnonymous]
     [HttpPost("gamer")]
     public async Task<IActionResult> RegisterGamer([FromBody] AddGamerHandlerCommand cmd)
     {
-        var jwt = await addGamerHandler.Handle(cmd);
+        var ip = clientIpService.GetClientIp();
+        var jwt = await addGamerHandler.Handle(cmd,ip);
         return Ok(jwt);
     }
 
@@ -51,7 +55,8 @@ public class UserController(
     public async Task<IActionResult> AddGamenet(
         [FromBody] AddGamenetHandlerCommand cmd)
     {
-        var jwt = await addGamenetHandler.Handle(cmd);
+        var ip = clientIpService.GetClientIp();
+        var jwt = await addGamenetHandler.Handle(cmd,ip);
         return Ok(jwt);
     }
     

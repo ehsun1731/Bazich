@@ -4,6 +4,12 @@ using BGame.Services.Common.Interfaces.identity;
 using BGame.Services.Common.Interfaces.Security;
 using BGame.Services.Gamers.Contracts;
 using BGame.Services.Gamers.Contracts.DTOs.Request;
+using BGame.Services.Security.RefreshTokens.Contracts;
+using BGame.Services.Security.RefreshTokens.Contracts.DTOs.Request;
+using BGame.Services.Security.UserDevices.Contracts;
+using BGame.Services.Security.UserDevices.Contracts.DTOs.Request;
+using BGame.Services.Security.UserSessions.Contracts;
+using BGame.Services.Security.UserSessions.Contracts.DTOs.Request;
 
 namespace BGame.Application.Gamers.AddGamer;
 
@@ -12,9 +18,12 @@ public class AddGamerCommandHandler(
     UserService userService,
     GamerService gamerService,
     ITokenService tokenService,
-    IIdentityService identityService) : AddGamerHandler
+    IIdentityService identityService,
+    UserDeviceService userDeviceService,
+    UserSessionService userSessionService,
+    RefreshTokenService refreshTokenService) : AddGamerHandler
 {
-    public async Task<string> Handle(AddGamerHandlerCommand cmd)
+    public async Task<string> Handle(AddGamerHandlerCommand cmd,string ip)
     {
         await unitOfWork.Begin();
         try
@@ -39,8 +48,37 @@ public class AddGamerCommandHandler(
             };
             await gamerService.Add(addGamerDto);
             
-            var baseUserInformation = await userService.AddGamerRole(userId);
-            var jwt = tokenService.OldGenerateToken(baseUserInformation);
+            var userBasicInfo = await userService.AddGamerRole(userId);
+            var jwt = tokenService.OldGenerateToken(userBasicInfo);
+            
+            var userDeviceId = await userDeviceService.RegisterOrUpdate(
+                userId, new RegisterUserDeviceDto()
+                {
+                    DeviceId = cmd.DeviceId,
+                    DeviceName = cmd.DeviceName,
+                    OsVersion = cmd.OsVersion,
+                    AppVersion = cmd.AppVersion
+                });
+
+            var accessTokenResult =
+                tokenService.CreateAccessToken(userBasicInfo, userDeviceId);
+
+            var refreshTokenPlain = tokenService.CreateRefreshToken();
+
+            await refreshTokenService.Add(
+                userDeviceId, new AddRefreshTokenDto()
+                {
+                    Token = refreshTokenPlain,
+                    CreatedByIp = ip,
+                    ExpiresAt = DateTime.UtcNow.AddDays(30)
+                });
+
+            await userSessionService.Add(
+                userDeviceId, new AddUserSessionDto()
+                {
+                    Jit = accessTokenResult.Jit,
+                    ExpiresAt = DateTime.UtcNow.AddHours(8)
+                });
             
             await unitOfWork.Commit();
             return jwt;

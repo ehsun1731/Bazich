@@ -4,8 +4,15 @@ using BGame.Application.Gamers.AddGamer.Contracts.Commands;
 using BGame.Entities.Infrastructure.Enums;
 using BGame.Services.Common.Interfaces.identity;
 using BGame.Services.Common.Interfaces.Security;
+using BGame.Services.Common.Interfaces.Security.DTOs;
 using BGame.Services.Gamers.Contracts;
 using BGame.Services.Gamers.Contracts.DTOs.Request;
+using BGame.Services.Security.RefreshTokens.Contracts;
+using BGame.Services.Security.RefreshTokens.Contracts.DTOs.Request;
+using BGame.Services.Security.UserDevices.Contracts;
+using BGame.Services.Security.UserDevices.Contracts.DTOs.Request;
+using BGame.Services.Security.UserSessions.Contracts;
+using BGame.Services.Security.UserSessions.Contracts.DTOs.Request;
 using BGame.Services.UnitOfWorks;
 using BGame.Services.Users.Contracts;
 using BGame.Services.Users.Contracts.DTOs.Request;
@@ -23,6 +30,9 @@ public class AddGamerHandlerTests
     private readonly Mock<UnitOfWork> _unitOfWorkMock;
     private readonly Mock<ITokenService> _tokenServiceMock;
     private readonly Mock<IIdentityService> _identityServiceMock;
+    private readonly Mock<UserDeviceService> _userDeviceServiceMock;
+    private readonly Mock<UserSessionService> _userSessionServiceMock;
+    private readonly Mock<RefreshTokenService> _refreshTokenServiceMock;
 
     public AddGamerHandlerTests()
     {
@@ -31,12 +41,18 @@ public class AddGamerHandlerTests
         _gamerServiceMock = new Mock<GamerService>();
         _tokenServiceMock = new Mock<ITokenService>();
         _identityServiceMock = new Mock<IIdentityService>();
+        _userDeviceServiceMock = new Mock<UserDeviceService>();
+        _userSessionServiceMock = new Mock<UserSessionService>();
+        _refreshTokenServiceMock = new Mock<RefreshTokenService>();
         _sut = new AddGamerCommandHandler(
             _unitOfWorkMock.Object,
             _userServiceMock.Object,
             _gamerServiceMock.Object,
             _tokenServiceMock.Object,
-            _identityServiceMock.Object);
+            _identityServiceMock.Object,
+            _userDeviceServiceMock.Object,
+            _userSessionServiceMock.Object,
+            _refreshTokenServiceMock.Object);
     }
     
      [Fact]
@@ -45,6 +61,11 @@ public class AddGamerHandlerTests
         var hashedPassword = "hashedPassword";
         var userId = "userId";
         var jwt = "jwt-Token";
+        var ip = "127.0.0.1";
+        var deviceId = 555L;
+        var refreshToken = "refresh-token";
+        var accessToken = "access-token";
+        var expiresAt = DateTime.UtcNow.AddHours(8);
         var cmd = new AddGamerHandlerCommand
         {
             User = new AddUserCommand
@@ -61,7 +82,11 @@ public class AddGamerHandlerTests
                 NickName = "ProPlayer",
                 BirthDate = new DateOnly(2025,01,01),
                 Gender = Gender.Male
-            }
+            },
+            DeviceId = "device-01",
+            DeviceName = "iPhone",
+            OsVersion = "iOS 17",
+            AppVersion = "1.0.0"
         };
         var basicInfo = new BaseUserInformationDto()
         {
@@ -72,6 +97,11 @@ public class AddGamerHandlerTests
             Email = cmd.User.Email,
             Username = cmd.User.Username,
             Roles = new List<string>() { "Gamer" }
+        };
+        var createAccessTokenResultDto = new CreateAccessTokenResultDto()
+        {
+            AccessToken = accessToken,
+            Jit = "jit-123"
         };
         _identityServiceMock.Setup(_ => _.HashString(cmd.User.Password))
             .Returns(hashedPassword);
@@ -94,9 +124,29 @@ public class AddGamerHandlerTests
                     _.PhoneNumber == basicInfo.PhoneNumber &&
                     _.Roles.All(r => basicInfo.Roles.Contains(r)))))
             .Returns(jwt);
+        _userDeviceServiceMock
+            .Setup(s => s.RegisterOrUpdate(userId, It.Is<RegisterUserDeviceDto>(d =>
+                d.DeviceId == cmd.DeviceId &&
+                d.DeviceName == cmd.DeviceName &&
+                d.OsVersion == cmd.OsVersion &&
+                d.AppVersion == cmd.AppVersion)))
+            .ReturnsAsync(deviceId);
+        _tokenServiceMock
+            .Setup(s => s.CreateAccessToken(It.Is<BaseUserInformationDto>(u =>
+                u.Id == basicInfo.Id &&
+                u.Username == basicInfo.Username &&
+                u.FirstName == basicInfo.FirstName &&
+                u.LastName == basicInfo.LastName &&
+                u.Email == basicInfo.Email &&
+                u.PhoneNumber == basicInfo.PhoneNumber &&
+                u.Roles.SequenceEqual(basicInfo.Roles)), deviceId))
+            .Returns(createAccessTokenResultDto);
+        _tokenServiceMock
+            .Setup(s => s.CreateRefreshToken())
+            .Returns(refreshToken);
         
         
-        var result = await _sut.Handle(cmd);
+        var result = await _sut.Handle(cmd,ip);
 
         
         result.Should().Be(jwt);
@@ -127,6 +177,15 @@ public class AddGamerHandlerTests
                     _.PhoneNumber == basicInfo.PhoneNumber &&
                     _.Roles.All(r => basicInfo.Roles.Contains(r)))),
             Times.Once);
+        _userDeviceServiceMock.Verify(s => s.RegisterOrUpdate(userId, It.Is<RegisterUserDeviceDto>(_ =>
+            _.DeviceId == cmd.DeviceId &&
+            _.DeviceName == cmd.DeviceName &&
+            _.OsVersion == cmd.OsVersion &&
+            _.AppVersion == cmd.AppVersion
+        )), Times.Once);
+        _refreshTokenServiceMock.Verify(s => s.Add(deviceId, It.Is<AddRefreshTokenDto>(r =>
+            r.Token == refreshToken && r.CreatedByIp == ip && r.ExpiresAt > DateTime.UtcNow)), Times.Once);
+        _userSessionServiceMock.Verify(s => s.Add(deviceId, It.IsAny<AddUserSessionDto>()), Times.Once);///ehsan:q:ino khastam beshkanamesh be it is natoonestam.say kardam az khate 68 estefade konam.
         _unitOfWorkMock.Verify(x => x.Commit(), Times.Once);
         _unitOfWorkMock.Verify(x => x.Rollback(), Times.Never);
     }
@@ -134,6 +193,7 @@ public class AddGamerHandlerTests
     [Fact]
     public async Task Handle_Should_Rollback_When_Exception_Occurs()
     {
+        var ip = "127.0.0.1";
         var cmd = new AddGamerHandlerCommand
         {
             User = new AddUserCommand
@@ -150,7 +210,11 @@ public class AddGamerHandlerTests
                 NickName = "ProPlayer",
                 BirthDate = new DateOnly(2025, 01, 01),
                 Gender = Gender.Male
-            }
+            },
+            DeviceId = "device-01",
+            DeviceName = "iPhone",
+            OsVersion = "iOS 17",
+            AppVersion = "1.0.0"
         };
         var hashedPassword = "hashedPassword";
         _identityServiceMock
@@ -161,7 +225,7 @@ public class AddGamerHandlerTests
             .ThrowsAsync(new Exception("User create failed"));
     
         
-        Func<Task> act = async () => await _sut.Handle(cmd);
+        Func<Task> act = async () => await _sut.Handle(cmd,ip);
 
         
         await act.Should().ThrowAsync<Exception>()
