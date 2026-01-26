@@ -1,4 +1,6 @@
+using System.Runtime.InteropServices.JavaScript;
 using BGame.Entities.Security.UserDevices;
+using BGame.Entities.Users;
 using BGame.Persistence.DataContext;
 using BGame.Services.Security.UserDevices;
 using BGame.Services.Security.UserDevices.Contracts;
@@ -28,4 +30,13 @@ public class EfUserDeviceRepository (
 
     public async Task<bool> ActiveIdExists(long id)
         => await _userDevice.AnyAsync(x => x.Id == id && !x.IsBlocked);
+
+    public async Task<bool> IdBlocked(long id)
+    => await _userDevice.AnyAsync(x => x.Id == id && x.IsBlocked);
+
+    public async Task<bool> UserBlockedById(long id)
+    {
+       var userDevice = await _userDevice.FirstOrDefaultAsync(_=>_.Id == id);
+       return await context.Set<User>().AnyAsync(_=>_.Id == userDevice!.UserId && _.IsBlocked);
+    }                
 }

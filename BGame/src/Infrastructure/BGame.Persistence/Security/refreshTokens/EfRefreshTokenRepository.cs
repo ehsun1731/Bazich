@@ -1,7 +1,9 @@
 using BGame.Entities.Security.RefreshTokens;
+using BGame.Entities.Users;
 using BGame.Persistence.DataContext;
 using BGame.Services.Security.RefreshTokens;
 using BGame.Services.Security.RefreshTokens.Contracts;
+using BGame.Services.Security.RefreshTokens.Contracts.DTOs.Response;
 using Microsoft.EntityFrameworkCore;
 
 namespace BGame.Persistence.Security.refreshTokens;
@@ -33,4 +35,26 @@ public class EfRefreshTokenRepository (
         => await _refreshTokens
             .Where(x => x.DeviceId == deviceId && x.RevokedAt == null)
             .ToListAsync();
+
+    public async Task<GetValidateRefreshTokenDataDto?>
+        FindByTokenHashWithValidateData(string hashed)
+    {
+        var response = await (
+            from refreshToken in _refreshTokens
+            where refreshToken.TokenHashed == hashed
+            join user in context.Set<User>()
+                on refreshToken.Device.UserId equals user.Id
+             select new GetValidateRefreshTokenDataDto()
+        {
+            RefreshTokenId = refreshToken.Id,
+            DeviceId = refreshToken.DeviceId,
+            ExpiresAt = refreshToken.ExpiresAt,
+            RevokeAt = refreshToken.RevokedAt,
+            UserId = user.Id,
+        }).FirstOrDefaultAsync();
+        return response;
+    }
+
+    public Task<bool> ExistsByPlainToken(string plainToken)
+    => _refreshTokens.AnyAsync(_ => _.TokenHashed == plainToken);
 }

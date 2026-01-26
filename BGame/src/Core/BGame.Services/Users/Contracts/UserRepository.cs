@@ -25,4 +25,5 @@ public interface UserRepository : IRepository
     Task<bool> IdBlocked(string userId);
     Task<User?> FindGamerByUsernameWithRoles(string username);
     Task<User?> FindGamenetByUsernameWithRoles(string username);
+    Task<BaseUserInformationDto?> GetUserBasicInfo(string userId);
 }

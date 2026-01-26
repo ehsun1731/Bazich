@@ -4,5 +4,5 @@ namespace BGame.Application.Gamenet.AddGamenet.Contracts;
 
 public interface AddGamenetHandler : IService
 {
-    Task<string> Handle(AddGamenetHandlerCommand cmd , string ip); 
+    Task<AddGamenetResultCommand> Handle(AddGamenetRequestHandlerCommand cmd , string ip); 
 }

@@ -139,4 +139,17 @@ public class EfUserRepository(EfDataContext context) : UserRepository
                 on user.Id equals gamenet.UserId
             select user
         ).FirstOrDefaultAsync();
+
+    public async Task<BaseUserInformationDto?> GetUserBasicInfo(string userId)
+        => await _users.Where(user => user.Id == userId)
+            .Select(user => new BaseUserInformationDto()
+            {
+                Id = user.Id,
+                Username = user.Username,
+                PhoneNumber = user.PhoneNumber,
+                FirstName = user.FirstName,
+                LastName = user.LastName,
+                Email = user.Email,
+                Roles = user.Roles.Select(r => r.Role.Title).ToList()
+            }).FirstOrDefaultAsync();
 }

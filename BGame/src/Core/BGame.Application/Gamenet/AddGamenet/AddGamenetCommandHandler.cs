@@ -24,7 +24,7 @@ public class AddGamenetCommandHandler(
     RefreshTokenService refreshTokenService
 ) : AddGamenetHandler
 {
-    public async Task<string> Handle(AddGamenetHandlerCommand cmd, string ip)
+    public async Task<AddGamenetResultCommand> Handle(AddGamenetRequestHandlerCommand cmd, string ip)
     {
         await unitOfWork.Begin();
 
@@ -53,15 +53,15 @@ public class AddGamenetCommandHandler(
             var gamenetId = await gamenetService.Add(gamenetDto);
             var userBasicInfo =
                 await userService.AddGamenetRole(userId, gamenetId);
-            var jwt = tokenService.OldGenerateToken(userBasicInfo);
+            
 
             var userDeviceId = await userDeviceService.RegisterOrUpdate(
                 userId, new RegisterUserDeviceDto()
                 {
-                    DeviceId = cmd.DeviceId,
-                    DeviceName = cmd.DeviceName,
-                    OsVersion = cmd.OsVersion,
-                    AppVersion = cmd.AppVersion
+                    DeviceId = cmd.UserDevice.DeviceId,
+                    DeviceName = cmd.UserDevice.DeviceName,
+                    OsVersion = cmd.UserDevice.OsVersion,
+                    AppVersion = cmd.UserDevice.AppVersion
                 });
 
             var accessTokenResult =
@@ -83,8 +83,20 @@ public class AddGamenetCommandHandler(
                 });
 
             await unitOfWork.Commit();
-            return
-                jwt; //ehsan:q:khorooji chi bashe? ghablan in boode.zaroorate vojoode khat 55 check shavad.
+            return new AddGamenetResultCommand()
+            {
+                Id = userBasicInfo.Id,
+                Email = userBasicInfo.Email,
+                FirstName = userBasicInfo.FirstName,
+                LastName = userBasicInfo.LastName,
+                PhoneNumber = userBasicInfo.PhoneNumber,
+                Username = userBasicInfo.Username,
+                Roles = userBasicInfo.Roles,
+                AccessToken = accessTokenResult.AccessToken,
+                RefreshToken = refreshTokenPlain,
+
+            };
+
         }
         catch (Exception e)
         {

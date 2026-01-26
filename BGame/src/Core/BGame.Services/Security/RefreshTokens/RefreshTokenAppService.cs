@@ -3,10 +3,13 @@ using BGame.Services.Common.Interfaces.DateTimes;
 using BGame.Services.Common.Interfaces.identity;
 using BGame.Services.Security.RefreshTokens.Contracts;
 using BGame.Services.Security.RefreshTokens.Contracts.DTOs.Request;
+using BGame.Services.Security.RefreshTokens.Contracts.DTOs.Response;
 using BGame.Services.Security.RefreshTokens.Exceptions;
 using BGame.Services.Security.UserDevices.Contracts;
 using BGame.Services.Security.UserSessions.Exceptions;
 using BGame.Services.UnitOfWorks;
+using BGame.Services.Users.Contracts;
+using BGame.Services.Users.Exceptions;
 
 namespace BGame.Services.Security.RefreshTokens;
 
@@ -15,7 +18,9 @@ public class RefreshTokenAppService (
     DateTimeService dateTimeService,
     IIdentityService identityService,
     RefreshTokenRepository repository,
-    UserDeviceRepository  userDeviceRepository)
+    UserDeviceRepository  userDeviceRepository,
+    UserRepository  userRepository
+    )
     : RefreshTokenService
 {
     public async Task Add(long userDeviceId, AddRefreshTokenDto dto)
@@ -35,21 +40,36 @@ public class RefreshTokenAppService (
         await unitOfWork.Save();
     }
 
-    public async Task<long> Validate(string plainToken, long userDeviceId)
+    public async Task<ValidateRefreshTokenResultDto> Validate(
+        string plainToken, long userDeviceId)
     {
         var hashed = identityService.HashString(plainToken);
-        var refreshToken = await repository.FindByTokenHash(hashed);
-        StopIfRefreshTokenNotFound(refreshToken);
-        StopIfRefreshTokenExpired(refreshToken!.ExpiresAt);
-        StopIfRefreshTokenRevoked(refreshToken.RevokedAt);
+        var validateDataDto =
+            await repository.FindByTokenHashWithValidateData(hashed);
+        await StopIfRefreshTokenNotFoundByHashedToken(hashed);
+        StopIfRefreshTokenExpired(validateDataDto!.ExpiresAt);
+        StopIfRefreshTokenRevoked(validateDataDto.RevokeAt);
         StopIfRefreshTokenIsNotMatchWitDeviceId(
-            refreshToken.DeviceId,
+            validateDataDto.DeviceId,
             userDeviceId);
+        await StopIfUserBlocked(userDeviceId);
+        await StopIfUserDeviceBlocked(userDeviceId);
 
-        return refreshToken.Id;
+        var baseUserInfo =
+            await userRepository.GetUserBasicInfo(validateDataDto.UserId);
+        return new ValidateRefreshTokenResultDto()
+        {
+            UserId = baseUserInfo!.Id,
+            Username = baseUserInfo.Username,
+            PhoneNumber = baseUserInfo.PhoneNumber,
+            FirstName = baseUserInfo.FirstName,
+            LastName = baseUserInfo.LastName,
+            Email = baseUserInfo.Email,
+            Roles = baseUserInfo.Roles,
+            RefreshTokenId =  validateDataDto.RefreshTokenId
+        };
     }
-
-    public async Task Revoke(long id, RevokeRefreshTokenDto dto)
+ public async Task Revoke(long id, RevokeRefreshTokenDto dto)
     {
         var refreshToken = await repository.FindById(id);
         StopIfRefreshTokenNotFound(refreshToken);
@@ -109,5 +129,19 @@ public class RefreshTokenAppService (
     private async Task StopIfActiveUserDeviceNotFound(long userDeviceId)
         => _ = !await userDeviceRepository.ActiveIdExists(userDeviceId)
             ? throw new ActiveUserDeviceNotFoundException()
+            : true;
+    private async Task StopIfRefreshTokenNotFoundByHashedToken(string plainToken)
+        => _ = !await repository.ExistsByPlainToken(plainToken)
+            ? throw new RefreshTokenNotFoundException()
+            :true;
+    
+
+    private async Task StopIfUserDeviceBlocked(long userDeviceId)
+        => _ = await userDeviceRepository.IdBlocked(userDeviceId)
+            ? throw new UserDeviceBlockedException()
+            : true;
+    private async Task StopIfUserBlocked(long userDeviceId)
+        => _ = await userDeviceRepository.UserBlockedById(userDeviceId)
+            ? throw new UserBlockedException()
             : true;
 }

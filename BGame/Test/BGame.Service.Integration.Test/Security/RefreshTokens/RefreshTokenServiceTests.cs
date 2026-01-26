@@ -5,10 +5,12 @@ using BGame.Services.Security.RefreshTokens.Contracts;
 using BGame.Services.Security.RefreshTokens.Contracts.DTOs.Request;
 using BGame.Services.Security.RefreshTokens.Exceptions;
 using BGame.Services.Security.UserSessions.Exceptions;
+using BGame.Services.Users.Exceptions;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
 using BGame.TestTools.Security.RefreshTokens;
 using BGame.TestTools.Security.RefreshTokens.DTOs;
 using BGame.TestTools.Security.UserDevices;
+using BGame.TestTools.Users;
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using Moq;
@@ -75,7 +77,11 @@ public class RefreshTokenServiceTests : BusinessIntegrationTest
     [Fact]
     public async Task Validate_validate_and_returns_refreshToken_id_properly()
     {
-        var userDevice = new UserDeviceBuilder().Build();
+        var user  = new UserBuilder().Build();
+        Save(user);
+        var userDevice = new UserDeviceBuilder()
+            .WithUserId(user.Id)
+            .Build();
         Save(userDevice);
         var refreshToken = new RefreshTokenBuilder(userDevice.Id)
             .WithTokenHashed(_tokenHashed)
@@ -88,7 +94,7 @@ public class RefreshTokenServiceTests : BusinessIntegrationTest
         var expected = await ReadContext.Set<RefreshToken>()
             .SingleAsync();
         expected.Should().BeEquivalentTo(refreshToken,_=>_.Excluding(_=>_.Device));
-        expected.Id.Should().Be(result);
+        expected.Id.Should().Be(result.RefreshTokenId);
     }
 
     [Fact]
@@ -109,7 +115,11 @@ public class RefreshTokenServiceTests : BusinessIntegrationTest
     public async Task
         Validate_throw_RefreshTokenExpiredException_when_refresh_token_expired()
     {
-        var userDevice = new UserDeviceBuilder().Build();
+        var user  = new UserBuilder().Build();
+        Save(user);
+        var userDevice = new UserDeviceBuilder()
+            .WithUserId(user.Id)
+            .Build();
         Save(userDevice);
         var refreshToken = new RefreshTokenBuilder(userDevice.Id)
             .WithTokenHashed(_tokenHashed)
@@ -118,7 +128,7 @@ public class RefreshTokenServiceTests : BusinessIntegrationTest
         Save(refreshToken);
         var plainToken = "plain-token";
 
-        var expected = async () => await _sut.Validate(plainToken, userDevice.Id);
+        var expected = async () =>  await _sut.Validate(plainToken, userDevice.Id);
 
         await expected.Should()
             .ThrowExactlyAsync<RefreshTokenExpiredException>();
@@ -128,7 +138,11 @@ public class RefreshTokenServiceTests : BusinessIntegrationTest
     public async Task
         Validate_throw_RefreshTokenRevokedException_when_refresh_token_revoked()
     {
-        var userDevice = new UserDeviceBuilder().Build();
+        var user = new UserBuilder().Build();
+        Save(user);
+        var userDevice = new UserDeviceBuilder()
+            .WithUserId(user.Id)
+            .Build();
         Save(userDevice);
         var refreshToken = new RefreshTokenBuilder(userDevice.Id)
             .WithTokenHashed(_tokenHashed)
@@ -147,14 +161,20 @@ public class RefreshTokenServiceTests : BusinessIntegrationTest
     public async Task
         Validate_throw_RefreshTokenInvalidDeviceException_when_input_userDevice_id_is_not_match_wit_refreshToken_deviceId()
     {
-        var userDevice = new UserDeviceBuilder().Build();
+         var user  = new UserBuilder().Build();
+         Save(user);
+        var anotherUser  = new UserBuilder().Build();
+        Save(anotherUser);
+        var userDevice = new UserDeviceBuilder()
+            .WithUserId(user.Id)
+            .Build();
         Save(userDevice);
         var refreshToken = new RefreshTokenBuilder(userDevice.Id)
-            .WithTokenHashed(_tokenHashed)
+            .WithTokenHashed(_tokenHashed) 
             .Build();
         Save(refreshToken);
         var anotherUserDevice = new UserDeviceBuilder()
-            .WithUserId("another-user-id")
+            .WithUserId(anotherUser.Id)
             .Build();
         Save(anotherUserDevice);
         var plainToken = "plain-token";
@@ -164,6 +184,54 @@ public class RefreshTokenServiceTests : BusinessIntegrationTest
 
         await expected.Should()
             .ThrowExactlyAsync<RefreshTokenInvalidDeviceException>();
+    }
+
+    [Fact]
+    public async Task
+        Validate_throw_UserBlockedException_when_user_is_blocked()
+    {
+        var user = new UserBuilder()
+            .WithIsBlocked(true)
+            .Build();
+        Save(user);
+        var userDevice = new UserDeviceBuilder()
+            .WithUserId(user.Id)
+            .Build();
+        Save(userDevice);
+        var refreshToken = new RefreshTokenBuilder(userDevice.Id)
+            .WithTokenHashed(_tokenHashed)
+            .Build();
+        Save(refreshToken);
+        var plainToken = "plain-token";
+
+        var expected = async () =>
+            await _sut.Validate(plainToken, userDevice.Id);
+
+       await expected.Should()
+          .ThrowExactlyAsync<UserBlockedException>();
+    }
+    [Fact]
+    public async Task
+        Validate_throw_UserDeviceBlockedException_when_device_is_blocked()
+    {
+        var user  = new UserBuilder().Build();
+        Save(user);
+        var userDevice = new UserDeviceBuilder()
+            .WithUserId(user.Id)
+            .WithIsBlocked(true)
+            .Build();
+        Save(userDevice);
+        var refreshToken = new RefreshTokenBuilder(userDevice.Id)
+            .WithTokenHashed(_tokenHashed)
+            .Build();
+        Save(refreshToken);
+        var plainToken = "plain-token";
+
+        var expected = async () =>
+            await _sut.Validate(plainToken, userDevice.Id);
+
+        await expected.Should()
+            .ThrowExactlyAsync<UserDeviceBlockedException>();
     }
 
     [Theory]

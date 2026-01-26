@@ -66,7 +66,7 @@ public class AddGamerHandlerTests
         var refreshToken = "refresh-token";
         var accessToken = "access-token";
         var expiresAt = DateTime.UtcNow.AddHours(8);
-        var cmd = new AddGamerHandlerCommand
+        var cmd = new AddGamerRequestHandlerCommand
         {
             User = new AddUserCommand
             {
@@ -83,10 +83,13 @@ public class AddGamerHandlerTests
                 BirthDate = new DateOnly(2025,01,01),
                 Gender = Gender.Male
             },
+            UserDevice = new RegisterUserDeviceCommand()
+            {
             DeviceId = "device-01",
             DeviceName = "iPhone",
             OsVersion = "iOS 17",
             AppVersion = "1.0.0"
+            }
         };
         var basicInfo = new BaseUserInformationDto()
         {
@@ -126,10 +129,10 @@ public class AddGamerHandlerTests
             .Returns(jwt);
         _userDeviceServiceMock
             .Setup(s => s.RegisterOrUpdate(userId, It.Is<RegisterUserDeviceDto>(d =>
-                d.DeviceId == cmd.DeviceId &&
-                d.DeviceName == cmd.DeviceName &&
-                d.OsVersion == cmd.OsVersion &&
-                d.AppVersion == cmd.AppVersion)))
+                d.DeviceId == cmd.UserDevice.DeviceId &&
+                d.DeviceName == cmd.UserDevice.DeviceName &&
+                d.OsVersion == cmd.UserDevice.OsVersion &&
+                d.AppVersion == cmd.UserDevice.AppVersion)))
             .ReturnsAsync(deviceId);
         _tokenServiceMock
             .Setup(s => s.CreateAccessToken(It.Is<BaseUserInformationDto>(u =>
@@ -148,8 +151,16 @@ public class AddGamerHandlerTests
         
         var result = await _sut.Handle(cmd,ip);
 
-        
-        result.Should().Be(jwt);
+        result.Should().NotBeNull();
+        result.AccessToken.Should().Be(accessToken);
+        result.RefreshToken.Should().Be(refreshToken);
+        result.Id.Should().Be(basicInfo.Id);
+        result.Username.Should().Be(basicInfo.Username);
+        result.PhoneNumber.Should().Be(basicInfo.PhoneNumber);
+        result.FirstName.Should().Be(basicInfo.FirstName);
+        result.LastName.Should().Be(basicInfo.LastName);
+        result.Email.Should().Be(basicInfo.Email);
+        result.Roles.Should().BeEquivalentTo(basicInfo.Roles);        
         _unitOfWorkMock.Verify(x => x.Begin(), Times.Once);
         _identityServiceMock.Verify(_ => _.HashString(cmd.User.Password),
             Times.Once);
@@ -167,21 +178,11 @@ public class AddGamerHandlerTests
                 _.BirthDate == cmd.Gamer.BirthDate &&
                 _.UserId == userId)),
             Times.Once);
-        _tokenServiceMock.Verify(_ => _.OldGenerateToken(
-                It.Is<BaseUserInformationDto>(_ =>
-                    _.Id == basicInfo.Id &&
-                    _.FirstName == basicInfo.FirstName &&
-                    _.LastName == basicInfo.LastName &&
-                    _.Email == basicInfo.Email &&
-                    _.Username == basicInfo.Username &&
-                    _.PhoneNumber == basicInfo.PhoneNumber &&
-                    _.Roles.All(r => basicInfo.Roles.Contains(r)))),
-            Times.Once);
         _userDeviceServiceMock.Verify(s => s.RegisterOrUpdate(userId, It.Is<RegisterUserDeviceDto>(_ =>
-            _.DeviceId == cmd.DeviceId &&
-            _.DeviceName == cmd.DeviceName &&
-            _.OsVersion == cmd.OsVersion &&
-            _.AppVersion == cmd.AppVersion
+            _.DeviceId == cmd.UserDevice.DeviceId &&
+            _.DeviceName == cmd.UserDevice.DeviceName &&
+            _.OsVersion == cmd.UserDevice.OsVersion &&
+            _.AppVersion == cmd.UserDevice.AppVersion
         )), Times.Once);
         _refreshTokenServiceMock.Verify(s => s.Add(deviceId, It.Is<AddRefreshTokenDto>(r =>
             r.Token == refreshToken && r.CreatedByIp == ip && r.ExpiresAt > DateTime.UtcNow)), Times.Once);
@@ -194,7 +195,7 @@ public class AddGamerHandlerTests
     public async Task Handle_Should_Rollback_When_Exception_Occurs()
     {
         var ip = "127.0.0.1";
-        var cmd = new AddGamerHandlerCommand
+        var cmd = new AddGamerRequestHandlerCommand
         {
             User = new AddUserCommand
             {
@@ -211,10 +212,13 @@ public class AddGamerHandlerTests
                 BirthDate = new DateOnly(2025, 01, 01),
                 Gender = Gender.Male
             },
-            DeviceId = "device-01",
-            DeviceName = "iPhone",
-            OsVersion = "iOS 17",
-            AppVersion = "1.0.0"
+            UserDevice = new RegisterUserDeviceCommand()
+            {
+                DeviceId = "device-01",
+                DeviceName = "iPhone",
+                OsVersion = "iOS 17",
+                AppVersion = "1.0.0"
+            }
         };
         var hashedPassword = "hashedPassword";
         _identityServiceMock

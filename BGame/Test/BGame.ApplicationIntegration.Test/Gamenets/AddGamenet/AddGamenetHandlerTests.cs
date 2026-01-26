@@ -68,7 +68,7 @@ public class AddGamenetHandlerTests
         var deviceId = 555L;
         var refreshToken = "refresh-token";
         var accessToken = "access-token";
-        var cmd = new AddGamenetHandlerCommand
+        var cmd = new AddGamenetRequestHandlerCommand
         {
             User = new AddGamenetUserCommand
             {
@@ -86,10 +86,13 @@ public class AddGamenetHandlerTests
                 Licence = "LIC-123",
                 LandLinePhone = "07132220000"
             },
-            DeviceId = "device-01",
-            DeviceName = "iPhone",
-            OsVersion = "iOS 17",
-            AppVersion = "1.0.0"
+            UserDevice = new RegisterUserDeviceCommand()
+            {
+                DeviceId = "device-01",
+                DeviceName = "iPhone",
+                OsVersion = "iOS 17",
+                AppVersion = "1.0.0"
+            }
         };
         var baseInfo = new BaseUserInformationDto
         {
@@ -136,22 +139,12 @@ public class AddGamenetHandlerTests
                 AccessToken = accessToken,
                 Jit = "jit-123"
             });;
-        _tokenServiceMock.Setup(x =>
-                x.OldGenerateToken(It.Is<BaseUserInformationDto>(_ =>
-                    _.Id == baseInfo.Id &&
-                    _.FirstName == baseInfo.FirstName &&
-                    _.LastName == baseInfo.LastName &&
-                    _.Email == baseInfo.Email &&
-                    _.Username == baseInfo.Username &&
-                    _.PhoneNumber == baseInfo.PhoneNumber &&
-                    _.Roles.All(r => baseInfo.Roles.Contains(r)))))
-            .Returns(jwt);
         _userDeviceServiceMock
             .Setup(s => s.RegisterOrUpdate(userId, It.Is<RegisterUserDeviceDto>(d =>
-                d.DeviceId == cmd.DeviceId &&
-                d.DeviceName == cmd.DeviceName &&
-                d.OsVersion == cmd.OsVersion &&
-                d.AppVersion == cmd.AppVersion)))
+                d.DeviceId == cmd.UserDevice.DeviceId &&
+                d.DeviceName == cmd.UserDevice.DeviceName &&
+                d.OsVersion == cmd.UserDevice.OsVersion &&
+                d.AppVersion == cmd.UserDevice.AppVersion)))
             .ReturnsAsync(deviceId);
         _tokenServiceMock
             .Setup(s => s.CreateAccessToken(It.Is<BaseUserInformationDto>(u =>
@@ -175,7 +168,16 @@ public class AddGamenetHandlerTests
         var result = await _sut.Handle(cmd,ip);
 
         // Assert
-        result.Should().Be(jwt);
+        result.Should().NotBeNull();
+        result.AccessToken.Should().Be(accessToken);
+        result.RefreshToken.Should().Be(refreshToken);
+        result.Id.Should().Be(baseInfo.Id);
+        result.Username.Should().Be(baseInfo.Username);
+        result.PhoneNumber.Should().Be(baseInfo.PhoneNumber);
+        result.FirstName.Should().Be(baseInfo.FirstName);
+        result.LastName.Should().Be(baseInfo.LastName);
+        result.Email.Should().Be(baseInfo.Email);
+        result.Roles.Should().BeEquivalentTo(baseInfo.Roles);     
         _unitOfWorkMock.Verify(x => x.Begin(), Times.Once);
         _identityServiceMock.Verify(x => x.HashString(cmd.User.Password), Times.Once);
         _userServiceMock.Verify(x => x.AddGamenetUser(It.Is<AddGamenetUserDto>(_ =>
@@ -192,19 +194,11 @@ public class AddGamenetHandlerTests
             _.Licence == cmd.Gamenet.Licence &&
             _.LandLinePhone == cmd.Gamenet.LandLinePhone)), Times.Once);
         _userServiceMock.Verify(x=>x.AddGamenetRole(userId,gamenetId), Times.Once);
-        _tokenServiceMock.Verify(x => x.OldGenerateToken(It.Is<BaseUserInformationDto>(_ =>
-            _.Id == baseInfo.Id &&
-            _.FirstName == baseInfo.FirstName &&
-            _.LastName == baseInfo.LastName &&
-            _.Email == baseInfo.Email &&
-            _.Username == baseInfo.Username &&
-            _.PhoneNumber == baseInfo.PhoneNumber &&
-            _.Roles.All(r => baseInfo.Roles.Contains(r)))), Times.Once);
         _userDeviceServiceMock.Verify(s => s.RegisterOrUpdate(userId, It.Is<RegisterUserDeviceDto>(_ =>
-           _.DeviceId == cmd.DeviceId &&
-           _.DeviceName == cmd.DeviceName &&
-           _.OsVersion == cmd.OsVersion &&
-           _.AppVersion == cmd.AppVersion
+           _.DeviceId == cmd.UserDevice.DeviceId &&
+           _.DeviceName == cmd.UserDevice.DeviceName &&
+           _.OsVersion == cmd.UserDevice.OsVersion &&
+           _.AppVersion == cmd.UserDevice.AppVersion
            )), Times.Once);
         _tokenServiceMock.Verify(s => s.CreateAccessToken(It.Is<BaseUserInformationDto>(_ =>
             _.Id == baseInfo.Id &&
@@ -228,7 +222,7 @@ public class AddGamenetHandlerTests
     [Fact]
     public async Task Handle_Should_Rollback_When_Exception_Occurs()
     {
-        var cmd = new AddGamenetHandlerCommand
+        var cmd = new AddGamenetRequestHandlerCommand
         {
             User = new AddGamenetUserCommand
             {

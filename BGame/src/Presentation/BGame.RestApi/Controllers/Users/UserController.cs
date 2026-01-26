@@ -43,7 +43,7 @@ public class UserController(
 {
     [AllowAnonymous]
     [HttpPost("gamer")]
-    public async Task<IActionResult> RegisterGamer([FromBody] AddGamerHandlerCommand cmd)
+    public async Task<IActionResult> RegisterGamer([FromBody] AddGamerRequestHandlerCommand cmd)
     {
         var ip = clientIpService.GetClientIp();
         var jwt = await addGamerHandler.Handle(cmd,ip);
@@ -53,7 +53,7 @@ public class UserController(
     [AllowAnonymous]
     [HttpPost("gamenet")]
     public async Task<IActionResult> AddGamenet(
-        [FromBody] AddGamenetHandlerCommand cmd)
+        [FromBody] AddGamenetRequestHandlerCommand cmd)
     {
         var ip = clientIpService.GetClientIp();
         var jwt = await addGamenetHandler.Handle(cmd,ip);

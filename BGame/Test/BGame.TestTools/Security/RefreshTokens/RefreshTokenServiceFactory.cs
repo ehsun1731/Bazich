@@ -3,6 +3,7 @@ using BGame.Infrastructure.Identity;
 using BGame.Persistence.Security.refreshTokens;
 using BGame.Persistence.Security.UserDevices;
 using BGame.Persistence.UnitOfWorks;
+using BGame.Persistence.Users;
 using BGame.Services.Common.Interfaces.DateTimes;
 using BGame.Services.Common.Interfaces.identity;
 using BGame.Services.Security.RefreshTokens;
@@ -22,11 +23,13 @@ public static class RefreshTokenServiceFactory
         var unitOfWork = new EfUnitOfWork(context);
         var repository = new EfRefreshTokenRepository(context);
         var userDeviceRepository = new EfUserDeviceRepository(context);
+        var userRepository = new EfUserRepository(context);
         return new RefreshTokenAppService(
             unitOfWork,
             dateTimeService,
             identityService,
             repository,
-            userDeviceRepository);
+            userDeviceRepository,
+            userRepository);
     }
 }

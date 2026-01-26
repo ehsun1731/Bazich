@@ -10,4 +10,6 @@ public interface UserDeviceRepository : IRepository
     void Add(UserDevice device);
     Task<List<UserDevice>> FindAllUserDevices(string userId);
     Task<bool> ActiveIdExists(long id);
+    Task<bool> IdBlocked(long id);
+    Task<bool> UserBlockedById(long id);
 }

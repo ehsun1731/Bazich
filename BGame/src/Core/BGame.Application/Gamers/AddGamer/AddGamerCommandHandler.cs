@@ -23,7 +23,7 @@ public class AddGamerCommandHandler(
     UserSessionService userSessionService,
     RefreshTokenService refreshTokenService) : AddGamerHandler
 {
-    public async Task<string> Handle(AddGamerHandlerCommand cmd,string ip)
+    public async Task<AddGamerResultCommand> Handle(AddGamerRequestHandlerCommand cmd,string ip)
     {
         await unitOfWork.Begin();
         try
@@ -49,15 +49,15 @@ public class AddGamerCommandHandler(
             await gamerService.Add(addGamerDto);
             
             var userBasicInfo = await userService.AddGamerRole(userId);
-            var jwt = tokenService.OldGenerateToken(userBasicInfo);
+           
             
             var userDeviceId = await userDeviceService.RegisterOrUpdate(
                 userId, new RegisterUserDeviceDto()
                 {
-                    DeviceId = cmd.DeviceId,
-                    DeviceName = cmd.DeviceName,
-                    OsVersion = cmd.OsVersion,
-                    AppVersion = cmd.AppVersion
+                    DeviceId = cmd.UserDevice.DeviceId,
+                    DeviceName = cmd.UserDevice.DeviceName,
+                    OsVersion = cmd.UserDevice.OsVersion,
+                    AppVersion = cmd.UserDevice.AppVersion
                 });
 
             var accessTokenResult =
@@ -81,7 +81,18 @@ public class AddGamerCommandHandler(
                 });
             
             await unitOfWork.Commit();
-            return jwt;
+            return new AddGamerResultCommand()
+            {
+                Id = userBasicInfo.Id,
+                Email = userBasicInfo.Email,
+                FirstName = userBasicInfo.FirstName,
+                LastName = userBasicInfo.LastName,
+                PhoneNumber = userBasicInfo.PhoneNumber,
+                Username = userBasicInfo.Username,
+                Roles = userBasicInfo.Roles,
+                AccessToken = accessTokenResult.AccessToken,
+                RefreshToken = refreshTokenPlain,
+            };
         }
         catch (Exception e)
         {
