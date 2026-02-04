@@ -8,7 +8,7 @@ namespace BGame.Services.Security.RefreshTokens.Contracts;
 public interface RefreshTokenService : IService
 {
     Task Add(long userDeviceId, AddRefreshTokenDto dto);
-    Task<ValidateRefreshTokenResultDto> Validate(string plainToken, long userDeviceId);
+    Task<ValidateRefreshTokenResultDto> Validate(string plainToken, string deviceId);
     Task Revoke(long id, RevokeRefreshTokenDto dto);
     Task RevokeAllForDevice(long userDeviceId, RevokeAllForDeviceDto dto);
 }

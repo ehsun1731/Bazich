@@ -2,8 +2,8 @@ using BGame.Application.Security.Validate.Contracts.Commands;
 
 namespace BGame.Application.Security.Validate.Contracts;
 
-public interface RevokeHandler : IService
+public interface RefreshTokenHandler : IService
 {
-    Task<RevokeResultCommand> Handle(RevokeRequestCommand command,
+    Task<RefreshTokenResultCommand> Handle(RefreshTokenRequestCommand command,
         string ip);
 }

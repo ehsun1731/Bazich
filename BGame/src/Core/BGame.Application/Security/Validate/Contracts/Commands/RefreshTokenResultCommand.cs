@@ -1,6 +1,6 @@
 namespace BGame.Application.Security.Validate.Contracts.Commands;
 
-public class RevokeResultCommand
+public class RefreshTokenResultCommand
 {
     public required string Id { get; set; }
     public string Username { get; set; } = default!;

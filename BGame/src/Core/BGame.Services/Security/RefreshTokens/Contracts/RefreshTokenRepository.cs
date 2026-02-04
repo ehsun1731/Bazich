@@ -11,6 +11,6 @@ public interface RefreshTokenRepository : IRepository
     void Add(RefreshToken token);
     Task<RefreshToken?> FindById(long id);
     Task<List<RefreshToken>> FindAllForDevice(long deviceId);
-    Task<GetValidateRefreshTokenDataDto?> FindByTokenHashWithValidateData(string hashed);
+    Task<GetValidateRefreshTokenDataDto?> GetValidateDataByTokenHash(string hashed);
     Task <bool> ExistsByPlainToken(string plainToken);
 }

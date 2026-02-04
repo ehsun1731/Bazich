@@ -28,7 +28,7 @@ public class RevokeHandlerTest : BusinessIntegrationTest
     private readonly Mock<UserDeviceService> _userDeviceServiceMock;
     private readonly Mock<UserSessionService> _userSessionServiceMock;
     private readonly Mock<ITokenService> _tokenServiceMock;
-    private readonly RevokeHandler _sut;
+    private readonly RefreshTokenHandler _sut;
 
     public RevokeHandlerTest()
     {
@@ -37,7 +37,7 @@ public class RevokeHandlerTest : BusinessIntegrationTest
         _userDeviceServiceMock = new Mock<UserDeviceService>();
         _userSessionServiceMock = new Mock<UserSessionService>();
         _tokenServiceMock = new Mock<ITokenService>();
-         _sut = new RevokeCommandHandler(
+         _sut = new RefreshTokenCommandHandler(
             _unitOfWorkMock .Object,
             _refreshTokenServiceMock.Object,
             _userDeviceServiceMock.Object,
@@ -62,14 +62,13 @@ public class RevokeHandlerTest : BusinessIntegrationTest
         Save(userDevice);
         var refreshToken = new RefreshTokenBuilder(userDevice.Id).Build();
             Save(refreshToken);
-        var cmd = new RevokeRequestCommand()
+        var cmd = new RefreshTokenRequestCommand()
         {
             DeviceId = "device-01",
             DeviceName = "iPhone",
             OsVersion = "iOS 17",
             AppVersion = "1.0.0",
             PlainToken = "plain-token",
-            UserDeviceId = 1,
             Reason = "reason",
             RevokedByIp = revokerIp
         };
@@ -91,7 +90,7 @@ public class RevokeHandlerTest : BusinessIntegrationTest
         };
         _refreshTokenServiceMock.Setup(_ => _.Validate(
                 cmd.PlainToken,
-                cmd.UserDeviceId))
+                cmd.DeviceId))
             .ReturnsAsync(userInfo);
        _userDeviceServiceMock.Setup(_=>_.RegisterOrUpdate(userInfo.UserId,It.Is<RegisterUserDeviceDto>(ud=>
                 ud.DeviceId == cmd.DeviceId &&
@@ -127,7 +126,7 @@ public class RevokeHandlerTest : BusinessIntegrationTest
         _unitOfWorkMock.Verify(x => x.Begin(), Times.Once);
         _refreshTokenServiceMock.Verify(_ => _.Validate(
             cmd.PlainToken,
-            cmd.UserDeviceId), Times.Once);
+            cmd.DeviceId), Times.Once);
         _refreshTokenServiceMock.Verify(_=>_.Revoke(userInfo.RefreshTokenId,
             It.Is<RevokeRefreshTokenDto>(rr=>
             rr.RevokedByIp == cmd.RevokedByIp &&

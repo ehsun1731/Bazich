@@ -12,4 +12,5 @@ public interface UserDeviceRepository : IRepository
     Task<bool> ActiveIdExists(long id);
     Task<bool> IdBlocked(long id);
     Task<bool> UserBlockedById(long id);
+    Task<long> GetIdByDeviceId(string deviceId);
 }

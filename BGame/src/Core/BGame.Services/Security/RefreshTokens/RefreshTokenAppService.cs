@@ -6,6 +6,7 @@ using BGame.Services.Security.RefreshTokens.Contracts.DTOs.Request;
 using BGame.Services.Security.RefreshTokens.Contracts.DTOs.Response;
 using BGame.Services.Security.RefreshTokens.Exceptions;
 using BGame.Services.Security.UserDevices.Contracts;
+using BGame.Services.Security.UserDevices.Exceptions;
 using BGame.Services.Security.UserSessions.Exceptions;
 using BGame.Services.UnitOfWorks;
 using BGame.Services.Users.Contracts;
@@ -41,14 +42,16 @@ public class RefreshTokenAppService (
     }
 
     public async Task<ValidateRefreshTokenResultDto> Validate(
-        string plainToken, long userDeviceId)
+        string plainToken, string deviceId)
     {
         var hashed = identityService.HashString(plainToken);
         var validateDataDto =
-            await repository.FindByTokenHashWithValidateData(hashed);
+            await repository.GetValidateDataByTokenHash(hashed);
         await StopIfRefreshTokenNotFoundByHashedToken(hashed);
         StopIfRefreshTokenExpired(validateDataDto!.ExpiresAt);
         StopIfRefreshTokenRevoked(validateDataDto.RevokeAt);
+       var userDeviceId = await userDeviceRepository.GetIdByDeviceId(deviceId);
+       StopIfDeviceNotFound(userDeviceId);
         StopIfRefreshTokenIsNotMatchWitDeviceId(
             validateDataDto.DeviceId,
             userDeviceId);
@@ -69,7 +72,11 @@ public class RefreshTokenAppService (
             RefreshTokenId =  validateDataDto.RefreshTokenId
         };
     }
- public async Task Revoke(long id, RevokeRefreshTokenDto dto)
+
+    
+    
+
+    public async Task Revoke(long id, RevokeRefreshTokenDto dto)
     {
         var refreshToken = await repository.FindById(id);
         StopIfRefreshTokenNotFound(refreshToken);
@@ -144,4 +151,8 @@ public class RefreshTokenAppService (
         => _ = await userDeviceRepository.UserBlockedById(userDeviceId)
             ? throw new UserBlockedException()
             : true;
+    private void StopIfDeviceNotFound(long userDeviceId)
+    => _ = userDeviceId is 0
+    ? throw new DeviceNotFoundException()
+    : true;
 }

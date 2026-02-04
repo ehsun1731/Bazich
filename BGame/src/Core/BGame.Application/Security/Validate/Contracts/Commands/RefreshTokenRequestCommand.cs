@@ -1,8 +1,7 @@
 namespace BGame.Application.Security.Validate.Contracts.Commands;
 
-public class RevokeRequestCommand
+public class RefreshTokenRequestCommand
 {
-    public long UserDeviceId { get; set; }
     public string PlainToken { get; set; } = default!;
     public string DeviceId { get; set; } = default!;
     public string DeviceName { get; set; } = default!;

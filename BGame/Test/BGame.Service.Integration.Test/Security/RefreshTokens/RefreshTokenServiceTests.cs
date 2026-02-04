@@ -4,6 +4,7 @@ using BGame.Services.Common.Interfaces.identity;
 using BGame.Services.Security.RefreshTokens.Contracts;
 using BGame.Services.Security.RefreshTokens.Contracts.DTOs.Request;
 using BGame.Services.Security.RefreshTokens.Exceptions;
+using BGame.Services.Security.UserDevices.Exceptions;
 using BGame.Services.Security.UserSessions.Exceptions;
 using BGame.Services.Users.Exceptions;
 using BGame.TestTools.Infrastructure.DataBaseConfig.Integration;
@@ -89,7 +90,7 @@ public class RefreshTokenServiceTests : BusinessIntegrationTest
         Save(refreshToken);
         var plainToken = "plain-token";
         
-        var result=await _sut.Validate(plainToken,userDevice.Id);
+        var result=await _sut.Validate(plainToken,userDevice.DeviceId);
 
         var expected = await ReadContext.Set<RefreshToken>()
             .SingleAsync();
@@ -102,7 +103,7 @@ public class RefreshTokenServiceTests : BusinessIntegrationTest
     {
         _identityServiceMock.Setup(_ => _.HashString(It.IsAny<string>()))
             .Returns("something-fake-that-not-exists");
-        var deviceId = 2;
+        var deviceId = "2";
         var plainToken = "plain-token";
 
         var expected = async () => await _sut.Validate(plainToken, deviceId);
@@ -128,7 +129,7 @@ public class RefreshTokenServiceTests : BusinessIntegrationTest
         Save(refreshToken);
         var plainToken = "plain-token";
 
-        var expected = async () =>  await _sut.Validate(plainToken, userDevice.Id);
+        var expected = async () =>  await _sut.Validate(plainToken, userDevice.DeviceId);
 
         await expected.Should()
             .ThrowExactlyAsync<RefreshTokenExpiredException>();
@@ -151,7 +152,7 @@ public class RefreshTokenServiceTests : BusinessIntegrationTest
         Save(refreshToken);
         var plainToken = "plain-token";
 
-        var expected = async () => await _sut.Validate(plainToken, userDevice.Id);
+        var expected = async () => await _sut.Validate(plainToken, userDevice.DeviceId);
 
         await expected.Should()
             .ThrowExactlyAsync<RefreshTokenRevokedException>();
@@ -167,6 +168,7 @@ public class RefreshTokenServiceTests : BusinessIntegrationTest
         Save(anotherUser);
         var userDevice = new UserDeviceBuilder()
             .WithUserId(user.Id)
+            .WithDeviceId("1")
             .Build();
         Save(userDevice);
         var refreshToken = new RefreshTokenBuilder(userDevice.Id)
@@ -175,12 +177,13 @@ public class RefreshTokenServiceTests : BusinessIntegrationTest
         Save(refreshToken);
         var anotherUserDevice = new UserDeviceBuilder()
             .WithUserId(anotherUser.Id)
+            .WithDeviceId("2")
             .Build();
         Save(anotherUserDevice);
         var plainToken = "plain-token";
 
         var expected = async () =>
-            await _sut.Validate(plainToken, anotherUserDevice.Id);
+            await _sut.Validate(plainToken, anotherUserDevice.DeviceId);
 
         await expected.Should()
             .ThrowExactlyAsync<RefreshTokenInvalidDeviceException>();
@@ -205,7 +208,7 @@ public class RefreshTokenServiceTests : BusinessIntegrationTest
         var plainToken = "plain-token";
 
         var expected = async () =>
-            await _sut.Validate(plainToken, userDevice.Id);
+            await _sut.Validate(plainToken, userDevice.DeviceId);
 
        await expected.Should()
           .ThrowExactlyAsync<UserBlockedException>();
@@ -228,10 +231,36 @@ public class RefreshTokenServiceTests : BusinessIntegrationTest
         var plainToken = "plain-token";
 
         var expected = async () =>
-            await _sut.Validate(plainToken, userDevice.Id);
+            await _sut.Validate(plainToken, userDevice.DeviceId);
 
         await expected.Should()
             .ThrowExactlyAsync<UserDeviceBlockedException>();
+    }
+
+    [Fact]
+    public async Task
+        Validate_throw_DeviceNotFoundException_when_device_does_not_exist()
+    {
+        var user = new UserBuilder().Build();
+        Save(user);
+        var userDevice = new UserDeviceBuilder()
+            .WithUserId(user.Id)
+            .WithDeviceId("real-deviceId")
+            .Build();
+        Save(userDevice);
+        var refreshToken = new RefreshTokenBuilder(userDevice.Id)
+            .WithTokenHashed(_tokenHashed)
+            .Build();
+        Save(refreshToken);
+        var plainToken = "plain-token";
+        var fakeDeviceId = "fake-deviceId";
+        
+        var expected = async () =>
+            await _sut.Validate(plainToken, fakeDeviceId);
+
+        await expected.Should()
+            .ThrowExactlyAsync<DeviceNotFoundException>();
+        
     }
 
     [Theory]

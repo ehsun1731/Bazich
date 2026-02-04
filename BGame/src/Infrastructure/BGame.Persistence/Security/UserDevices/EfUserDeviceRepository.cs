@@ -34,9 +34,13 @@ public class EfUserDeviceRepository (
     public async Task<bool> IdBlocked(long id)
     => await _userDevice.AnyAsync(x => x.Id == id && x.IsBlocked);
 
+    public async Task<long> GetIdByDeviceId(string deviceId)
+    => await _userDevice.Where(_=>_.DeviceId == deviceId).Select(_=>_.Id).FirstOrDefaultAsync();
     public async Task<bool> UserBlockedById(long id)
     {
        var userDevice = await _userDevice.FirstOrDefaultAsync(_=>_.Id == id);
        return await context.Set<User>().AnyAsync(_=>_.Id == userDevice!.UserId && _.IsBlocked);
-    }                
+    }
+
+    
 }

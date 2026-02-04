@@ -2,6 +2,8 @@ using BGame.Application.Auth.LoginGamenet.Contracts;
 using BGame.Application.Auth.LoginGamenet.Contracts.Commands;
 using BGame.Application.Auth.LoginGamer.Contracts;
 using BGame.Application.Auth.LoginGamer.Contracts.Commands;
+using BGame.Application.Security.Validate.Contracts;
+using BGame.Application.Security.Validate.Contracts.Commands;
 using BGame.RestApi.Config.Api;
 using BGame.RestApi.Config.Api.Attributes;
 using BGame.Services.Common.Interfaces.ClientIps;
@@ -12,10 +14,11 @@ namespace BGame.RestApi.Controllers.Authentications;
 
 [NoRouteSuffix]
 public class AuthenticationController(
-    ClientIpService  clientIpService,
+    ClientIpService clientIpService,
     LoginGamerHandler loginGamerHandler,
-    LoginGamenetHandler loginGamenetHandler
-    ) : BaseApiController
+    LoginGamenetHandler loginGamenetHandler,
+    RefreshTokenHandler refreshTokenHandler
+) : BaseApiController
 {
     [AllowAnonymous]
     [HttpPost("login-gamer")]
@@ -49,5 +52,13 @@ public class AuthenticationController(
         {
             return Unauthorized(new { error = e.GetType().Name });
         }
+    }
+
+    [HttpPost("refresh-token")]
+    public async Task<RefreshTokenResultCommand> RefreshToken(
+        [FromBody] RefreshTokenRequestCommand cmd)
+    {
+        var ip = clientIpService.GetClientIp();
+        return await refreshTokenHandler.Handle(cmd, ip);
     }
 }

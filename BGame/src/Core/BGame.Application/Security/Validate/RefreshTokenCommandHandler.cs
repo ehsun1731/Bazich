@@ -11,16 +11,16 @@ using BGame.Services.Security.UserSessions.Contracts.DTOs.Request;
 
 namespace BGame.Application.Security.Validate;
 
-public class RevokeCommandHandler(
+public class RefreshTokenCommandHandler(
     UnitOfWork unitOfWork,
     RefreshTokenService refreshTokenService,
     UserDeviceService userDeviceService,
     UserSessionService userSessionService,
     ITokenService tokenService
-) : RevokeHandler
+) : RefreshTokenHandler
 {
-    public async Task<RevokeResultCommand> Handle(
-        RevokeRequestCommand cmd, string ip)
+    public async Task<RefreshTokenResultCommand> Handle(
+        RefreshTokenRequestCommand cmd, string ip)
     {
         await unitOfWork.Begin();
         try
@@ -28,7 +28,7 @@ public class RevokeCommandHandler(
             var validateRefreshTokenResult =
                 await refreshTokenService.Validate(
                     cmd.PlainToken,
-                    cmd.UserDeviceId);
+                    cmd.DeviceId);
 
             var revokeDto = new RevokeRefreshTokenDto()
             {
@@ -70,7 +70,7 @@ public class RevokeCommandHandler(
 
             await unitOfWork.Commit();
 
-            return new RevokeResultCommand()
+            return new RefreshTokenResultCommand()
             {
                 Id = validateRefreshTokenResult.UserId!,
                 Username = validateRefreshTokenResult.Username!,

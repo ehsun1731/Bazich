@@ -37,7 +37,7 @@ public class EfRefreshTokenRepository (
             .ToListAsync();
 
     public async Task<GetValidateRefreshTokenDataDto?>
-        FindByTokenHashWithValidateData(string hashed)
+        GetValidateDataByTokenHash(string hashed)
     {
         var response = await (
             from refreshToken in _refreshTokens
