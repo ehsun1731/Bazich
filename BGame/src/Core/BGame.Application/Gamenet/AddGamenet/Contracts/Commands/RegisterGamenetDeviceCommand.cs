@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace BGame.Application.Gamenet.AddGamenet.Contracts.Commands;
 
-public class RegisterUserDeviceCommand
+public class RegisterGamenetDeviceCommand
 {
     [Required] public string DeviceId { get; set; } = default!;
     [Required] public string DeviceName { get; set; } = default!;

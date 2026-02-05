@@ -86,7 +86,7 @@ public class AddGamenetHandlerTests
                 Licence = "LIC-123",
                 LandLinePhone = "07132220000"
             },
-            UserDevice = new RegisterUserDeviceCommand()
+            UserDevice = new RegisterGamenetDeviceCommand()
             {
                 DeviceId = "device-01",
                 DeviceName = "iPhone",

@@ -8,5 +8,5 @@ public class AddGamenetRequestHandlerCommand
     [Required] public AddGamenetCommand Gamenet { get; set; } = default!;
 
     [Required]
-   public RegisterUserDeviceCommand UserDevice { get; set; } = default!;
+   public RegisterGamenetDeviceCommand UserDevice { get; set; } = default!;
 }
