@@ -59,7 +59,7 @@ public class UserController(
         var jwt = await addGamenetHandler.Handle(cmd,ip);
         return Ok(jwt);
     }
-    
+    [AllowAnonymous]
     [HttpGet("gamenet-nationalcode-exists")]
     public async Task<DoesGamenetNationalCodeExistsQueryDto>
         DoesGamenetNationalCodeExists([FromQuery] string phoneNumber)
@@ -67,40 +67,42 @@ public class UserController(
         return await doesGamenetNationalCodeExistsQuery.Execute(phoneNumber);
     }
 
+    [AllowAnonymous]
     [HttpGet("gamenet-phonenumber-exists")]
     public async Task<DoesGamenetPhoneNumberExistsQueryDto>
         DoesGamenetPhoneNumberExists([FromQuery] string phoneNumber)
     {
         return await doesGamenetPhoneNumberExistsQuery.Execute(phoneNumber);
     }
-
+    [AllowAnonymous]
     [HttpGet("gamenet-email-exists")]
     public async Task<DoesGamenetEmailExistsQueryDto>
         DoesGamenetEmailExists([FromQuery] string email)
     {
         return await doesGamenetEmailExistsQuery.Execute(email);
     }
-
+    [AllowAnonymous]
     [HttpGet("gamenet-usernamme-exists")]
     public async Task<DoesGamenetUsernameExistsQueryDto>
         DoesGamenetUsernameExists([FromQuery] string username)
     {
         return await doesGamenetUsernameExistsQuery.Execute(username);
     }
+    [AllowAnonymous]
     [HttpGet("gamer-phonenumber-exists")]
     public async Task<DoesGamerPhoneNumberExistsQueryDto> DoesGamerPhoneNumberExists(
         [FromQuery] string phoneNumber)
     {
         return await doesGamerPhoneNumberExistsQuery.Execute(phoneNumber);
     }
-
+    [AllowAnonymous]
     [HttpGet("gamer-email-exists")]
     public async Task<DoesGamerEmailExistsQueryDto> DoesGamerEmailExists(
         [FromQuery] string email)
     {
         return await doesGamerEmailExistsQuery.Execute(email);
     }
-
+    [AllowAnonymous]
     [HttpGet("gamer-username-exists")]
     public async Task<DoesGamerUserNameExistsQueryDto> DoesGamerUserNameExists(
         [FromQuery] string userName)
