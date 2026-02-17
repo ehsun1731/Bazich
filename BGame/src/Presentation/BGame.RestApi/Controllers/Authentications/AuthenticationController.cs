@@ -33,12 +33,12 @@ public class AuthenticationController(
         }
         catch (Exception e)
         {
-            return Unauthorized(new { error = e.GetType().Name });
+            return BadRequest(new { error = e.GetType().Name });
         }
     }
 
     [AllowAnonymous]
-    [HttpPost("login-gameenet")]
+    [HttpPost("login-gamenet")]
     public async Task<IActionResult> LoginGamenet(
         [FromBody] GamenetLoginRequestCommand dto)
     {
@@ -50,7 +50,7 @@ public class AuthenticationController(
         }
         catch (Exception e)
         {
-            return Unauthorized(new { error = e.GetType().Name });
+            return BadRequest(new { error = e.GetType().Name });
         }
     }
 
