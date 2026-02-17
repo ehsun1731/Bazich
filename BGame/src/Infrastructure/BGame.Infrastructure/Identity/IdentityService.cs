@@ -22,7 +22,7 @@ public class IdentityService : IIdentityService
     }
 
     private void StopIfPasswordIsNotMatch(bool verified)
-        => _ = verified
+        => _ = !verified
             ? throw new InvalidUsernameOrPasswordException()
             : true;
 }

@@ -2,6 +2,7 @@ using BGame.RestApi.Config.Api;
 using BGame.RestApi.Config.Api.Attributes;
 using BGame.Services.Common.Interfaces.Storages;
 using BGame.Services.Common.Interfaces.Storages.DTOs;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BGame.RestApi.Controllers.Storages;
@@ -10,6 +11,7 @@ namespace BGame.RestApi.Controllers.Storages;
 public class StorageController(
     IStorageService storageService) : BaseApiController
 {
+    [AllowAnonymous]
     [HttpPost]
     public async Task<string> UploadFile(IFormFile file)
     {

@@ -3,6 +3,7 @@ using BGame.Services.Games.Platforms.Contracts;
 using BGame.Services.Games.Platforms.Contracts.DTOs.Query;
 using BGame.Services.Games.Platforms.Contracts.DTOs.Request;
 using BGame.Services.Games.Platforms.Contracts.Queries;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BGame.RestApi.Controllers.Games.Platforms;
@@ -15,6 +16,7 @@ public class PlatformController (
         getGamenetPlatformsQuery)
     : BaseApiController
 {
+    [AllowAnonymous]
     [HttpPost]
     public async Task Add([FromBody] AddPlatformDto dto)
     {
