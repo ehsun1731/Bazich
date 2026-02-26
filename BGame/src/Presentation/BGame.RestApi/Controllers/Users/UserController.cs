@@ -82,7 +82,7 @@ public class UserController(
         return await doesGamenetEmailExistsQuery.Execute(email);
     }
     [AllowAnonymous]
-    [HttpGet("gamenet-usernamme-exists")]
+    [HttpGet("gamenet-username-exists")]
     public async Task<DoesGamenetUsernameExistsQueryDto>
         DoesGamenetUsernameExists([FromQuery] string username)
     {
