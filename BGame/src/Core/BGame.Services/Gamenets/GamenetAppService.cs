@@ -123,7 +123,7 @@ public class GamenetAppService(
     
 
     private void StopIfLandLinePhoneIsNotValid(string landLinePhone)
-        => _ = !landLinePhone.IsValidIrPhoneNumber()
+        => _ = !landLinePhone.IsValidLandLinePhoneNumber()
             ? throw new InvalidLandLinePhoneException()
             : true;
 

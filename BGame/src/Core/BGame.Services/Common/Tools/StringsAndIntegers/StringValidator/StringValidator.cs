@@ -86,4 +86,21 @@ public static class StringValidator
         // فقط اعداد ۰ تا ۹
         return Regex.IsMatch(input, @"^\d+$");
     }
+
+    public static bool IsValidLandLinePhoneNumber(this string phone)
+    {
+        if (string.IsNullOrWhiteSpace(phone))
+            return false;
+
+        string cleaned = phone.Trim();
+
+        // حذف فاصله و نشانه‌های غیرعددی (به جز +)
+        cleaned = Regex.Replace(cleaned, @"[^\d+]", "");
+
+        // پترن‌های معتبر:
+        // 1. 0XXXXXXXXXX (11 رقم)
+        const string pattern = @"^0[0-9]{10}$";
+
+        return Regex.IsMatch(cleaned, pattern);
+    }
 }
