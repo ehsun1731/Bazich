@@ -47,7 +47,7 @@ public class AddGamenetCommandHandler(
             {
                 UserId = userId,
                 Name = cmd.Gamenet.Name,
-                Licence = cmd.Gamenet.Licence,
+                Licence = cmd.Gamenet.License,
                 LandLinePhone = cmd.Gamenet.LandLinePhone,
             };
             var gamenetId = await gamenetService.Add(gamenetDto);

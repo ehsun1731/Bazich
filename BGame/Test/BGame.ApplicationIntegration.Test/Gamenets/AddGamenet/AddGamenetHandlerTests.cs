@@ -83,7 +83,7 @@ public class AddGamenetHandlerTests
             Gamenet = new AddGamenetCommand
             {
                 Name = "ProNet",
-                Licence = "LIC-123",
+                License = "LIC-123",
                 LandLinePhone = "07132220000"
             },
             UserDevice = new RegisterGamenetDeviceCommand()
@@ -120,7 +120,7 @@ public class AddGamenetHandlerTests
                 x.Add(It.Is<AddGamenetDto>(_ =>
                     _.UserId == userId &&
                     _.Name == cmd.Gamenet.Name &&
-                    _.Licence == cmd.Gamenet.Licence &&
+                    _.Licence == cmd.Gamenet.License &&
                     _.LandLinePhone == cmd.Gamenet.LandLinePhone)))
             .ReturnsAsync(gamenetId);
         _userServiceMock.Setup(x => x.AddGamenetRole(userId,gamenetId))
@@ -191,7 +191,7 @@ public class AddGamenetHandlerTests
         _gamenetServiceMock.Verify(x => x.Add(It.Is<AddGamenetDto>(_ =>
             _.UserId == userId &&
             _.Name == cmd.Gamenet.Name &&
-            _.Licence == cmd.Gamenet.Licence &&
+            _.Licence == cmd.Gamenet.License &&
             _.LandLinePhone == cmd.Gamenet.LandLinePhone)), Times.Once);
         _userServiceMock.Verify(x=>x.AddGamenetRole(userId,gamenetId), Times.Once);
         _userDeviceServiceMock.Verify(s => s.RegisterOrUpdate(userId, It.Is<RegisterUserDeviceDto>(_ =>
@@ -237,7 +237,7 @@ public class AddGamenetHandlerTests
             Gamenet = new AddGamenetCommand
             {
                 Name = "ProNet",
-                Licence = "LIC-123",
+                License = "LIC-123",
                 LandLinePhone = "07132220000"
             }
         };
