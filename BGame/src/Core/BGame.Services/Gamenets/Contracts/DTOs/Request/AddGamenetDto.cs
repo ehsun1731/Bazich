@@ -8,5 +8,5 @@ public class AddGamenetDto
     [Required, MaxLength(150)] public string Name { get; set; } = default!;
     [Required, MaxLength(100)] public string Licence { get; set; } = default!;
 
-    [Required, MaxLength(50)] public string LandLinePhone { get; set; } = default!;
+    [ MaxLength(50)] public string? LandLinePhone { get; set; } = default!;
 }
