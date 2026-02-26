@@ -22,7 +22,7 @@ public class StorageController(
             Content = file.OpenReadStream()
         });
     }
-
+    [AllowAnonymous]
     [HttpGet]
     public async Task<IActionResult> DownloadFile(string id)
     {

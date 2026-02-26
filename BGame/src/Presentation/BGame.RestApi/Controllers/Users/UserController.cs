@@ -62,9 +62,9 @@ public class UserController(
     [AllowAnonymous]
     [HttpGet("gamenet-nationalcode-exists")]
     public async Task<DoesGamenetNationalCodeExistsQueryDto>
-        DoesGamenetNationalCodeExists([FromQuery] string phoneNumber)
+        DoesGamenetNationalCodeExists([FromQuery] string nationalCode)
     {
-        return await doesGamenetNationalCodeExistsQuery.Execute(phoneNumber);
+        return await doesGamenetNationalCodeExistsQuery.Execute(nationalCode);
     }
 
     [AllowAnonymous]
