@@ -154,13 +154,6 @@ public class AddGamerHandlerTests
         result.Should().NotBeNull();
         result.AccessToken.Should().Be(accessToken);
         result.RefreshToken.Should().Be(refreshToken);
-        result.Id.Should().Be(basicInfo.Id);
-        result.Username.Should().Be(basicInfo.Username);
-        result.PhoneNumber.Should().Be(basicInfo.PhoneNumber);
-        result.FirstName.Should().Be(basicInfo.FirstName);
-        result.LastName.Should().Be(basicInfo.LastName);
-        result.Email.Should().Be(basicInfo.Email);
-        result.Roles.Should().BeEquivalentTo(basicInfo.Roles);        
         _unitOfWorkMock.Verify(x => x.Begin(), Times.Once);
         _identityServiceMock.Verify(_ => _.HashString(cmd.User.Password),
             Times.Once);

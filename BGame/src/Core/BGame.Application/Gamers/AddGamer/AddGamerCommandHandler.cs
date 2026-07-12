@@ -83,13 +83,7 @@ public class AddGamerCommandHandler(
             await unitOfWork.Commit();
             return new AddGamerResultCommand()
             {
-                Id = userBasicInfo.Id,
-                Email = userBasicInfo.Email,
-                FirstName = userBasicInfo.FirstName,
-                LastName = userBasicInfo.LastName,
-                PhoneNumber = userBasicInfo.PhoneNumber,
-                Username = userBasicInfo.Username,
-                Roles = userBasicInfo.Roles,
+                
                 AccessToken = accessTokenResult.AccessToken,
                 RefreshToken = refreshTokenPlain,
             };

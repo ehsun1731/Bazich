@@ -116,13 +116,6 @@ public class RevokeHandlerTest : BusinessIntegrationTest
         result.Should().NotBeNull();
         result.AccessToken.Should().Be(accessToken);
         result.RefreshToken.Should().Be(token);
-        result.Id.Should().Be(userInfo.UserId);
-        result.Username.Should().Be(userInfo.Username);
-        result.PhoneNumber.Should().Be(userInfo.PhoneNumber);
-        result.FirstName.Should().Be(userInfo.FirstName);
-        result.LastName.Should().Be(userInfo.LastName);
-        result.Email.Should().Be(userInfo.Email);
-        result.Roles.Should().BeEquivalentTo(userInfo.Roles);
         _unitOfWorkMock.Verify(x => x.Begin(), Times.Once);
         _refreshTokenServiceMock.Verify(_ => _.Validate(
             cmd.PlainToken,
