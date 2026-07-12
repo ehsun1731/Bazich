@@ -72,13 +72,7 @@ public class RefreshTokenCommandHandler(
 
             return new RefreshTokenResultCommand()
             {
-                Id = validateRefreshTokenResult.UserId!,
-                Username = validateRefreshTokenResult.Username!,
-                FirstName = validateRefreshTokenResult.FirstName,
-                LastName = validateRefreshTokenResult.LastName,
-                PhoneNumber = validateRefreshTokenResult.PhoneNumber,
-                Email = validateRefreshTokenResult.Email,
-                Roles = validateRefreshTokenResult.Roles,
+                
                 AccessToken = accessTokenResult.AccessToken,
                 RefreshToken = refreshTokenPlain
             };

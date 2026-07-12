@@ -171,13 +171,6 @@ public class AddGamenetHandlerTests
         result.Should().NotBeNull();
         result.AccessToken.Should().Be(accessToken);
         result.RefreshToken.Should().Be(refreshToken);
-        result.Id.Should().Be(baseInfo.Id);
-        result.Username.Should().Be(baseInfo.Username);
-        result.PhoneNumber.Should().Be(baseInfo.PhoneNumber);
-        result.FirstName.Should().Be(baseInfo.FirstName);
-        result.LastName.Should().Be(baseInfo.LastName);
-        result.Email.Should().Be(baseInfo.Email);
-        result.Roles.Should().BeEquivalentTo(baseInfo.Roles);     
         _unitOfWorkMock.Verify(x => x.Begin(), Times.Once);
         _identityServiceMock.Verify(x => x.HashString(cmd.User.Password), Times.Once);
         _userServiceMock.Verify(x => x.AddGamenetUser(It.Is<AddGamenetUserDto>(_ =>
