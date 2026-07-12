@@ -73,9 +73,9 @@ public class GamenetBuilder
         return this;
     }
     
-    public GamenetBuilder WithBigPoster(string? bigPoster = null)
+    public GamenetBuilder WithBigPoster(List <GamenetBigPoster>bigPosters)
     {
-        _gamenet.BigPoster = bigPoster??"fake_big_poster";
+        _gamenet.BigPosters = bigPosters.ToHashSet();
         return this;
     }
     

@@ -18,13 +18,13 @@ public class Gamenet
     public string Name { get; set; } = default!;
     public string Licence { get; set; } = default!;
     public int Xp { get; set; } 
-    public int Rank { get; set; }
+    public int Rank { get; set; } 
     public string? Description { get; set; }
     public string? LandLinePhone { get; set; }
-    public string? BigPoster { get; set; }
     public bool IsValid { get; set; } 
     public bool IsDeleted { get; set; }
     public GamenetDirection Direction { get; set; } = new();
+    public HashSet<GamenetBigPoster> BigPosters { get; set; } = [];
     public HashSet<GamenetPlatformCount> Platforms { get; set; } = [];
     public HashSet<GamenetGame> Games { get; set; } = [];
     public HashSet<Staff> Staffs { get; set; } = [];
