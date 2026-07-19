@@ -49,7 +49,7 @@ public class GamenetServiceTests : BusinessIntegrationTest
         expected.Xp.Should().Be(0);
         expected.IsDeleted.Should().Be(false);
         expected.IsValid.Should().Be(false);
-        expected.BigPoster.Should().BeNull();
+        expected.BigPosters.Should().BeEmpty();
         expected.Description.Should().BeNull();
     }
 
@@ -171,7 +171,7 @@ public class GamenetServiceTests : BusinessIntegrationTest
         expected.Rank.Should().Be(gamenet.Rank);
         expected.Description.Should().Be(gamenet.Description);
         expected.LandLinePhone.Should().Be(gamenet.LandLinePhone);
-        expected.BigPoster.Should().Be(gamenet.BigPoster);
+        expected.BigPosters.Should().BeEmpty();
         expected.IsValid.Should().Be(gamenet.IsValid);
         expected.IsDeleted.Should().Be(gamenet.IsDeleted);
         expected.Direction.Address.Should().Be(dto.Address);
@@ -345,7 +345,7 @@ public class GamenetServiceTests : BusinessIntegrationTest
         result.Rank.Should().Be(gamenet.Rank);
         result.Description.Should().Be(gamenet.Description);
         result.LandLinePhone.Should().Be(gamenet.LandLinePhone);
-        result.BigPoster.Should().Be(gamenet.BigPoster);
+        result.BigPosters.Should().BeEmpty();
         result.IsValid.Should().Be(gamenet.IsValid);
         result.IsDeleted.Should().Be(gamenet.IsDeleted);
         result.Direction.CityId.Should().Be(dto.CityId);
